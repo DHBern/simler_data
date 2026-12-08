@@ -204,7 +204,7 @@
                         />gung aber kan ich nicht zeigen in wolklingenden<lb/> Versen / außerlesnen
                         redensarten und poetischen<lb/> erfindungen; alß in welchen ich fast
                         unerfahren<lb/> bin; sonder allein/ und zwar nur den einfaltigen /<lb/> in
-                        unterschidlichen/ altbekan[n]ten/ jedoch lieblichen<lb/> Gesangweisen/ auf
+                        unterschidlichen/ altbekannten/ jedoch lieblichen<lb/> Gesangweisen/ auf
                         die der grösser teihl meiner Ge<lb break="no"/>tichten von mir gerichtet
                         worden.</p>
                     <lb/>
@@ -226,7 +226,7 @@
                         dem Cla<lb break="no"/>vier; die Mordanten auf der Geigen und Lau<lb
                             break="no"/>ten; die Di<hi rendition="#aq">æ</hi>ses auf dem Fagot und
                         Flöten be<lb break="no"/>trifft/ seind selbige den Versen zulieb; und wei<lb
-                            break="no"/>len sie einem geübten/ fast in iedem/ tak/ so wol
+                            break="no"/>len sie einem geübten/ fast in jedem/ tak/ so wol
                         im<lb/> tripel alß dupel/ selbst zusuchen/ nicht unschwär<lb/> seyn werden;
                         außgelassen worden. Wird also/<lb/> verhoffenlich/ die erwünschte
                         Belustigung auch<lb/> nicht ermanglen.</p>
@@ -354,6 +354,8 @@
                 </closer>
                 <lb/>
             </div>
+            <milestone unit="section" rendition="#hr"/>
+            <lb/>
             <div xml:id="vii">
                 <head>
                     <label>[vii.]</label>
@@ -371,8 +373,7 @@
                     <l rendition="#aq #et">Suave melos<hi rendition="#i"> verbis,
                                 suaveq<!-- que-Abkürzung? -->; rebus, amat?</hi></l>
                     <lb/>
-                    <l rendition="#aq #i">Sic est: ecce liber præsens hoc firmat abund<unclear
-                                reason="uncleanPrint">e</unclear>;</l>
+                    <l rendition="#aq #i">Sic est: ecce liber præsens hoc firmat abund<supplied cert="high">è</supplied>;</l>
                     <lb/>
                     <l rendition="#aq #i #et">suave melos verbis,
                             suaveq<!-- que-Abkürzung? -->; rebus habet.</l>
@@ -386,12 +387,14 @@
                 </closer>
                 <lb/>
             </div>
+            <milestone unit="section" rendition="#hr"/>
+            <lb/>
             <div xml:id="viii">
                 <head>
                     <label>[viii.]</label>
                     <lb/>
                     <hi rendition="#aq #b #c">III.<lb/>
-                        <rs type="person" key="person_001">IOANNES GVIELMUS SIMLERUS</rs><lb/> ARTE FECIT.<lb/>
+                        <hi rendition="#g"><rs type="person" key="person_001">IOANNES GVIELMUS SIMLERUS</rs><lb/> ARTE FECIT.</hi><lb/>
                         <hi rendition="#i">Per Anagramma,</hi><lb/> Anne Musicus eriget hisce:<hi
                             rendition="#i"> ut, re, mi, fa, sol, la<unclear reason="uncleanPrint"
                                 >?</unclear></hi></hi>
@@ -404,7 +407,7 @@
                     <l rendition="#aq #et">MUSICUS ANNE notis abjectos ERIGET
                             HISce?</l>
                     <lb/>
-                    <l rendition="#aq">Falseris: Est virtus major. Suadæque medulla</l>
+                    <l rendition="#aq">Falleris: Est virtus major. Suadæque medulla</l>
                     <lb/>
                     <l rendition="#aq">Largo quam promit <rs type="person" key="person_001"
                                 >SIMLERIA</rs> pectore Musa.</l>
@@ -469,7 +472,7 @@
                     <l rendition="#aq #i">Qui non voce modò, tota sed mente sonabit</l>
                     <lb/>
                     <l rendition="#aq #i #et">Divinum, <rs type="person"
-                                key="person_044">Paulo</rs> rite<!-- e mit Akut? --> monente,
+                                key="person_044">Paulo</rs> ritè<!-- e mit Akut? --> monente,
                             melos.</l>
                     <lb/>
                     <l rendition="#aq #i">„Non vox, sed votum, non musica chordula, sed
@@ -485,7 +488,10 @@
                     <lb/>
                     <l rendition="#aq #i">Ejus facta Deum psallent pietate corusca,</l>
                     <lb/>
-                    <l rendition="#aq #i #et">Hæ e vitæ &amp; morum Musica suavis
+                    <l rendition="#aq #i #et">Hæ<choice>
+                            <sic>e</sic>
+                            <corr>c</corr>
+                    </choice> vitæ &amp; morum Musica suavis
                             erit.</l>
                     <lb/>
                     <l rendition="#aq #i">Cœlestem ille Patrem per secla perennia
@@ -568,13 +574,13 @@
                     <lb/>
                     <l rendition="#et2">der <hi rendition="#larger">Teutschen Sprache</hi> ruhm.</l>
                     <lb/>
-                    <l rendition="#acrostic"><hi rendition="#acroInit">H</hi>ier eine quell ohn schlam[m];</l>
+                    <l rendition="#acrostic"><hi rendition="#acroInit">H</hi>ier eine quell ohn schlamm;</l>
                     <lb/>
                     <l rendition="#acrostic"><hi rendition="#acroInit">H</hi>oldseligkeit ohn grim<hi rendition="#acroFin">M</hi></l>
                     <lb/>
                     <l rendition="#et">hier ist nichts ärgerlichs/</l>
                     <lb/>
-                    <l rendition="#et2">und daß sich nicht gezim[m].</l>
+                    <l rendition="#et2">und daß sich nicht gezimm.</l>
                     <lb/>
                     <l rendition="#acrostic"><hi rendition="#acroInit">A</hi>rbeitet dessen viel</l>
                     <lb/>
@@ -618,8 +624,7 @@
                     <label>[xii.]</label>
                     <lb/>
                     <hi rendition="#b #c">
-                        <hi rendition="#aq">VII.</hi><lb/> über den gl<unclear reason="uncleanPrint"
-                            >u&#x366;</unclear>klichen fortgang erwünsch<lb break="no"/>ter
+                        <hi rendition="#aq">VII.</hi><lb/> über den glu&#x366;klichen fortgang erwünsch<lb break="no"/>ter
                         Außu&#x366;bung der ädlen hochteutschen Haubt-<lb/> und Heldensprach:<lb/>
                         Warnung an die unteutschen.</hi>
                 </head>
@@ -633,7 +638,7 @@
                     <lb/>
                     <l rendition="#et">und <rs type="person" key="person_046">Nydhart</rs> zörnt darob.</l>
                     <lb/>
-                    <l rendition="#acrostic"><hi rendition="#in">J</hi>n einem kurtzen</l>
+                    <l rendition="#acrostic"><hi rendition="#in">I</hi>n einem kurtzen</l>
                     <lb/>
                     <l rendition="#acrostic"><hi rendition="#acroInit">nV</hi>nd blik erwachset s<hi rendition="#acroFin">O</hi></l>
                     <lb/>
@@ -659,7 +664,7 @@
                     <lb/>
                     <l rendition="#acrostic"><hi rendition="#in">E</hi>s wachßt hier an dem se</l>
                     <lb/>
-                    <l rendition="#acrostic"><hi rendition="#acroInit">E</hi><choice><sic>v</sic><corr>y</corr></choice> an dem <rs type="place" key="place_007">Zürichse<hi rendition="#acroFin">E</hi></rs></l>
+                    <l rendition="#acrostic"><hi rendition="#acroInit">E</hi>y an dem <rs type="place" key="place_007">Zürichse<hi rendition="#acroFin">E</hi></rs></l>
                     <lb/>
                     <l rendition="#et">so gu&#x366;t alß irgend wo</l>
                     <lb/>
@@ -675,6 +680,8 @@
                 </lg>
                 <lb/>
             </div>
+            <milestone rendition="#hr" unit="section"/>
+            <lb/>
             <div xml:id="xiii">
                 <head>
                     <label>[xiii.]</label>
@@ -816,7 +823,7 @@
                     <lb/>
                     <l rendition="#et">Tringt Ihren so vil witz und hoher tugend auf/</l>
                     <lb/>
-                    <l rendition="#et">Alß ob man sie nicht ken[n]t und nicht wußt ihren lauff.</l>
+                    <l rendition="#et">Alß ob man sie nicht kennt und nicht wußt ihren lauff.</l>
                     <lb/>
                     <l>Ich könt nicht ohn verdruß die <hi rendition="#larger">Thorheit</hi> gar
                         beschreiben</l>
@@ -826,7 +833,7 @@
                     <l rendition="#et">Und das am ärgsten ist/ die <hi rendition="#larger"
                             >Kunst</hi> muß schuldig seyn</l>
                     <lb/>
-                    <l rendition="#et">Wan[n] sie ein handwerksgsell nicht recht genom[m]en eyn.</l>
+                    <l rendition="#et">Wann sie ein handwerksgsell nicht recht genommen eyn.</l>
                     <lb/>
                     <l>Welchs ja so närrisch ist/ alß ob man solte schelten</l>
                     <lb/>
@@ -834,7 +841,7 @@
                     <lb/>
                     <l rendition="#et">Darumb dieweil es auch vil geiler Hu&#x366;ren gibt/</l>
                     <lb/>
-                    <l rendition="#et">Ob schon das from[m] gemüht kein wasser hat
+                    <l rendition="#et">Ob schon das fromm gemüht kein wasser hat
                         betrübt.</l>
                     <lb/>
                     <l>Herr <hi rendition="#larger"><rs type="person" key="person_001"
@@ -863,7 +870,7 @@
                     <lb/>
                     <l>Wann unser Vatterland vil solcher Tichter hette/</l>
                     <lb/>
-                    <l>Und sich nach ihrer Lehr ein ieder richten tehte/</l>
+                    <l>Und sich nach ihrer Lehr ein jeder richten tehte/</l>
                     <lb/>
                     <l rendition="#et">Untugend wurde sich bald finden in dem grab/</l>
                     <lb/>
@@ -890,7 +897,7 @@
                 </head>
                 <lb/>
                 <lg type="poem">
-                    <l><hi rendition="#in">J</hi>st dan der Teutschen Geist
+                    <l><hi rendition="#in">I</hi>st dan der Teutschen Geist
                             von seinem eignen blut/</l>
                     <lb/>
                     <l rendition="#et">wie zuvor von dem Wein/ nunmehr so gar besoffen/</l>
@@ -928,7 +935,7 @@
                                 Wekherlin</rs>.
                     </signed><lb/>
                     <dateline rendition="#right"><rs type="place" key="place_012">Londen</rs>/
-                            in <rs type="place" key="place_013">Engelland</rs>
+                            in <rs type="place" key="place_013">Engelland.</rs>
                             <hi rendition="#aq">Decemb.</hi> 1648.
                     </dateline>
                 </closer>
@@ -1178,11 +1185,11 @@
                         <lb/>
                         <l rendition="#et">Herr Hochzeiter/ treibt mich an/</l>
                         <lb/>
-                        <l>mich anjez nach Ihm zurichten</l>
+                        <l>mich anjez nach Ihm zurichten/</l>
                         <lb/>
                         <l rendition="#et">ob ichs/ Ihme gleich/ nicht kan/</l>
                         <lb/>
-                        <l rendition="#et">der auß angeborner brunßt</l>
+                        <l rendition="#et">der auß angeborner brunst</l>
                         <lb/>
                         <l rendition="#et">seine s<unclear reason="uncleanPrint">ü</unclear>sse
                             Dichterkunst</l>
@@ -1201,7 +1208,7 @@
                         <lb/>
                         <l rendition="#et">und darzu nicht unterlaßt</l>
                         <lb/>
-                        <l rendition="#et">die Christ-Evangelisch lehr;</l>
+                        <l rendition="#et">die Christ-Evangelisch Lehr;</l>
                         <lb/>
                         <l rendition="#et">die wir sollen lieben sehr;</l>
                         <lb/>
@@ -1211,7 +1218,7 @@
                     </lg>
                     <lb/>
                     <lg n="3">
-                        <l>In dem schweren last der sünden.</l>
+                        <l>In dem schweren last der sünden/</l>
                         <lb/>
                         <l rendition="#et">der zur erd hinunter trukt/</l>
                         <lb/>
@@ -1259,7 +1266,7 @@
                         <lb/>
                         <l rendition="#et">und erzellt so wunder schön</l>
                         <lb/>
-                        <l rendition="#et">wie Gott iede zeit bekrön/</l>
+                        <l rendition="#et">wie Gott jede zeit bekrön/</l>
                         <lb/>
                         <l>daß man seine stapfen sehe</l>
                         <lb/>
@@ -1269,7 +1276,7 @@
                     <lg n="6">
                         <l>Auch das bitter leiden sterben/</l>
                         <lb/>
-                        <l rendition="#et">Deines Heilands/ from[m]er Christ/</l>
+                        <l rendition="#et">Deines Heilands/ frommer Christ/</l>
                         <lb/>
                         <l>wordurch wir das heil erwerben/</l>
                         <lb/>
@@ -1341,9 +1348,9 @@
                         <lb/>
                         <l rendition="#et">gute Rahtschläg auch darzu/</l>
                         <lb/>
-                        <l>gute gsundheit/ langes leben</l>
+                        <l>gute gsundheit/ langes leben/</l>
                         <lb/>
-                        <l>Nun das wöll der Höchste geben:</l>
+                        <l>Nun das wöll der Höchste geben!</l>
                     </lg>
                     <lb/>
                     <lg n="10">
@@ -1402,7 +1409,7 @@
                 </head>
                 <lb/>
                 <lg type="poem">
-                    <l><hi rendition="#in">R</hi>Echt so! Zum drittenmahl Herr <rs type="person"
+                    <l><hi rendition="#in">R</hi>Echt so! zum drittenmahl Herr <rs type="person"
                             key="person_001">Simlers</rs>
                         <rs type="bibl" key="work_001">Bu&#x366;ch</rs> außgehet/</l>
                     <lb/>
@@ -1428,8 +1435,8 @@
                 <p rendition="#aq #et">Sic raptim, abituriens rurſus in
                         palatinatum<lb/> Vovet Reverendo, Doctiſsimóque Do<lb break="no"/>mino,
                         parentis olim &amp; adhuc dum, pa<lb break="no"/>troniq&#x0301;ue loco ſuſpiciundo
-                            authori,<hi rendition="#g #k"><rs type="person" key="person_277">Jo<lb
-                                    break="no"/>hannes Henricus Herderus</rs></hi>,<lb/> paſtor <rs
+                            authori, <hi rendition="#g #k"><rs type="person" key="person_277">Jo<lb
+                                        break="no"/>hannes Henricus Herderus</rs></hi>,<lb/> paſto<choice><sic>t</sic><corr>r</corr></choice> <rs
                             type="place" key="place_097">Eden-Kobianus</rs> inferioris <rs
                             type="place" key="place_096">palati<lb break="no"/>natus</rs>
                         <rs type="place" key="place_001">Helv. Tig.</rs></p>
@@ -1518,7 +1525,7 @@
                     <hi rendition="#aq #b #c">XVII.</hi></head>
                 <lb/>
                 <lg type="poem">
-                    <l><hi rendition="#in">W</hi>Je in dem <rs type="institution" key="institution_002"
+                    <l><hi rendition="#in">W</hi>Ie in dem <rs type="institution" key="institution_002"
                             >Orden</rs>/ der viel frucht und nutzen bringet /</l>
                     <lb/>
                     <l rendition="#et">Gar mancher gute Geist die hohe sinnen schwinget/</l>
@@ -1559,7 +1566,7 @@
                     <lb/>
                     <l>Ihm solches nachzutuhn. Drum mögen andre schreiben</l>
                     <lb/>
-                    <l>So gut ein ieder kan; Ihm sol die Ehre bleiben/</l>
+                    <l>So gut ein jeder kan; Ihm sol die Ehre bleiben/</l>
                     <lb/>
                     <l rendition="#et">Daß Er in disem Land; Wie gleich der Neider lacht;</l>
                     <lb/>
