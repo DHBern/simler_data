@@ -97,25 +97,24 @@
             <lb/>
             
             <lg type="poem">
-            <l>Fort/ fort den Bergen zu&#x366;/ wo rettung iſt zu&#x366;finden/</l>
+            <l><hi rendition="#in">F</hi>ort/ fort den Bergen zu&#x366;/ wo rettung iſt zu&#x366;finden/</l>
             <lb/>
             <l>laß alles hinder dir; du aber bleib nicht hinden;</l>
             <lb/>
-            <l>ſonſt geheſt mit zu&#x366;grund. So ſprach der Himmelsbott</l>
+            <l rendition="#et">ſonſt geheſt mit zu&#x366;grund. So ſprach der Himmelsbott</l>
             <lb/>
-            <l>der Sodom angeſtekt/ zu&#x366; dem gerechten Loth.</l>
+            <l rendition="#et">der Sodom angeſtekt/ zu&#x366; dem gerechten Loth.</l>
             <lb/>
-            <l>Fort/ fort dem Himmel zu&#x366;/ du neübekehrter Sünder/</l>
+               <l>Fort/ fort dem Himmel zu&#x366;/ du neübekehrter Sünder/</l>
             <lb/>
-            <l>Weltliebe/ Wolluſt/ Pracht dich auf der Straaß nicht hinder:</l>
+               <l>Weltliebe/ Wolluſt/ Pracht dich auf der Straaß nicht hinder:</l>
             <lb/>
-            <l>Nur ein mal ſeine hand gelegt an Tugendpflu&#x366;g</l>
+            <l rendition="#et">Nur ein mal ſeine hand gelegt an Tugendpflu&#x366;g</l>
             <lb/>
-            <l>iſt zu&#x366; der Seligkeit beÿ weitem nicht genu&#x366;g.</l>
+            <l rendition="#et">iſt zu&#x366; der Seligkeit beÿ weitem nicht genu&#x366;g.</l>
             </lg>
             <lb/>
             
-            <!-- TODO HiWi: Einzuege unregelmaessig (Stichschrift), nicht kodiert. -->
             <note place="foot" type="bibl" rendition="#aq">Genes.XIX.cap.
             <lb/>
             Luc.XVII.32.
@@ -125,13 +124,13 @@
             Luc.IX.62.</note>
             <lb/>
             
-            <p>Einer Tugendliebenden Jugend in Zürich
-            <lb/>
-            ab der Burgerbibliothec/ für das 1654.
-            <lb/>
-            Jahr verehrt.</p>
-            <lb/>
-            
+            <closer rendition="#right">
+               <salute>
+               Einer Tugendliebenden Jugend in Zürich <lb/>
+               ab der Burgerbibliothec/ für das 1654.<lb/>
+                  Jahr verehrt.
+               </salute>
+            </closer>            
          </div>
       </body>
    </text>

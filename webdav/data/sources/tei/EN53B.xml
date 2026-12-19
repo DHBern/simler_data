@@ -95,46 +95,37 @@
             <p rendition="#aq">Conrad Meÿer, Pictor, fecit.</p>
             </figure>
             <lb/>
-            
             <lg type="poem">
-            <l>Diſes Ungeheür* zu&#x366; da&#x364;mpfen/</l>
+            <l><hi rendition="#in">D</hi>iſes Ungeheür* zu&#x366; da&#x364;mpfen/</l>
+               <note place="right" type="marginalia" rendition="#aq">*Laſterthier</note>
             <lb/>
             <l>jeder wider ſich mu&#x366;ß ka&#x364;mpfen/</l>
             <lb/>
-            <l>mit der Rüſtung angethan/</l>
+            <l rendition="#et">mit der Rüſtung angethan/</l>
             <lb/>
-            <l>die Sant Paul ihm zeigen kan.</l>
+             <note place="left" type="bibl" rendition="#aq">Eph.6.v.11.</note>
+            <l rendition="#et">die Sant Paul ihm zeigen kan.</l>
             <lb/>
             <l>Er mu&#x366;ß ſeinen Leib beza&#x364;mmen;</l>
             <lb/>
+               <note place="left" type="bibl" rendition="#aq">Coloſs.3.v.5</note>
             <l>Glider to&#x364;den; Lüſte ha&#x364;mmen;</l>
             <lb/>
-            <l>ſonſten wider ihn ertho&#x364;nt:</l>
+            <l rendition="#et">ſonſten wider ihn ertho&#x364;nt:</l>
             <lb/>
-            <l>Wer nicht ka&#x364;mpft wird nicht gekro&#x364;nt.</l>
+               <note place="left" type="bibl" rendition="#aq">2.Tim.2.v.5</note>
+            <l rendition="#et">Wer nicht ka&#x364;mpft wird nicht gekro&#x364;nt.</l>
             </lg>
             <lb/>
-            
-            <!-- TODO HiWi: Einzuege unregelmaessig (Stichschrift), nicht kodiert. Die Bibelstellen stehen am linken Rand bei V. 4, 6 und 8; "*Laſterthier" am rechten Rand bei V. 1 ("Ungeheür*"). -->
-            <note place="left" type="bibl" rendition="#aq">Eph.6.v.11.
+            <closer rendition="#right">
+               <salute>
+                  Einer Tugendliebenden Jugend in Zürich<lb/>
+                  ab der Burgerbibliothec/ für das<lb/>
+                  1653. oder erſte nach dem ſchro&#x364;klichen<lb/>
+                  Donner-jahr/ verehrt
+               </salute>
+            </closer>
             <lb/>
-            Coloſs.3.v.5
-            <lb/>
-            2.Tim.2.v.5</note>
-            <lb/>
-            
-            <note place="right" type="marginalia" rendition="#aq">*Laſterthier</note>
-            <lb/>
-            
-            <p>Einer Tugendliebenden Jugend in Zürich
-            <lb/>
-            ab der Burgerbibliothec/ für das
-            <lb/>
-            1653. oder erſte nach dem ſchro&#x364;klichen
-            <lb/>
-            Donner-jahr/ verehrt.</p>
-            <lb/>
-            
          </div>
       </body>
    </text>

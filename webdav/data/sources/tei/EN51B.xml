@@ -58,7 +58,8 @@
                   <repository>Zentralbibliothek Zürich</repository>
                   <idno>
                      <idno type="shelfmark">AZZ 17 : 7</idno>
-                     <idno type="URLCatalogue">https://uzb.swisscovery.ch/permalink/41SLSP_UZB/16q6nq6/alma990054006060205508</idno>
+                     <idno type="URLCatalogue"
+                        >https://uzb.swisscovery.ch/permalink/41SLSP_UZB/16q6nq6/alma990054006060205508</idno>
                      <idno type="URLImages">https://doi.org/10.3931/e-rara-65222</idno>
                      <idno type="DOI">10.3931/e-rara-65222</idno>
                      <idno type="Transkribus">4579087</idno>
@@ -78,7 +79,8 @@
             <language ident="deu">(Früh-)Neuhochdeutsch</language>
          </langUsage>
          <textClass>
-            <classCode scheme="https://www.deutschestextarchiv.de/doku/klassifikation#dwds1main">Belletristik</classCode>
+            <classCode scheme="https://www.deutschestextarchiv.de/doku/klassifikation#dwds1main"
+               >Belletristik</classCode>
          </textClass>
       </profileDesc>
    </teiHeader>
@@ -86,43 +88,39 @@
       <body>
          <div xml:id="n231" type="poem">
             <pb facs="17729206"/>
-            <head rendition="#c">2. Sinnenbild.
+            <head rendition="#b #c">2. Sinnenbild. <lb/> Junger ſu&#x366;chs: Alter brauchs.</head>
             <lb/>
-            Junger ſu&#x366;chs: Alter brauchs.</head>
-            <lb/>
-            
             <figure>
-            <p rendition="#aq">Con. Meÿer fecit.</p>
+               <p rendition="#aq">Con. Meÿer fecit.</p>
             </figure>
             <lb/>
-            
             <lg type="poem">
-            <l>O/ du ſorgenfreÿes Blu&#x366;t/ ſu&#x366;ch/ in friſcher jugend/</l>
-            <lb/>
-            <l>durch die Sinn- und Handarbeit was dich fuhrt zur Tugend;</l>
-            <lb/>
-            <l rendition="#et">was im grawen alter dich nehr- und ehren ſol:</l>
-            <lb/>
-            <l rendition="#et">wie in diſem Sinnenbild/ vorgebildet wol!</l>
-            <lb/>
-            <l>Durch den ſchno&#x364;den Mu&#x364;ſſiggang Fleiſch und Geiſt erſchwachet/</l>
-            <lb/>
-            <l>reicher armet/ und der arm a&#x364;rmer wird gemachet:</l>
-            <lb/>
-            <l rendition="#et">beide bleiben ehrenloſs. Darum liebe Leüth/</l>
-            <lb/>
-            <l rendition="#et">ſu&#x366;chet jung/ und brauchet alt zu&#x366;gelaſſne Beüth.</l>
+               <l><hi rendition="#in">O</hi>/ du ſorgenfreÿes Blu&#x366;t/ ſu&#x366;ch/ in friſcher jugend/</l>
+               <lb/>
+               <l>durch die Sinn- und Handarbeit was dich fuhrt zur Tugend;</l>
+               <lb/>
+               <l rendition="#et">was im grawen alter dich nehr- und ehren ſol:</l>
+               <lb/>
+               <l rendition="#et">wie in diſem Sinnenbild/ vorgebildet wol!</l>
+               <lb/>
+               <l>Durch den ſchno&#x364;den Mu&#x364;ſſiggang Fleiſch und Geiſt erſchwachet/</l>
+               <lb/>
+               <l>reicher armet/ und der arm a&#x364;rmer wird gemachet:</l>
+               <lb/>
+               <l rendition="#et">beide bleiben ehrenloſs. Darum liebe Leüth/</l>
+               <lb/>
+               <l rendition="#et">ſu&#x366;chet jung/ und brauchet alt zu&#x366;gelaſſne Beüth.</l>
             </lg>
             <lb/>
-            
-            <p>Einer Kunſt- und Ehrliebenden Jugend
+            <closer rendition="#right">
+            <salute>
+               Einer Kunſt- und Ehrliebenden Jugend <lb/> 
+               in Zürich/ ab der Burgerbibliothec da-<lb
+                  break="no"/>ſelbſten/ für das 1651. oder erſte nach <lb/> 
+               dem Erdbidemjahr/ verehrt.
+            </salute>
+            </closer>
             <lb/>
-            in Zürich/ ab der Burgerbibliothec da-<lb
-            break="no"/>ſelbſten/ für das 1651. oder erſte nach
-            <lb/>
-            dem Erdbidemjahr/ verehrt.</p>
-            <lb/>
-            
          </div>
       </body>
    </text>

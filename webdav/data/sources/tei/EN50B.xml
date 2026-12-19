@@ -28,7 +28,8 @@
             <bibl type="M">Meyer, Conrad: Kinderzucht. Zürich 1650.</bibl>
             <biblFull>
                <titleStmt>
-                  <title type="main" level="m">Kinderzucht so von der wiegen her angehebt werden</title>
+                  <title type="main" level="m">Kinderzucht so von der wiegen her angehebt
+                     werden</title>
                   <author>
                      <persName ref="http://d-nb.info/gnd/118733273">
                         <surname>Meyer</surname>
@@ -58,7 +59,8 @@
                   <repository>Zentralbibliothek Zürich</repository>
                   <idno>
                      <idno type="shelfmark">AZZ 17 : 6</idno>
-                     <idno type="URLCatalogue">https://uzb.swisscovery.ch/permalink/41SLSP_UZB/16q6nq6/alma990054005880205508</idno>
+                     <idno type="URLCatalogue"
+                        >https://uzb.swisscovery.ch/permalink/41SLSP_UZB/16q6nq6/alma990054005880205508</idno>
                      <idno type="URLImages">https://doi.org/10.3931/e-rara-65221</idno>
                      <idno type="DOI">10.3931/e-rara-65221</idno>
                      <idno type="Transkribus">4579009</idno>
@@ -78,48 +80,47 @@
             <language ident="deu">(Früh-)Neuhochdeutsch</language>
          </langUsage>
          <textClass>
-            <classCode scheme="https://www.deutschestextarchiv.de/doku/klassifikation#dwds1main">Belletristik</classCode>
+            <classCode scheme="https://www.deutschestextarchiv.de/doku/klassifikation#dwds1main"
+               >Belletristik</classCode>
          </textClass>
       </profileDesc>
    </teiHeader>
    <text>
       <body>
-         <div xml:id="EN50B" type="poem">
+         <div xml:id="n230" type="poem">
+            <!-- NW: auf e-rara heisst es im automatisch generierten Titel "so" (s. teiHeader), im Druck richtigerweise "sol"? -->
             <pb facs="17729202"/>
-            <head rendition="#c">1. Sinnenbild.
+            <head rendition="#b #c">1. Sinnenbild. <lb/> Kinderzucht ſol von der wiegen <lb/> her
+               angehebt werden.</head>
             <lb/>
-            Kinderzucht ſol von der wiegen
-            <lb/>
-            her angehebt werden.</head>
-            <lb/>
-            
             <figure/>
             <lg type="poem">
-            <l>Die lieben Kinderlein den Zweiglinen nacharten/</l>
-            <lb/>
-            <l rendition="#et">weil ſie zu biegen ſeind/ eh ſie zu alt erharten.</l>
-            <lb/>
-            <l rendition="#et2">Zu bleiben laſterla&#x364;r/ zu werden tugendfol/</l>
-            <lb/>
-            <l rendition="#et3">ſie von der <unclear>wiegen her</unclear> man recht erziehen ſol.</l>
-            <lb/>
-            <l>Dann wie ein alter Baum nicht anderſt wird gebogen/</l>
-            <lb/>
-            <l rendition="#et">ſo bleibet auch der ma&#x364;nſch gleich wie er iſt erzogen.</l>
-            <lb/>
-            <l rendition="#et2">Drum/ wer an Kindern wil erleben freüd und ehr/</l>
-            <lb/>
-            <l rendition="#et3">der ſpar an ihnen nicht die ru&#x366;ten zucht und lehr.</l>
+               <l><hi rendition="#in">D</hi>ie lieben Kinderlein den Zweiglinen nacharten/</l>
+               <lb/>
+               <l>weil ſie zu biegen ſeind/ eh ſie zu alt erharten.</l>
+               <lb/>
+               <l rendition="#et">Zu bleiben laſterla&#x364;r/ zu werden tugendfol/</l>
+               <lb/>
+               <l rendition="#et">ſie von der <unclear>wiegen her</unclear> man recht erziehen
+                  ſol.</l>
+               <lb/>
+               <l>Dann wie ein alter Baum nicht anderſt wird gebogen/</l>
+               <lb/>
+               <l>ſo bleibet auch der ma&#x364;nſch gleich wie er iſt erzogen.</l>
+               <lb/>
+               <l rendition="#et">Drum/ wer an Kindern wil erleben freüd und ehr/</l>
+               <lb/>
+               <l rendition="#et">der ſpar an ihnen nicht die ru&#x366;ten zucht und lehr.</l>
             </lg>
             <lb/>
-            
-            <p>Einer zartblu&#x364;henden Jugend in Zürich
+            <closer>
+               <salute rendition="#right">
+               Einer zartblu&#x364;henden Jugend in Zürich<lb/> 
+               ab der BurgerBibliothek/ für das<lb/>
+               1650 Jahre/ verehrt.
+               </salute>
+            </closer>
             <lb/>
-            ab der BurgerBibliothek/ für das
-            <lb/>
-            1650 Jahre/ verehrt.</p>
-            <lb/>
-            
          </div>
       </body>
    </text>
