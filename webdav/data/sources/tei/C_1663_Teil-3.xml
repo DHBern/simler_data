@@ -263,7 +263,7 @@
                     <head>
                         <label>[32.]</label>
                         <lb/>
-                        <hi rendition="#b #c">Sommergesang.</hi></head>
+                        <hi rendition="#b #c">[Sommergesang.]</hi></head>
                     <!-- NE: Text wird hier direkt zusammen mit den Musiknoten erscheinen, untenstehende Transkription kann also später gelöscht werden. -->
                     <lb/>
                     <lg type="poem">
@@ -457,7 +457,7 @@
                 <div n="2" xml:id="n34">
                     <head><label>[34.]</label>
                         <lb/>
-                        <hi rendition="#b #c">Herbstgesang.</hi></head>
+                        <hi rendition="#b #c">[Herbstgesang.]</hi></head>
                     <!-- NE: Text wird hier direkt zusammen mit den Musiknoten erscheinen, untenstehende Transkription kann also später gelöscht werden. -->
                     <lb/>
                     <lg type="poem">
@@ -658,7 +658,7 @@
                 <div n="2" xml:id="n36">
                     <head><label>[36.]</label>
                         <lb/>
-                        <hi rendition="#b #c">Wintergesang.</hi></head>
+                        <hi rendition="#b #c">[Wintergesang.]</hi></head>
                     <!-- NE: Text wird hier direkt zusammen mit den Musiknoten erscheinen, untenstehende Transkription kann also später gelöscht werden. -->
                     <lb/>
                     <lg type="poem">
@@ -3852,7 +3852,7 @@
                             <lb/>
                             <l>Des Herren güt’ und gnad nicht weich</l>
                             <lb/>
-                            <l rendition="#et">vom Waserhauß und Stammen:</l>
+                            <l rendition="#et">vom <hi rendition="#larger">Waserhauß</hi> und Stammen:</l>
                             <lb/>
                             <l><hi rendition="#larger">Orellengschlecht</hi> bleib segenreich/</l>
                             <lb/>
@@ -4029,7 +4029,7 @@
                 <div n="2" xml:id="n58">
                     <head><label>[58.]</label>
                         <lb/>
-                        <hi rendition="#b #c">Das eilffte Hochzeitgesang.</hi></head>
+                        <hi rendition="#b #c">[Das eilffte Hochzeitgesang.]</hi></head>
                     <lb/>
 
                     <lg type="poem">
@@ -4136,7 +4136,7 @@
                 <div n="2" xml:id="n59">
                     <head><label>[59.]</label>
                         <lb/>
-                        <hi rendition="#b #c">Das zwölffte Hochzeit- und Wunschgesang.</hi></head>
+                        <hi rendition="#b #c">[Das zwölffte Hochzeit- und Wunschgesang.]</hi></head>
                     <lb/>
 
                     <lg type="poem">
@@ -4275,8 +4275,8 @@
                 <div n="2" xml:id="n60">
                     <head><label>[60.]</label>
                         <lb/>
-                        <hi rendition="#b #c">Das dreyzehende Hochzeitgesang. Von Würde des
-                            Ehestands.</hi></head>
+                        <hi rendition="#b #c">[Das dreyzehende Hochzeitgesang. Von Würde des
+                            Ehestands.]</hi></head>
                     <lb/>
                     <p rendition="#c">In der weise: Myncia du Glantz der Erden.</p>
                     <lb/>
@@ -4527,7 +4527,11 @@
 
                     <p>
                         <hi rendition="#b #c"><lb/>Den 24. Tag Weinmonat/ 1642.</hi>
-                        <lb/><hi rendition="#c">O Zierlich Frücht von gruenenden Zweyg<lb break="no"
+                        </p>
+                    
+                        <milestone unit="section" rendition="#hr"/>
+                        
+                        <p><lb/><hi rendition="#c">O Zierlich Frücht von gruenenden Zweyg<lb break="no"
                             />schossen!</hi></p>
                     <lb/>
 
@@ -5096,6 +5100,8 @@
                         <lb/>
                     </lg>
                 </div>
+                
+                <milestone unit="section" rendition="#hr"/>
 
                 <div n="2" xml:id="n64.1">
                     <head><label>[64.1.]</label>
@@ -5168,6 +5174,8 @@
                     </lg>
                     <lb/>
                 </div>
+                
+                <milestone unit="section" rendition="#hr"/>
 
                 <div n="2" xml:id="n65.1">
                     <head><label>[65.1.]</label>
@@ -6840,6 +6848,8 @@
                         <lb/>
                     </lg>
                 </div>
+                
+                <milestone unit="section" rendition="#hr"/>
 
                 <div n="2" xml:id="n74">
                     <head><label>[74.]</label>
@@ -7211,6 +7221,8 @@
                         <lb/>
                     </lg>
                 </div>
+                
+                <milestone unit="section" rendition="#hr"/>
 
                 <div n="2" xml:id="n77">
                     <head><label>[77.]</label>
