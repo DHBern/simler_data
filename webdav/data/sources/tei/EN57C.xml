@@ -7,7 +7,7 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title type="main">fünf Sinnen rechter Sinn Bringet Leib und Seel Gewinn</title>
+            <title type="main"> Der fünf Sinnen rechter Sinn Bringet Leib und Seel Gewinn</title>
             <author>
                <persName ref="http://d-nb.info/gnd/118733273">
                   <surname>Meyer</surname>
@@ -82,14 +82,13 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- Zierinitialen codieren? -->
    <text>
       <body>
          <div xml:id="n236" type="poem">
             <pb facs="17729231"/>
             <head rendition="#c">Der fünf Sinnen rechter Sinn Bringet Leib und Seel Gewinn.</head>
             <lb/>
-            
-            <!-- TODO HiWi: der Text "Wann dein wort ... Pſal: CXIX" steht im aufgeschlagenen Buch der Radierung. -->
             <figure>
             <p>Wan&#x303;
             <lb/>
@@ -110,7 +109,6 @@
             <lb/>
             verſtändig
             <lb/>
-            
             O HERR/
             <lb/>
             Dein Wort
@@ -127,20 +125,22 @@
             <lb/>
             CXIX
             <lb/>
-            
             <hi rendition="#aq">Con: Meÿer fecit.</hi></p>
             </figure>
             <lb/>
             
             <lg type="poem">
-            <l>O Scho&#x364;pfer/ der du mir der Sinnen fünf gegeben/</l>
+            <lg n="1">
+            <l><hi rendition="#in">O</hi> Scho&#x364;pfer/ der du mir der Sinnen fünf gegeben/</l>
             <lb/>
             <l>die auch den Thieren gmein: verhu&#x364;t ein thieriſch Leben:</l>
             <lb/>
             <l rendition="#et">von eitelm Augenluſt abwende mein Geſicht/</l>
             <lb/>
             <l rendition="#et">daß ich es nur auf gu&#x366;ts/ und auf das Ewig richt!</l>
+            </lg>
             <lb/>
+            <lg n="2">
             <l>Verleümdung/ <anchor xml:id="a1"/><unclear>A&#x364;</unclear><note type="annotation" targetEnd="a1"><p>Unklar, ob kleines oder grosses "A" gemeint. Im Kontext müsste es gross sein, aber andernorts wird ein grosses "A" mit kleinem "e" anders geschrieben (vgl. "Abriß und Beſchreibung der XII Monaten", Zeile 11)</p></note>rgernus/ Gedicht und falſche Lehre/</l>
             <lb/>
             <l>auch Narꝛentheidigung nicht mein Gehör verſehre:</l>
@@ -148,6 +148,7 @@
             <l rendition="#et">das ſeligmachend Wort in meinen <unclear>o</unclear>hren kling/</l>
             <lb/>
             <l rendition="#et">und von den ſelbigen hineÿn zum hertzen dring!</l>
+            </lg>
             <lb/>
             <l>O das ich den Geruch alſo gebrauch auf erden/</l>
             <lb/>
@@ -157,6 +158,7 @@
             <lb/>
             <l rendition="#et">ein gla&#x364;übiges Geba&#x364;tt/ und ein demu&#x364;tig hertz!</l>
             <lb/>
+            <lg n="3">
             <l>Beÿ dem Geſchmak/ <hi rendition="#aq">ô</hi> Herꝛ/ im Trinken oder Eſſen/</l>
             <lb/>
             <l>laß dein/ alß Gebers/ mich zu&#x366; keiner zeit vergeſſen:</l>
@@ -164,7 +166,9 @@
             <l rendition="#et">damit ich ma&#x364;ſſig bleib/ und nicht durch Speiß und Trank/</l>
             <lb/>
             <l rendition="#et">am Leib und an der Seel mich ſelber mache krank!</l>
+            </lg>
             <lb/>
+            <lg n="4">
             <l>O Ho&#x364;chſter/ gib mir mehr Empfindung deiner Gu&#x364;te/</l>
             <lb/>
             <l>alß aber deines <unclear>z</unclear>orns: vor Sünden mich behu&#x364;te/</l>
@@ -173,15 +177,19 @@
             <lb/>
             <l rendition="#et">mein und des Na&#x364;chſten Creütz/ und Troſt im ſterben find!</l>
             </lg>
-            <lb/>
+               <lb/>
+            </lg>
             
-            <p>Einer Kunſt- und Tugendliebenden Jugend
-            <lb/>
-            in Zürich/ ab der Burgerbibliothec
-            <lb/>
-            für das 165<anchor xml:id="a2"/>7<note type="annotation" targetEnd="a2"><p>6 nachträglich mit 7 überschrieben. Unklar, von wem.</p></note>. Jahr/ verehrt.</p>
-            <lb/>
-            
+            <closer rendition="#right">
+               <salute>
+                  Einer Kunſt- und Tugendliebenden Jugend
+                  <lb/>
+                  in Zürich/ ab der Burgerbibliothec
+                  <lb/>
+                  für das 165<anchor xml:id="a2"/>7<note type="annotation" targetEnd="a2"><p>6 nachträglich mit 7 überschrieben. Unklar, von wem.</p></note>. Jahr/ verehrt.
+                  <!-- eine inline-note für die mit einer 7 überschriebene 6 wird hier nicht akzeptiert? -->
+               </salute>
+            </closer>   
          </div>
       </body>
    </text>

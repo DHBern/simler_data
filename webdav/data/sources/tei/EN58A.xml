@@ -90,73 +90,68 @@
             <lb/>
             
             <milestone unit="section" rendition="#hr"/>
+            
+            <note place="left" type="marginalia" rendition="#aq"><hi rendition="#i">B. Auguſtinus</hi>
+               <lb/>
+               <hi rendition="#i">Lib. de Civita-<lb
+                  break="no"/>te Dei, cap.</hi> 21.
+               <lb/>
+               
+               <hi rendition="#in">U</hi>t in fidibus
+               <lb/>
+               ac tibiis, atque
+               <lb/>
+               cantu ipſo, ac
+               <lb/>
+               voce concen-<lb
+                  break="no"/>tus eſt quidam
+               <lb/>
+               tenendus ex di
+               <lb/>
+               ſtinctis ſonis,
+               <lb/>
+               quem immu-<lb
+                  break="no"/>tatum aut di-<lb
+                     break="no"/>ſcrepantem au
+               <lb/>
+               res eruditæ fer-<lb
+                  break="no"/>re non poſſunt,
+               <lb/>
+               isq&#x301;ue concen-<lb
+                  break="no"/>tus ex diſſimil-<lb
+                     break="no"/>limarum vo-<lb
+                        break="no"/>cum modera-<lb
+                           break="no"/>tione, concors
+               <lb/>
+               tamen efficitur
+               <lb/>
+               &amp; congruens:
+               <lb/>
+               Sic ex ſummis
+               <lb/>
+               &amp; mediis, &amp; in-<lb
+                  break="no"/>fimis interje-<lb
+                     break="no"/>ctis ordinibus
+               <lb/>
+               ut ſonis mode-<lb
+                  break="no"/>ratam ratione
+               <lb/>
+               civitatem con-<lb
+                  break="no"/>ſenſu diſſimil-<lb
+                     break="no"/>limorum con-<lb
+                        break="no"/>cinere, &amp; quæ
+               <lb/>
+               harmonia à
+               <lb/>
+               mu-</note>
             <figure>
             <p><hi rendition="#aq">CONCORDIA
             <lb/>
             CŒLESTIS HARMO-<lb
             break="no"/>NIA.</hi>
             <lb/>
-            
             RS. fecit.</p>
-            </figure>
-            <lb/>
-            
-            <!-- TODO HiWi: die lateinischen Zitate stehen links und rechts der Radierung. -->
-            <note place="left" type="marginalia" rendition="#aq"><hi rendition="#i">B. Auguſtinus</hi>
-            <lb/>
-            <hi rendition="#i">Lib. de Civita-<lb
-            break="no"/>te Dei, cap.</hi> 21.
-            <lb/>
-            
-            <hi rendition="#in">U</hi>t in fidibus
-            <lb/>
-            ac tibiis, atque
-            <lb/>
-            cantu ipſo, ac
-            <lb/>
-            voce concen-<lb
-            break="no"/>tus eſt quidam
-            <lb/>
-            tenendus ex di
-            <lb/>
-            ſtinctis ſonis,
-            <lb/>
-            quem immu-<lb
-            break="no"/>tatum aut di-<lb
-            break="no"/>ſcrepantem au
-            <lb/>
-            res eruditæ fer-<lb
-            break="no"/>re non poſſunt,
-            <lb/>
-            isq&#x301;ue concen-<lb
-            break="no"/>tus ex diſſimil-<lb
-            break="no"/>limarum vo-<lb
-            break="no"/>cum modera-<lb
-            break="no"/>tione, concors
-            <lb/>
-            tamen efficitur
-            <lb/>
-            &amp; congruens:
-            <lb/>
-            Sic ex ſummis
-            <lb/>
-            &amp; mediis, &amp; in-<lb
-            break="no"/>fimis interje-<lb
-            break="no"/>ctis ordinibus
-            <lb/>
-            ut ſonis mode-<lb
-            break="no"/>ratam ratione
-            <lb/>
-            civitatem con-<lb
-            break="no"/>ſenſu diſſimil-<lb
-            break="no"/>limorum con-<lb
-            break="no"/>cinere, &amp; quæ
-            <lb/>
-            harmonia à
-            <lb/>
-            mu-</note>
-            <lb break="no"/>
-            
+            </figure>   
             <note place="right" type="marginalia" rendition="#aq">muſicis dicitur
             <lb/>
             in cantu, eam
@@ -221,6 +216,7 @@
             <milestone unit="section" rendition="#hr"/>
             <lb/>
             
+            <cb type="start"/>
             <lg>
             <head rendition="#aq #c">Cantus.</head>
             <lb/>
@@ -236,6 +232,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Altus.</head>
             <lb/>
@@ -251,6 +248,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Tenor.</head>
             <lb/>
@@ -266,6 +264,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Baſis.</head>
             <lb/>
@@ -280,9 +279,12 @@
             <l>barte/ und auf die kleider fleußt.</l>
             </lg>
             <lb/>
+            <cb type="end"/>
             
-            <!-- TODO HiWi: Strophe 1 = Text der vier Stimmen oben; Notenbilder nicht kodiert. -->
+            <milestone unit="section" rendition="#hr"/>
+            
             <lg type="poem">
+            <cb type="start"/>
             <lg n="2">
             <head rendition="#c"><num>2.</num></head>
             <lb/>
@@ -317,6 +319,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="4">
             <head rendition="#c"><num>4.</num></head>
             <lb/>
@@ -351,6 +354,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="6">
             <head rendition="#c"><num>6.</num></head>
             <lb/>
@@ -385,6 +389,9 @@
             </lg>
             <lb/>
             </lg>
+            <cb type="end"/>
+            
+            <milestone unit="section" rendition="#hr"/>
             
             <p rendition="#c">Einer kunſt- und tugendliebenden Jugend in Zu&#x364;rich/ ab der Burger-Bibliothek zur neuen Jahrſchenke verehrt/
             <lb/>

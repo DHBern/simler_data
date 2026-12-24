@@ -89,13 +89,14 @@
             <figure>
             <p>j.
             <lb/>
-            <hi rendition="#aq">Con: Meÿer fecit et excu:
-            <lb/>
-            1646</hi></p>
+            <hi rendition="#aq">Con: Meÿer fecit et excu:</hi></p>
             </figure>
-            <!-- TODO HiWi: "1646" steht unter dem Plattenrand, also ausserhalb der Radierung (hi muesste geteilt werden); die Zeigehand vor "Discantus" ist nicht transkribiert. -->
+            <lb/>
+            <p rendition="#aq">1646</p>
+            <!-- NW: Zeigehand vor "Discantus" ist nach wie vor nicht transkribiert. -->
             <lb/>
             
+            <cb type="start"/>
             <lg>
             <head rendition="#aq #c">Diſcantus.</head>
             <lb/>
@@ -113,6 +114,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Altus.</head>
             <lb/>
@@ -130,6 +132,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Tenor.</head>
             <lb/>
@@ -147,6 +150,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Baſis.</head>
             <lb/>
@@ -163,8 +167,11 @@
             <l>Den der Zefyr mit Blu&#x366;men beſa&#x364;yet.</l>
             </lg>
             <lb/>
+            <cb type="end"/>
                         
-            <!-- TODO HiWi: Strophe 1 = Text der vier Stimmen oben; Notenbilder nicht kodiert. -->
+            <milestone unit="section" rendition="#hr"/>            
+                    
+            <cb type="start"/>
             <lg type="poem">
             <lg n="2">
             <head rendition="#c"><num>2.</num></head>
@@ -217,6 +224,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="5">
             <head rendition="#c"><num>5.</num></head>
             <lb/>
@@ -268,6 +276,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="8">
             <head rendition="#c"><num>8.</num></head>
             <lb/>
@@ -319,6 +328,7 @@
             </lg>
             <lb/>
             </lg>
+            <cb type="end"/>
             
          </div>
       </body>

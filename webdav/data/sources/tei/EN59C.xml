@@ -74,7 +74,7 @@
       <body>
          <div xml:id="n78" type="poem">
             <pb facs="17729243"/>
-            <head rendition="#c">Regenten-Kleinodt:
+            <head rendition="#b #c">Regenten-Kleinodt:
             <lb/>
             Oder/
             <lb/>
@@ -108,6 +108,8 @@
             <lb/>
             
             <milestone unit="section" rendition="#hr"/>
+            
+            <cb type="start"/>
             <lg>
             <head rendition="#aq #c #g #k">CANTUS.</head>
             <lb/>
@@ -125,6 +127,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c #g #k">TENOR.</head>
             <lb/>
@@ -142,6 +145,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c #g #k">ALTUS.</head>
             <lb/>
@@ -159,6 +163,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c #g #k">BASIS.</head>
             <lb/>
@@ -175,64 +180,36 @@
             <l>richt/ regier/ verfechte.</l>
             </lg>
             <lb/>
+            <cb type="end"/>
             
             <milestone unit="section" rendition="#hr"/>
-            <p rendition="#c">Diſer Pſalm mag auch geſungen werden in der Geſangweiſe:
+            <p rendition="#b #c">Diſer Pſalm mag auch geſungen werden in der Geſangweiſe:
             <lb/>
             Jeſus/ waarer Gottes Sohn/ ꝛc.</p>
             <lb/>
-            
-            <!-- TODO HiWi: die 13 Randtitel stehen im Export nicht an ihrer Stelle; sie gehoeren (Strophe.Vers) zu 1.1, 2.4, 2.6, 3.2, 4.1, 5.1, 7.1, 9.1, 10.1, 11.1, 12.1, 12.4 und 13.4. Strophe 1 = Text der vier Stimmen. -->
-            <note place="left" type="marginalia">David bittet
-            <lb/>
-            fu&#x364;r Salom<anchor xml:id="a1"/>o<note type="annotation" targetEnd="a1"><p>Teilweise fehlende Tinte.</p></note>n:
-            <lb/>
-            daß Gott ihn
-            <lb/>
-            begaabe 1. mit
-            <lb/>
-            Gerechtigkeit.
-            <lb/>
-            2. Jhm o&#x364;ffne
-            <lb/>
-            ſeine Gerichte:
-            <lb/>
-            und lehrt hie-<lb
-            break="no"/>mit alle Re-<lb
-            break="no"/>genten/ wie ſie
-            <lb/>
-            regieren ſollen.</note>
-            <lb/>
-            
-            <note place="left" type="marginalia">Fru&#x364;cht eines
-            <lb/>
-            rechten Regi-<lb
-            break="no"/>ments.</note>
-            <lb/>
-            <note place="left" type="marginalia">1. Frid und Ge-<lb
-            break="no"/>rechtigkeit.</note>
-            <lb/>
-            <note place="left" type="marginalia">2. Schutz der
-            <lb/>
-            armen.</note>
-            <lb/>
-            <note place="left" type="marginalia">3. Waarer
-            <lb/>
-            glaub und Got-<lb
-            break="no"/>tesforcht.</note>
-            <lb/>
-            <note place="left" type="marginalia">4. Gemeiner
-            <lb/>
-            wolſtand und
-            <lb/>
-            verbeſſerung
-            <lb/>
-            aller ma&#x364;ng-<lb
-            break="no"/>len.</note>
-            <lb/>
-            
+                        
+            <cb type="start"/>
             <lg type="poem">
-            <lg>
+            <lg n="1">
+               <note place="left" type="marginalia">David bittet
+                  <lb/>
+                  fu&#x364;r Salom<anchor xml:id="a1"/>o<note type="annotation" targetEnd="a1"><p>Teilweise fehlende Tinte.</p></note>n:
+                  <lb/>
+                  daß Gott ihn
+                  <lb/>
+                  begaabe 1. mit
+                  <lb/>
+                  Gerechtigkeit.
+                  <lb/>
+                  2. Jhm o&#x364;ffne
+                  <lb/>
+                  ſeine Gerichte:
+                  <lb/>
+                  und lehrt hie-<lb
+                     break="no"/>mit alle Re-<lb
+                        break="no"/>genten/ wie ſie
+                  <lb/>
+                  regieren ſollen.</note>
             <l><hi rendition="#in">H</hi>Erꝛſcher auf dem ho&#x364;chſten thron/</l>
             <lb/>
             <l>gib dem Ko&#x364;nig/ Ko&#x364;nigs-ſohn</l>
@@ -247,24 +224,33 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="2">
             <l>Daß er/ nach gewiſſen/ richt/</l>
             <lb/>
             <l>reich- und armer ha&#x364;ndel ſchlicht/</l>
             <lb/>
             <l rendition="#et">ohn perſon anſehen:</l>
             <lb/>
+               <note place="left" type="marginalia">Fru&#x364;cht eines
+                  <lb/>
+                  rechten Regi-<lb
+                     break="no"/>ments.</note>
             <l>alßdann werden u&#x364;beral/</l>
             <lb/>
             <l>ſo zu berge/ ſo zu thal/</l>
             <lb/>
+               <note place="left" type="marginalia">1. Frid und Ge-<lb
+                  break="no"/>rechtigkeit.</note>
             <l rendition="#et">Frid und Recht aufgehen.</l>
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="3">
             <l>Diſer Ko&#x364;nig/ from&#x342; und frey/</l>
             <lb/>
+               <note place="left" type="marginalia">2. Schutz der
+                  <lb/>
+                  armen.</note>
             <l>wird den armen ſtehen bey</l>
             <lb/>
             <l rendition="#et">wider gwalt auf erden:</l>
@@ -277,7 +263,11 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="4">
+               <note place="left" type="marginalia">3. Waarer
+                  <lb/>
+                  glaub und Got-<lb
+                     break="no"/>tesforcht.</note>
             <l>Jederman mit forchten ihn</l>
             <lb/>
             <l>wird verehren fo&#x364;rterhin</l>
@@ -292,7 +282,15 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="5">
+               <note place="left" type="marginalia">4. Gemeiner
+                  <lb/>
+                  wolſtand und
+                  <lb/>
+                  verbeſſerung
+                  <lb/>
+                  aller ma&#x364;ng-<lb
+                     break="no"/>len.</note>
             <l>Einem Regen er geleicht/</l>
             <lb/>
             <l>der von oben ab befeucht</l>
@@ -306,39 +304,9 @@
             <l rendition="#et">wird er gleich gepriſen.</l>
             </lg>
             <lb/>
-            
-            <note place="left" type="marginalia">5. Mehrung
-            <lb/>
-            des Reychs.</note>
-            <lb/>
-            
-            <note place="left" type="marginalia">Widera&#x364;ferung
-            <lb/>
-            der eigenſchaf-<lb
-            break="no"/>ten eines guten
-            <lb/>
-            Regenten/ da-<lb
-            break="no"/>rauß vorge-<lb
-            break="no"/>meldte Fru&#x364;cht
-            <lb/>
-            entſpringen.</note>
-            <lb/>
-            
-            <note place="left" type="marginalia">Belohnung ei-<lb
-            break="no"/>nes trewen Re-<lb
-            break="no"/>genten.
-            <lb/>
-            1. Langes Le-<lb
-            break="no"/>ben.
-            <lb/>
-            2. Reichtage.
-            <lb/>
-            3. Gunſt und
-            <lb/>
-            ehre.</note>
-            <lb/>
-            
-            <lg>
+
+            <cb/>
+            <lg n="6">
             <l>Nun/ zu diſes Ko&#x364;nigs zeit/</l>
             <lb/>
             <l>wird der grechte/ ſonder ſtreit/</l>
@@ -353,7 +321,10 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="7">
+               <note place="left" type="marginalia">5. Mehrung
+                  <lb/>
+                  des Reychs.</note>
             <l>Er wird herꝛſchen nah und fehr/</l>
             <lb/>
             <l>ja/ von eim zum andern Meer/</l>
@@ -368,7 +339,7 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="8">
             <l>Meer- und Jnslen-ko&#x364;nig ſich</l>
             <lb/>
             <l>mit geſcha&#x364;nke williglich</l>
@@ -383,7 +354,17 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="9">
+               <note place="left" type="marginalia">Widera&#x364;ferung
+                  <lb/>
+                  der eigenſchaf-<lb
+                     break="no"/>ten eines guten
+                  <lb/>
+                  Regenten/ da-<lb
+                     break="no"/>rauß vorge-<lb
+                        break="no"/>meldte Fru&#x364;cht
+                  <lb/>
+                  entſpringen.</note>
             <l>Dann den arm-verlaßnen mann</l>
             <lb/>
             <l>wird er retten/ und fortan</l>
@@ -398,7 +379,19 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="10">
+               <note place="left" type="marginalia">Belohnung ei-<lb
+                  break="no"/>nes trewen Re-<lb
+                     break="no"/>genten.
+                  <lb/>
+                  1. Langes Le-<lb
+                     break="no"/>ben.
+                  <lb/>
+                  2. Reichtage.
+                  <lb/>
+                  3. Gunſt und
+                  <lb/>
+                  ehre.</note>
             <l>Er wird leben/ und zugleich</l>
             <lb/>
             <l>wird ihm das Arabiſch Reych</l>
@@ -411,40 +404,11 @@
             <lb/>
             <l rendition="#et">wu&#x364;nſchen mit lobſingen<anchor xml:id="a2"/>.<note type="annotation" targetEnd="a2"><p>Tintenabdruck über dem Punkt.</p></note></l>
             </lg>
-            <lb/>
             
-            <note place="left" type="marginalia">4. Fruchtbar-<lb
-            break="no"/>keit des Lands.</note>
-            <lb/>
-            
-            <note place="left" type="marginalia">5. Mehrung
-            <lb/>
-            des Volks.</note>
-            <lb/>
-            
-            <note place="left" type="marginalia">6. Ehrlicher
-            <lb/>
-            Nam&#x303;/ und lob-<lb
-            break="no"/>liches geda&#x364;cht-<lb
-            break="no"/>nuß under allen
-            <lb/>
-            vo&#x364;lkern.</note>
-            <lb/>
-            
-            <note place="left" type="marginalia">Untertahnen
-            <lb/>
-            ſollen Gott lo-<lb
-            break="no"/>ben/ und ihm
-            <lb/>
-            danken wann
-            <lb/>
-            er gute Regen-<lb
-            break="no"/>ten und Oberen
-            <lb/>
-            gibt.</note>
-            <lb/>
-            
-            <lg>
+            <cb/>
+            <lg n="11">
+               <note place="left" type="marginalia">4. Fruchtbar-<lb
+                  break="no"/>keit des Lands.</note>
             <l>Wirfft man auß/ auf du&#x364;rꝛer heid/</l>
             <lb/>
             <l>eine handfol vom getreid/</l>
@@ -459,13 +423,23 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="12">
+               <note place="left" type="marginalia">5. Mehrung
+                  <lb/>
+                  des Volks.</note>
             <l>Wolbewohnte Sta&#x364;tte man/</l>
             <lb/>
             <l>gru&#x364;nend wie das graß voran/</l>
             <lb/>
             <l rendition="#et">fo&#x364;rterhin wird ſehen:</l>
             <lb/>
+               <note place="left" type="marginalia">6. Ehrlicher
+                  <lb/>
+                  Nam&#x303;/ und lob-<lb
+                     break="no"/>liches geda&#x364;cht-<lb
+                        break="no"/>nuß under allen
+                  <lb/>
+                  vo&#x364;lkern.</note>
             <l>Diſes Ko&#x364;nigs Nam&#x342; ſo lang/</l>
             <lb/>
             <l>alß die Sonn behalt den gang/</l>
@@ -474,13 +448,24 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="13">
             <l>Alle vo&#x364;lker werden ſich</l>
             <lb/>
             <l>in ihm ſa&#x364;gnen ewiglich/</l>
             <lb/>
             <l rendition="#et">und ihn ſelig preiſen:</l>
             <lb/>
+               <note place="left" type="marginalia">Untertahnen
+                  <lb/>
+                  ſollen Gott lo-<lb
+                     break="no"/>ben/ und ihm
+                  <lb/>
+                  danken wann
+                  <lb/>
+                  er gute Regen-<lb
+                     break="no"/>ten und Oberen
+                  <lb/>
+                  gibt.</note>
             <l>Jſraels Gott in der Gmein/</l>
             <lb/>
             <l>weil er wunder wu&#x364;rkt allein/</l>
@@ -489,7 +474,7 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="14">
             <l>Hochgelobet immer werd</l>
             <lb/>
             <l>ſein ſo werther Nam&#x342; auf Erd</l>
@@ -505,15 +490,18 @@
             <lb/>
             </lg>
             
-            <p rendition="#c">Getrukt in dem Fridenwu&#x364;nſchenden
-            <lb/>
-            Heiljahr:
-            <lb/>
-            Herꝛ Rahn <hi rendition="#aq">V</hi>ns <hi rendition="#aq">L</hi>ange ze<hi rendition="#aq">I</hi>t <hi rendition="#aq">IM</hi> Fr<hi rendition="#aq">ID</hi>en
-            <lb/>
-            re<hi rendition="#aq">C</hi>ht reg<hi rendition="#aq">I</hi>er.</p>
-            <lb/>
-            
+            <closer rendition="#b #c">
+            <dateline>
+               Getrukt in dem Fridenwu&#x364;nſchenden
+               <lb/>
+               Heiljahr:
+               <lb/>
+               Herꝛ Rahn <hi rendition="#aq">V</hi>ns <hi rendition="#aq">L</hi>ange ze<hi rendition="#aq">I</hi>t <hi rendition="#aq">IM</hi> Fr<hi rendition="#aq">ID</hi>en
+               <lb/>
+               re<hi rendition="#aq">C</hi>ht reg<hi rendition="#aq">I</hi>er.
+            </dateline>
+            </closer>
+            <cb type="end"/>
          </div>
       </body>
    </text>

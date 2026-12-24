@@ -82,6 +82,7 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- Zierinitialen kodieren? -->
    <text>
       <body>
          <div xml:id="n235" type="poem">
@@ -99,7 +100,6 @@
             fecit.</p>
             </figure>
             <lb/>
-            <!-- NW: Bzgl. Stichschrift / Initialen bin ich mir nicht sicher, wie ich diese zu kodieren habe.-->
             <lg type="poem">
             <l><hi rendition="#in">S</hi>o ungeleich gelebt/ ſo ungeleich geſtorben:</l>
             <lb/>
@@ -109,7 +109,7 @@
             <lb/>
             <l rendition="#et">in ho&#x364;chſter Seligkeit: Ô ſcho&#x364;nſter Gnadenlohn!</l>
             <lb/>
-               <l><hi rendition="#in">D</hi>er Laſterfolle Wanſt wolt nie der Sünd abſterben/</l>
+               <l>Der Laſterfolle Wanſt wolt nie der Sünd abſterben/</l>
             <lb/>
             <l>deß ſtirbet er zu&#x366;letzt zum ewigen verderben:</l>
             <lb/>

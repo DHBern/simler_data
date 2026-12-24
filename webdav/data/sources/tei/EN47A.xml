@@ -84,13 +84,14 @@
    </teiHeader>
    <text>
       <body>
-         <div xml:id="EN47A" type="poem">
+         <div xml:id="n32" type="poem">
             <pb facs="17762293"/>
             <figure>
             <p rendition="#aq">C. Meÿer fecit, et ex:</p>
             </figure>
             <lb/>
             
+            <cb type="start"/>
             <lg>
             <head rendition="#aq #c #g #k">CANTUS.</head>
             <lb/>
@@ -112,6 +113,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c #g #k">TENOR.</head>
             <lb/>
@@ -133,6 +135,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c #g #k">ALTUS.</head>
             <lb/>
@@ -154,6 +157,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c #g #k">BASIS.</head>
             <lb/>
@@ -174,8 +178,11 @@
             <l>Die Saaten/ fru&#x364;h vnd ſpaat.</l>
             </lg>
             <lb/>
+            <cb type="end"/>
             
-            <!-- TODO HiWi: Strophe 1 = Text der vier Stimmen oben (Cantus-Basis); Notenbilder nicht kodiert. -->
+            <milestone unit="section" rendition="#hr"/> 
+            
+            <cb type="start"/>
             <lg type="poem">
             <lg n="2">
             <head rendition="#c"><num>2.</num></head>
@@ -219,6 +226,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="4">
             <head rendition="#c"><num>4.</num></head>
             <lb/>
@@ -261,6 +269,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="6">
             <head rendition="#c"><num>6.</num></head>
             <lb/>
@@ -303,6 +312,9 @@
             </lg>
             <lb/>
             </lg>
+            <cb type="end"/>
+            
+            <milestone unit="section" rendition="#hr"/> 
             
             <p rendition="#c">Mag auch geſungen werden in der melodey: Der Fru&#x364;hling ſcho&#x364;n hardringen thu&#x366;t/ ꝛc.</p>
             <lb/>

@@ -82,11 +82,13 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- wie wird die "melodey" zuunterst kodiert? -->
    <text>
       <body>
-         <div xml:id="EN48A" type="poem">
+         <div xml:id="n34" type="poem">
             <pb facs="17729194"/>
             <figure/>
+            <cb type="start"/>
             <lg>
             <head rendition="#aq #c">Cantus.</head>
             <lb/>
@@ -104,6 +106,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Altus.</head>
             <lb/>
@@ -121,6 +124,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Tenor.</head>
             <lb/>
@@ -138,6 +142,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Baſis.</head>
             <lb/>
@@ -154,9 +159,12 @@
             <l>Die Sonn der Waag nicht weit.</l>
             </lg>
             <lb/>
+            <cb type="end"/>
             
-            <!-- TODO HiWi: Strophe 1 = Text der vier Stimmen oben; Notenbilder nicht kodiert. -->
+            <milestone unit="section" rendition="#hr"/> 
+            
             <lg type="poem">
+            <cb type="start"/>
             <lg n="2">
             <head rendition="#c"><num>2.</num></head>
             <lb/>
@@ -208,6 +216,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="5">
             <head rendition="#c"><num>5.</num></head>
             <lb/>
@@ -259,6 +268,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="8">
             <head rendition="#c"><num>8.</num></head>
             <lb/>
@@ -308,16 +318,18 @@
             <lb/>
             <l>Des Glaubens Fruchtbarkeit.</l>
             </lg>
-            <lb/>
             </lg>
-            
+            <cb type="end"/>
+            <lb/>
+            <milestone unit="section" rendition="#hr"/> 
+<!-- wird die "melodey" speziell markiert? -->
             <p>Mag auch geſungen werden in der melodey: Bey mir mein Hertz/ ꝛc.</p>
             <lb/>
             
-            <p>Einer Ehrliebenden jungen Burgerſchafft zu&#x366; Zürich/ ab der Burger-<lb
-            break="no"/>Bibliothek für das 1648. Jahre/ verehrt.</p>
-            <lb/>
-            
+            <closer rendition="#right #smaller">
+               Einer Ehrliebenden jungen Burgerſchafft zu&#x366; Zürich/ ab der Burger-<lb
+                  break="no"/>Bibliothek für das 1648. Jahre/ verehrt.
+            </closer>
          </div>
       </body>
    </text>

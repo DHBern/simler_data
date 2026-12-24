@@ -7,7 +7,7 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title type="main">Kinderzucht so von der wiegen her angehebt werden</title>
+            <title type="main">Kinderzucht sol von der wiegen her angehebt werden</title>
             <author>
                <persName ref="http://d-nb.info/gnd/118733273">
                   <surname>Meyer</surname>
@@ -88,7 +88,6 @@
    <text>
       <body>
          <div xml:id="n230" type="poem">
-            <!-- NW: auf e-rara heisst es im automatisch generierten Titel "so" (s. teiHeader), im Druck richtigerweise "sol"? -->
             <pb facs="17729202"/>
             <head rendition="#b #c">1. Sinnenbild. <lb/> Kinderzucht ſol von der wiegen <lb/> her
                angehebt werden.</head>
@@ -101,7 +100,7 @@
                <lb/>
                <l rendition="#et">Zu bleiben laſterla&#x364;r/ zu werden tugendfol/</l>
                <lb/>
-               <l rendition="#et">ſie von der <unclear>wiegen her</unclear> man recht erziehen
+               <l rendition="#et">ſie von der <unclear>wiegen <!-- im Druck kein Spatium? -->her</unclear> man recht erziehen
                   ſol.</l>
                <lb/>
                <l>Dann wie ein alter Baum nicht anderſt wird gebogen/</l>
