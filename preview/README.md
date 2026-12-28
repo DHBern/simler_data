@@ -56,7 +56,9 @@ carries it out. Every element takes the first model whose predicate holds, and o
 walk of the tree gives the page (the base models, with the views laid over them as
 switches); a second walk gives the `plain` output, which is what the search indexes.
 What the ODD itself gets wrong, and which of its models never fire, is reported on
-the findings page next to what the documents get wrong.
+the findings page next to what the documents get wrong, each where it occurs: `A_1648.xml:260`
+links to the line in the source view, a line of the ODD to GitHub, and the further places of a
+repeated finding are collapsed behind the first. The build's log names them the same way.
 
 For proof-reading, each poem (a rendered `section` with an id) and each page break
 (`data-page`) links to its lines in the TEI file, as built: the renderer keeps each
@@ -81,6 +83,7 @@ number scrolls the text to that place. Corrections still go to the WebDAV.
 | `assets/source.js` | The TEI file from `dist/sources/`, numbered and highlighted, only the lines in view drawn: for the source view (`source.html?A_1648.xml#L12-L80`) and the drawer |
 | `assets/store.js` | What a reader chose, kept across pages; the one thing the two scripts share |
 | `assets/synopsis.css`, `synopsis.js` | The synopsis pages, loaded by them alone |
+| `assets/transmission.css`, `transmission.js` | `gedichte.html`: the script lays out and draws the list, the bump chart and the slopegraph from the page's data, for all four editions or any two; plain functions, so the tests run them too |
 | `assets/facsimile.js` | The drawer: open, close, resize, facsimile or XML, both following the text; OpenSeadragon over the IIIF images |
 | `assets/normalize.js` | Search normalisation — plain ESM |
 | `assets/search.js` | The search page, and marking the hits in a document |
@@ -88,8 +91,9 @@ number scrolls the text to that place. Corrections still go to the WebDAV.
 | `alignments.ts` | The alignments from `../alignment/documents`, as the synopsis pages show them: Alignment JSON 1.0, whose apparatus it derives |
 | `page.ts` | The HTML shell: top bar, apparatus (the numbered notes, and a box per other place); document, index, search and findings pages |
 | `synopsis.ts` | The synopsis pages; it knows nothing of the ODD, and `page.ts` knows nothing of alignments |
+| `transmission.ts` | `gedichte.html`: which witness carries which poem, from the section ids the ODD gives out, titled from `../alignment/import/index.csv`: the poems as data for the script, and a table of combinations for readers without one |
 | `build.ts` | Walks the corpus and writes `dist/` |
-| `test/` | The pages: the findings in German, the index, the synopses. The renderer's own tests are in the package |
+| `test/` | The pages: the findings in German, the index, the synopses, the transmission. The renderer's own tests are in the package |
 
 ## Using the renderer in a site
 

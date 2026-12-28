@@ -1,0 +1,61 @@
+/* gedichte.html: the options and text of the view chosen; the script draws the view itself. */
+.trm-switch { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 0.5rem; }
+.trm [data-for] { display: none; }
+.trm:has([value='list']:checked) [data-for='list'],
+.trm:has([value='bump']:checked) [data-for='bump'],
+.trm:has([value='slope']:checked) [data-for='slope'] { display: flex; }
+.trm-about { max-width: var(--measure); margin: 0 0 0.5rem; color: rgb(var(--c-muted)); font-size: 0.8rem; }
+.trm-sum { margin: 0 0 0.6rem; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.trm-scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+.trm-poems { line-height: 1.7; }
+.trm-poems a { margin-right: 0.25rem; font-variant-numeric: tabular-nums; }
+/* A row of the list, and the bar that repeats a pinned poem's row: id, a place per edition, title. */
+.trm-list p, .trm-pin { display: grid; grid-template-columns: 2.6rem repeat(var(--cells, 5), 1.6rem) minmax(0, 1fr); gap: 2px; align-items: center; margin: 0; line-height: 1.15rem; }
+.trm-list :is(.on, i), .trm-pin :is(.on, i) { height: 0.95rem; border-radius: 2px; background: rgb(var(--c-muted) / 0.08); }
+.trm-list .on, .trm-pin .on { padding-right: 0.2rem; font-size: 0.7rem; line-height: 0.95rem; text-align: right; text-decoration: none; color: rgb(var(--c-ink)); background: rgb(var(--c-accent) / 0.16); }
+.trm-list .on.moved, .trm-pin .on.moved { background: rgb(var(--c-gap) / 0.35); }
+.trm-list .on:hover, .trm-pin .on:hover { background: rgb(var(--c-accent) / 0.4); }
+.trm-list i.d, .trm-pin i.d { padding-right: 0.2rem; font: normal 0.7rem/0.95rem var(--f-ui); text-align: right; color: rgb(var(--c-gap)); background: none; }
+.trm-list span:last-child:not(:first-child), .trm-pin > span { overflow: hidden; padding-left: 0.4rem; text-overflow: ellipsis; white-space: nowrap; }
+.trm-list { max-width: 52rem; font-variant-numeric: tabular-nums; }
+.trm-list p:hover, .trm-list p.pinned { background: rgb(var(--c-ink) / 0.05); }
+.trm-list a.unaligned { color: rgb(var(--c-muted)); }
+.trm-list .trm-g { margin-top: 0.6rem; font-size: 0.7rem; color: rgb(var(--c-muted)); border-bottom: 1px solid rgb(var(--c-line)); }
+.trm-list .trm-g:first-child { margin-top: 0; }
+.trm-list .trm-g b { text-align: right; padding-right: 0.2rem; color: rgb(var(--c-ink)); }
+.trm-list .trm-g b.off { color: rgb(var(--c-muted) / 0.4); font-weight: 400; }
+/* The pinned poem, under the top bar while the page scrolls; its moves follow its title. */
+.trm-pin[hidden] { display: none; }
+.trm-pin { position: sticky; top: 2.6rem; z-index: 1; max-width: 46rem; margin-bottom: 0.4rem; padding: 0.2rem 0.4rem; font-size: 0.8rem; font-variant-numeric: tabular-nums;
+  background: rgb(var(--c-panel)); border: 1px solid rgb(var(--c-line)); border-radius: var(--r); }
+.trm-pin > small { grid-column: 1 / -1; color: rgb(var(--c-muted)); }
+/* Both charts: a poem in the colour of the edition it entered, one group per poem. */
+:is(.trm-bump, .trm-slope) { display: block; font: 9px var(--f-ui); font-variant-numeric: tabular-nums; }
+:is(.trm-bump, .trm-slope) .in-A { --hue: var(--c-org); }
+:is(.trm-bump, .trm-slope) .in-B { --hue: var(--c-person); }
+:is(.trm-bump, .trm-slope) .in-C { --hue: var(--c-work); }
+:is(.trm-bump, .trm-slope) .in-D { --hue: var(--c-place); }
+:is(.trm-bump, .trm-slope) text { fill: rgb(var(--hue, var(--c-ink))); }
+:is(.trm-bump, .trm-slope) text.head { font-weight: 600; fill: rgb(var(--c-muted)); }
+:is(.trm-bump, .trm-slope) path { fill: none; stroke: rgb(var(--hue) / 0.3); }
+:is(.trm-bump, .trm-slope) path.moved { stroke: rgb(var(--hue) / 0.85); stroke-width: 1.25; }
+:is(.trm-bump, .trm-slope) path.skip { stroke-dasharray: 2 2; }
+:is(.trm-bump, .trm-slope) g[data-poem] { cursor: pointer; }
+:is(.trm-bump, .trm-slope) g:is(:hover, .pinned) path:not(.hit) { stroke: rgb(var(--hue)); stroke-width: 2.5; }
+:is(.trm-bump, .trm-slope) g:is(:hover, .pinned) text { font-weight: 700; }
+:is(.trm-bump, .trm-slope):has(.pinned) g:not(.pinned) { opacity: 0.25; }
+:is(.trm-bump, .trm-slope) text.t tspan, .trm-bump text.t { fill: rgb(var(--c-ink) / 0.75); }
+/* The bump chart: bands of quiet rows, to unfold. */
+.trm-bump .band { cursor: pointer; outline: none; }
+.trm-bump .band:focus-visible rect { stroke: rgb(var(--c-accent)); }
+.trm-bump .band rect { fill: rgb(var(--c-muted) / 0.08); }
+.trm-bump .band:is(:hover, :focus-visible) rect { fill: rgb(var(--c-muted) / 0.2); }
+.trm-bump .band text { fill: rgb(var(--c-muted)); }
+.trm-bump .band tspan { font-size: 7px; }
+/* The slopegraph: ids on pointing; a wide clear stroke makes a line easy to hit. */
+.trm-slope line { stroke: rgb(var(--c-line)); }
+.trm-slope text.t.end { text-anchor: end; }
+.trm-slope circle { fill: rgb(var(--hue)); }
+.trm-slope path.hit { stroke: transparent; stroke-width: 6; }
+.trm-slope g text:not(.t) { display: none; }
+.trm-slope g:is(:hover, .pinned) text { display: inline; }

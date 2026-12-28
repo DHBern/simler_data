@@ -34,10 +34,13 @@ export interface PreviewDoc {
   /** Where the poems and pages stand in the source, for the links into the source view. */
   source?: SourceLines
   /** What an editor should look at: unmapped elements, ids, register keys. */
-  warnings: string[]
+  warnings: Warning[]
   /** Why the file would not parse, where it would not: the page then has no text. */
   malformed?: string
 }
+
+/** A finding about a document, as the pages say it, and the lines of the source it occurs at, in order. */
+export interface Warning { text: string, lines?: number[] }
 
 /** First and last line of each poem (by id) and page (by `data-page`) in the source file. */
 export interface SourceLines {
@@ -129,7 +132,7 @@ function libraryRoot(root: string): string | null {
 
 /** The corpus pages, for the bar; the page we are on is marked. */
 const NAV = [['index.html', 'Übersicht'], ['search.html', 'Suche'],
-  ['varianten.html', 'Varianten'], ['findings.html', 'Hinweise']]
+  ['varianten.html', 'Varianten'], ['gedichte.html', 'Gedichte'], ['findings.html', 'Hinweise']]
 const nav = (here = ''): string => NAV.map(([href, text]) =>
   `<a class="bar-home" href="${href}"${href === here ? ' aria-current="page"' : ''}>${text}</a>`).join('\n    ')
 
@@ -420,33 +423,56 @@ function splitFinding(warning: string): [string, string] {
   return [at < 0 ? rest : rest.slice(0, at), detail.join(' ')]
 }
 
-/** Every finding in the corpus, grouped by kind and largest group first: a worklist. */
 /** A finding from elsewhere than the documents, ready to list: where it is, and what. */
 export interface Finding { href: string, title: string, file: string, detail: string }
 
-export function findingsPage(docs: PreviewDoc[], odd: string[], coverage: string[], typos: Finding[] = []): string {
-  const row = (doc: PreviewDoc, detail: string) => `<tr>
+/**
+ * Where a finding occurs: `A_1648.xml:260`, a link to that line, `href` giving its address; the
+ * further places collapsed behind the first.
+ */
+function places(file: string, lines: number[] = [], href: (line: number) => string, target: string): string {
+  const link = (line: number, label: string) => `<a href="${esc(href(line))}" target="${target}">${esc(label)}</a>`
+  if (!lines.length) return esc(file)
+  const first = link(lines[0], `${file}:${lines[0]}`)
+  return lines.length === 1 ? first
+    : `<details><summary>${first} und ${lines.length - 1} weitere</summary>${lines.slice(1).map((l) => link(l, `:${l}`)).join(' ')}</details>`
+}
+
+/**
+ * Every finding in the corpus, grouped by kind and largest group first: a worklist, each place a link
+ * into the source view, or for the ODD to its line on GitHub (`oddBlob`, where it is there).
+ */
+export function findingsPage(docs: PreviewDoc[], odd: Warning[], coverage: string[], typos: Finding[] = [],
+                             oddBlob: string | null = null): string {
+  const row = (doc: PreviewDoc, detail: string, lines?: number[]) => `<tr>
           <td><a href="${esc(encodeURI(doc.out))}">${esc(doc.title)}</a></td>
-          <td class="file">${esc(doc.file)}</td><td>${esc(detail)}</td>
+          <td class="file">${places(doc.file, lines, (l) => `source.html?${encodeURIComponent(doc.file)}#L${l}`, 'simler-source')}</td>
+          <td>${esc(detail)}</td>
         </tr>`
   const groups = new Map<string, string[]>()
   for (const doc of docs) {
     for (const warning of doc.warnings) {
-      const [kind, detail] = splitFinding(warning)
+      const [kind, detail] = splitFinding(warning.text)
       if (!groups.has(kind)) groups.set(kind, [])
-      groups.get(kind)!.push(row(doc, detail))
+      groups.get(kind)!.push(row(doc, detail, warning.lines))
     }
   }
+  const oddFile = oddBlob?.slice(oddBlob.lastIndexOf('/') + 1) ?? ''
   const group = (heading: string, rows: string[], flag = 'flag') => rows.length ? `<tbody>
       <tr class="group"><th colspan="3">${esc(heading)} <span class="${flag}">${rows.length}</span></th></tr>
       ${rows.join('')}
     </tbody>` : ''
-  const aboutOdd = (heading: string, findings: string[]) =>
-    group(heading, findings.map((finding) => `<tr><td colspan="3">${esc(finding)}</td></tr>`))
-  // A document that renders no text comes first, then the ODD, which affects every document.
-  const malformed = docs.filter((doc) => doc.malformed).map((doc) => row(doc, doc.malformed!))
+  const aboutOdd = (heading: string, findings: Warning[]) =>
+    group(heading, findings.map(({ text, lines }) => `<tr><td colspan="3">${esc(text)}${oddBlob && lines
+      ? ` <span class="file">${places(oddFile, lines, (l) => `${oddBlob}#L${l}`, '_blank')}</span>` : ''}</td></tr>`))
+  // A document that renders no text comes first, then the ODD, which affects every document. The
+  // parser's message names the line.
+  const malformed = docs.filter((doc) => doc.malformed).map((doc) => {
+    const line = /\(line (\d+)/.exec(doc.malformed!)?.[1]
+    return row(doc, doc.malformed!, line ? [Number(line)] : undefined)
+  })
   const body = group('XML nicht wohlgeformt', malformed, 'flag flag-error')
-    + aboutOdd('ODD', odd) + aboutOdd('ODD-Abdeckung', coverage)
+    + aboutOdd('ODD', odd) + aboutOdd('ODD-Abdeckung', coverage.map((text) => ({ text })))
     // What the synopses show: a reading one letter off, the kind a transcriber of Fraktur misreads.
     + group('Mögliche Transkriptionsfehler (aus den Varianten)', typos.map((t) => `<tr>
           <td><a href="${esc(t.href)}">${esc(t.title)}</a></td><td class="file">${esc(t.file)}</td><td>${esc(t.detail)}</td>

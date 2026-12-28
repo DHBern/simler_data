@@ -62,7 +62,7 @@ test('a document that will not parse says so on its page, the index and the find
   }
   assert.match(documentPage(doc, []), /nicht wohlgeformt[\s\S]*Missing end tag \(line 3\)/)
   assert.match(indexPage([doc], 'tei', null), /flag-error/)
-  const findings = findingsPage([doc], ['Modell p-1: Prädikat nicht auswertbar'], [])
+  const findings = findingsPage([doc], [{ text: 'Modell p-1: Prädikat nicht auswertbar' }], [])
   assert.ok(findings.indexOf('XML nicht wohlgeformt') < findings.indexOf('ODD')) // first, above the ODD
 })
 
@@ -90,4 +90,17 @@ test('the drawer shows the XML beside the text, the facsimile too where there is
   assert.match(both, /<html [^>]*data-facs="on" data-facs-view="facs"/)
   assert.match(both, /data-facs-show="facs" aria-pressed="true">Faksimile[\s\S]*data-facs-show="xml" aria-pressed="false">XML/)
   assert.doesNotMatch(documentPage({ ...doc, source: undefined }, []), /id="facsimile"|source.js/)
+})
+
+test('a finding links each place it occurs at to its line, the further ones collapsed', () => {
+  const doc: PreviewDoc = {
+    file: 'x.xml', out: 'x.html', title: 'X', lang: 'de', html: '', text: '', notes: [], pages: [], facsRoot: null,
+    entities: {}, warnings: [{ text: 'Rendition nicht deklariert: #b', lines: [4] }, { text: 'xml:id zweimal: n1', lines: [7, 9, 12] }],
+  }
+  const page = findingsPage([doc], [{ text: 'Modell p-2: nie erreichbar', lines: [30] }], [], [], 'https://github.com/o/r/blob/main/schema/t.odd')
+  assert.match(page, /<a href="source.html\?x.xml#L4" target="simler-source">x.xml:4<\/a>/)
+  assert.match(page, /<details><summary><a href="source.html\?x.xml#L7"[^>]*>x.xml:7<\/a> und 2 weitere<\/summary><a [^>]*>:9<\/a> <a [^>]*>:12<\/a><\/details>/)
+  assert.match(page, /nie erreichbar <span class="file"><a href="https:\/\/github.com\/o\/r\/blob\/main\/schema\/t.odd#L30" target="_blank">t.odd:30<\/a>/)
+  const broken = findingsPage([{ ...doc, warnings: [], malformed: 'Missing end tag (line 52, column 1)' }], [], [])
+  assert.match(broken, /source.html\?x.xml#L52/) // the line the parser names
 })

@@ -12,23 +12,24 @@
  */
 
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { dirname, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import type { Root as HastRoot, RootContent } from 'hast'
+import type { Element as HastElement, Root as HastRoot, RootContent } from 'hast'
 import * as pagefind from 'pagefind'
 
 import { normalizeForSearch } from './assets/normalize.js'
 
-import { loadEntities, type Entity } from './entities'
+import { loadEntities, parseCsv, type Entity } from './entities'
 import {
-  coverage, createProcessor, idFindings, parse, readOdd, renderTei, type Decision,
+  coverage, createProcessor, idFindings, parse, readOdd, renderTei, type Decision, type Finding,
 } from 'tei-odd-interpreter'
 import { imageRoot } from './iiif'
 import { inGerman } from './messages'
 import { loadSynopses, numberLines } from './alignments'
-import { documentPage, findingsPage, indexPage, searchPage, sourcePage, type PreviewDoc, type SourceLines } from './page'
+import { documentPage, findingsPage, indexPage, searchPage, sourcePage, type PreviewDoc, type SourceLines, type Warning } from './page'
 import { synopsesPage, synopsisHref, synopsisPage } from './synopsis'
+import { transmissionPage } from './transmission'
 
 type Processor = ReturnType<typeof createProcessor>
 
@@ -44,6 +45,8 @@ const ALIGNMENTS = resolve(here, '../alignment/documents')
 const LINES = resolve(here, '../alignment/import/lines')
 /** Which rows are in doubt: `alignment/pipeline.py` measures it last. */
 const ESTIMATE = resolve(here, '../alignment/estimate.json')
+/** The import's worklist: every poem's id, with its heading. */
+const INDEX = resolve(here, '../alignment/import/index.csv')
 
 /** A repository path as the pages print it, whichever separator the OS uses. */
 const posix = (path: string): string => path.split(sep).join('/')
@@ -115,6 +118,28 @@ function sourceLines(file: string, tree: HastRoot): SourceLines {
   return at
 }
 
+/** The source lines of the rendered elements `test` picks, in document order. */
+function linesWhere(tree: HastRoot, test: (element: HastElement) => boolean): number[] {
+  const lines: number[] = []
+  const walk = (node: RootContent) => {
+    if (node.type !== 'element') return
+    if (node.position && test(node)) lines.push(node.position.start.line)
+    node.children.forEach(walk)
+  }
+  tree.children.forEach(walk)
+  return lines
+}
+
+/** A finding as the pages say it, with its lines once each, in order. */
+function say(text: string, lines: number[] = []): Warning {
+  return lines.length ? { text, lines: [...new Set(lines)].sort((a, b) => a - b) } : { text }
+}
+const sayFinding = (finding: Finding) => say(inGerman(finding), finding.lines)
+
+/** `A_1648.xml:260: …`, as editors and terminals link it, with how many places follow. */
+const located = (file: string, { text, lines = [] }: Warning) =>
+  `${file}${lines.length ? `:${lines[0]}` : ''}: ${text}${lines.length > 1 ? ` (+${lines.length - 1})` : ''}`
+
 /** The header's language code as HTML wants it (`deu` is `de`), or undefined where it is none. */
 function bcp47(code = ''): string | undefined {
   try { return Intl.getCanonicalLocales(code)[0] } catch { return undefined }
@@ -161,15 +186,21 @@ function render(
     facsRoot,
     entities: entities.used,
     source: sourceLines(file, result.hast),
+    // The preview's own findings find their lines in the output: the package marks an element without
+    // a model, the ODD gives a reference its keys.
     warnings: [
-      ...idFindings(tree).map(inGerman),
-      ...result.warnings.map(inGerman),
-      ...(result.unmapped.length ? [`Ohne Rendering-Regel, als Fliesstext ausgegeben: ${result.unmapped.join(', ')}`] : []),
+      ...idFindings(tree).map(sayFinding),
+      ...result.warnings.map(sayFinding),
+      ...(result.unmapped.length
+        ? [say(`Ohne Rendering-Regel, als Fliesstext ausgegeben: ${result.unmapped.join(', ')}`,
+            linesWhere(result.hast, (e) => ([] as unknown[]).concat(e.properties.className).includes('tei-unmapped')))]
+        : []),
       ...(entities.unknown.length
-        ? [`rs/@key ohne Eintrag im Register: ${entities.unknown.join(', ')}`]
+        ? [say(`rs/@key ohne Eintrag im Register: ${entities.unknown.join(', ')}`,
+            linesWhere(result.hast, (e) => String(e.properties['data-key'] ?? '').split(/\s+/).some((k) => entities.unknown.includes(k))))]
         : []),
       ...(!facsRoot && pages.length
-        ? ['Kein <idno type="URLIIIF"> im Header — die Seite zeigt kein Faksimile']
+        ? [say('Kein <idno type="URLIIIF"> im Header — die Seite zeigt kein Faksimile')]
         : []),
     ],
   }
@@ -269,7 +300,7 @@ async function main() {
     }
     docs.push(doc)
     if (doc.malformed) console.error(`  ${name}: XML nicht wohlgeformt: ${doc.malformed}`)
-    for (const warning of doc.warnings) console.warn(`  ${name}: ${warning}`)
+    for (const warning of doc.warnings) console.warn(`  ${located(name, warning)}`)
   }
 
   const source = posix(relative(resolve(here, '..'), src))
@@ -278,6 +309,9 @@ async function main() {
   await writeFile(join(out, 'source.html'), sourcePage(blob))
   await writeFile(join(out, 'search.html'), searchPage(docs))
   await writeFile(join(out, 'varianten.html'), synopsesPage(synopses))
+  const [cols = [], ...poems] = parseCsv(await readFile(INDEX, 'utf8').catch(() => ''))
+  const heads = new Map(poems.map((row) => [row[cols.indexOf('id')], row[cols.indexOf('head')]]))
+  await writeFile(join(out, 'gedichte.html'), transmissionPage(docs, synopses, heads))
   for (const synopsis of synopses) {
     await writeFile(join(out, synopsisHref(synopsis.id)), synopsisPage(synopsis))
   }
@@ -286,7 +320,9 @@ async function main() {
     href: `${synopsisHref(s.id)}#seg-${t.n}`, title: `${s.title} · Segment ${t.n}`, file: s.id,
     detail: `${t.letters}: ${Object.entries(t.readings).map(([siglum, text]) => `${siglum} ${text}`).join(' · ')}`,
   })))
-  await writeFile(join(out, 'findings.html'), findingsPage(docs, odd.findings.map(inGerman), gaps, typos))
+  const oddPath = posix(relative(resolve(here, '..'), ODD))
+  await writeFile(join(out, 'findings.html'), findingsPage(docs, odd.findings.map(sayFinding), gaps, typos,
+    oddPath.startsWith('..') ? null : `${BLOB}/${oddPath}`))
   await buildIndex(docs, out)
 
   console.log(`Varianten: ${synopses.length} Gedichte aus ${posix(relative(resolve(here, '..'), ALIGNMENTS))}.`)
@@ -305,7 +341,7 @@ async function main() {
   // every page was rendered without what it asked for. A malformed document is the corpus's, not the
   // ODD's: it is reported loudly, but the other pages are still published.
   if (odd.findings.length) {
-    for (const finding of odd.findings) console.error(`  ODD: ${inGerman(finding)}`)
+    for (const finding of odd.findings) console.error(`  ODD: ${located(basename(ODD), sayFinding(finding))}`)
     console.error(`ODD: ${odd.findings.length} Befund(e) — siehe findings.html.`)
     process.exitCode = 1
   }
