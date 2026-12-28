@@ -7,7 +7,7 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title type="main">gedreyten Tugendschatz, gebet in dem Hertzen Platz</title>
+            <title type="main">Dem gedreÿten Tugendſchatz, gebet in dem Hertzen Platz</title>
             <author>
                <persName ref="http://d-nb.info/gnd/118733273">
                   <surname>Meyer</surname>
@@ -82,6 +82,7 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- NW: Zierinitialen codieren? Zudem sind die Bibelstellen im Stich (in Buch und auf Spruchband und Anker) nicht transkribiert-->
    <text>
       <body>
          <div xml:id="D.43" type="poem">
@@ -95,7 +96,7 @@
             <lb/>
             
             <lg type="poem">
-            <l>Zu&#x366; diſer <anchor xml:id="a1"/><unclear>Letſten zeit</unclear><note type="annotation" targetEnd="a1"><p>Wörter stehen auch sonst eher gedrängt beieinander, z.B. auch "zum Ende" in der gleichen Zeile</p></note>; da alles eilt zum Ende/</l>
+            <l><hi rendition="#in">Z</hi>u&#x366; diſer <anchor xml:id="a1"/><unclear>Letſten zeit</unclear><note type="annotation" targetEnd="a1"><p>Wörter stehen auch sonst eher gedrängt beieinander, z.B. auch "zum Ende" in der gleichen Zeile</p></note>; da alles eilt zum Ende/</l>
             <lb/>
             <l>und nichts beſtehndig bleibt/ wohin man je ſich wende/</l>
             <lb/>
@@ -113,18 +114,17 @@
             </lg>
             <lb/>
             
-            <note place="foot" type="bibl">Beſihe hierüber
+            <note place="foot left" type="bibl">Beſihe hierüber
             <lb/>
             <hi rendition="#aq">I.Cor.Cap.13.</hi></note>
             <lb/>
-            
-            <p>Einer Tugendliebenden Jugend in Zürich
-            <lb/>
-            ab der Burgerbu&#x364;chereÿ daſelbſten/
-            <lb/>
-            für das 1670. Jahre verehrt.</p>
-            <lb/>
-            
+            <closer rendition="#right">
+               Einer Tugendliebenden Jugend in Zürich
+               <lb/>
+               ab der Burgerbu&#x364;chereÿ daſelbſten/
+               <lb/>
+               für das 1670. Jahre verehrt.
+            </closer>
          </div>
       </body>
    </text>

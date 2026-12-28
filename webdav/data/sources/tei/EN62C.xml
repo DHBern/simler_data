@@ -77,6 +77,7 @@
             <head rendition="#c">Neujahres-Gab/ für alle Sta&#x364;nde.</head>
             <lb/>
             
+            <!-- NW: Die Zahlen der 10 Gebote sowie das aufgeschlagene Evangelium sind nicht transkribiert? -->
             <figure>
             <p rendition="#aq">Welcher Baum
             <lb/>
@@ -93,7 +94,9 @@
             </figure>
             <lb/>
             
-            <!-- TODO HiWi: Spruchband ("Welcher Baum ...") und Signatur stehen im rechten Bild. -->
+            <milestone unit="section" rendition="#hr"/>
+            
+            <cb type="start"/>
             <lg>
             <head rendition="#aq #c">Cantus.</head>
             <lb/>
@@ -109,6 +112,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Altus.</head>
             <lb/>
@@ -124,6 +128,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Tenor.</head>
             <lb/>
@@ -139,6 +144,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg>
             <head rendition="#aq #c">Baſis.</head>
             <lb/>
@@ -154,7 +160,11 @@
             </lg>
             <lb/>
             
+            <cb type="end"/>
+            <milestone unit="section" rendition="#hr"/>
+            
             <lg type="poem">
+            <cb type="start"/>
             <lg n="1">
             <l><hi rendition="#in">N</hi>Vn dancket Gott/ durch Jeſum Chriſt/</l>
             <lb/>
@@ -237,6 +247,7 @@
             <l>Schulmeiſter/ Eltern/ und wer ſonſt</l>
             <lb/>
             <l>die jugend in der zucht und kunſt</l>
+            <cb/>
             <lb/>
             <l>erziehen ſol/ ſich auf das neu</l>
             <lb/>
@@ -322,6 +333,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="14">
             <head rendition="#c"><num>14.</num></head>
             <lb/>
@@ -401,10 +413,12 @@
             <lb/>
             </lg>
             
-            <p>Einer Eheliebenden jungen Burgerſchafft zu Zu&#x364;rich/ ab der Burger-<lb
-            break="no"/>Bibliothek/ fu&#x364;r das 1662. Jahr verehrt.</p>
+            <closer rendition="#c">
+               Einer Eheliebenden jungen Burgerſchafft zu Zu&#x364;rich/ ab der Burger-<lb
+                  break="no"/>Bibliothek/ fu&#x364;r das 1662. Jahr verehrt.
+            </closer>
             <lb/>
-            
+            <cb type="end"/>
          </div>
       </body>
    </text>

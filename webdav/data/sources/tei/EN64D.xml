@@ -89,6 +89,55 @@
             <head rendition="#c">Türkiſcher Jamerſpiegel/ oder Bu&#x366;ß-ſporꝛen:</head>
             <lb/>
             
+            <milestone unit="section" rendition="#hr"/>
+            
+            <!-- TODO HiWi: Umschrift des Medaillons, Spruchbaender und Beischriften der vier Seitenbilder; sie stehen in der Radierung ueber dem Gedicht. -->
+            <figure>
+               <p>Ieremi:
+                  <lb/>
+                  <hi rendition="#aq">V.15.16.</hi>
+                  <lb/>
+                  Alſo ſpricht der HERR, Jch wil ein folk fon fere bringen, deßen ſprach du nicht ferſteheſt. etc:
+                  <lb/>
+                  <hi rendition="#aq">VI.22.
+                     <lb/>
+                     23</hi>
+                  <lb/>
+                  Ein groß grauſam und Unbarmhertzig folk, das Bogen und Schiff fu&#x364;ret. etc:
+                  <lb/>
+                  Schiereſt verfloſſne-
+                  <lb/>
+                  Bu&#x366;ß Zeit.
+                  <lb/>
+                  Ewige
+                  <lb/>
+                  Seeligkeit.
+                  <lb/>
+                  Hölliſche
+                  <lb/>
+                  Ewigkeit.
+                  <lb/>
+                  Helffend Warnungs-Zeichen nicht,
+                  <lb/>
+                  ſo erfolgend Strafgericht.
+                  <lb/>
+                  Vergiffter Luft, und Hungersnoht,
+                  <lb/>
+                  ſeind Sündenfrücht und Sold von Gott.
+                  <lb/>
+                  Der ſünden über-fluß
+                  <lb/>
+                  Bringt diſen waſſerguß.
+                  <lb/>
+                  Die Erde, von der Sünd beſchwert,
+                  <lb/>
+                  erſchüttet ſich, und Rach begert.</p>
+            </figure>
+            <lb/>
+            
+            <milestone unit="section" rendition="#hr"/>
+            
+            <cb type="start"/>
             <lg type="poem">
             <l><hi rendition="#in">G</hi>Ottes Geiſel/ heutigstags/ ſeind der Türk<anchor xml:id="a1"/>/<note type="annotation" targetEnd="a1"><p>Schwacher Tintenabdruck, aber erkennbar.</p></note> und raue Tarter/</l>
             <lb/>
@@ -130,6 +179,7 @@
             <lb/>
             <l rendition="#et">ob es gleich die Seel bekümmert/ und die Augen machet Naß.</l>
             <lb/>
+            <cb/>
             <l>Wo nun keine Bu&#x366;ß erfolgt/ Lieber/ ko&#x364;nnen wir auch hoffen/</l>
             <lb/>
             <l>daß die Thür der Gnaden uns la&#x364;nger werd verbleiben offen?</l>
@@ -164,56 +214,13 @@
             </lg>
             <lb/>
             
-            <!-- TODO HiWi: Umschrift des Medaillons, Spruchbaender und Beischriften der vier Seitenbilder; sie stehen in der Radierung ueber dem Gedicht. -->
-            <figure>
-            <p>Ieremi:
-            <lb/>
-            <hi rendition="#aq">V.15.16.</hi>
-            <lb/>
-            Alſo ſpricht der HERR, Jch wil ein folk fon fere bringen, deßen ſprach du nicht ferſteheſt. etc:
-            <lb/>
-            <hi rendition="#aq">VI.22.
-            <lb/>
-            23</hi>
-            <lb/>
-            Ein groß grauſam und Unbarmhertzig folk, das Bogen und Schiff fu&#x364;ret. etc:
-            <lb/>
-            Schiereſt verfloſſne-
-            <lb/>
-            Bu&#x366;ß Zeit.
-            <lb/>
-            Ewige
-            <lb/>
-            Seeligkeit.
-            <lb/>
-            Hölliſche
-            <lb/>
-            Ewigkeit.
-            <lb/>
-            Helffend Warnungs-Zeichen nicht,
-            <lb/>
-            ſo erfolgend Strafgericht.
-            <lb/>
-            Vergiffter Luft, und Hungersnoht,
-            <lb/>
-            ſeind Sündenfrücht und Sold von Gott.
-            <lb/>
-            Der ſünden über-fluß
-            <lb/>
-            Bringt diſen waſſerguß.
-            <lb/>
-            Die Erde, von der Sünd beſchwert,
-            <lb/>
-            erſchüttet ſich, und Rach begert.</p>
-            </figure>
-            <lb/>
-            
-            <p>Ab der Burgerbu&#x364;cherey zu Zürich/ fu&#x364;r das 1664. Jahr/ zu auf-<lb
-            break="no"/>munterung allgmeiner hochnohtwendiger Buß/
-            <lb/>
-            außgetheilet.</p>
-            <lb/>
-            
+            <closer rendition="#right">
+               Ab der Burgerbu&#x364;cherey zu Zürich/ fu&#x364;r das 1664. Jahr/ zu auf-<lb
+                  break="no"/>munterung allgmeiner hochnohtwendiger Buß/
+               <lb/>
+               außgetheilet.
+            </closer>
+            <cb type="end"/>
          </div>
       </body>
    </text>

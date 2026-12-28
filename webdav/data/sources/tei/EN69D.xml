@@ -94,54 +94,48 @@
             break="no"/>wa&#x364;g/ auf die ſichere Tugendbahn zubringen.</head>
             <lb/>
             
-            <!-- TODO HiWi: die vier numerierten Zweizeiler sind Beischriften unter den vier Bildern. -->
-            <lg type="poem">
-            <lg n="1">
-            <head><num>1.</num></head>
-            <lb/>
-            <l>Nichts wehrter Sohn, gar bo&#x364;ſer art</l>
-            <lb/>
-            <l>ſein Erb erzwingt, von Heÿmat fahrt.</l>
-            </lg>
-            <lb/>
-            
-            <lg n="2">
-            <head><num>2.</num></head>
-            <lb/>
-            <l>Leichtfehrtig er ſein Gu&#x366;t verzehrt:</l>
-            <lb/>
-            <l>Groß Armu&#x366;ht drauf beÿ ihm eÿnkehrt.</l>
-            </lg>
-            <lb/>
-            
-            <lg n="3">
-            <head><num>3</num></head>
-            <lb/>
-            <l>Der Schweine Speiß; alß Hirt; ſich nehrt:</l>
-            <lb/>
-            <l>mit Reüen er zum Vatter kehrt.</l>
-            </lg>
-            <lb/>
-            
-            <lg n="4">
+            <milestone unit="section" rendition="#hr"/>
+            <cb type="start"/>
+            <figure>
+               <head><num>1.</num></head>
+               <p>Nichts wehrter Sohn, gar bo&#x364;ſer art<lb/>
+                ſein Erb erzwingt, von Heÿmat fahrt.</p>
+            </figure>
+            <cb/>
+             <figure>
+                <head><num>2.</num></head>
+                <p>Leichtfehrtig er ſein Gu&#x366;t verzehrt:<lb/>
+                Groß Armu&#x366;ht drauf beÿ ihm eÿnkehrt.</p>
+             </figure>
+            <cb/>
+            <figure>
+               <head><num>3</num></head>
+               <lb/>
+               <p>Der Schweine Speiß; alß Hirt; ſich nehrt:<lb/>
+               mit Reüen er zum Vatter kehrt.</p>
+            </figure>
+            <cb/>
+            <figure>
             <head><num>4.</num></head>
             <lb/>
-            <l>Der Vatter nim&#x303;t Jhn wider an</l>
-            <lb/>
-            <l>alß hett er nie kein Sünd getahn.</l>
-            </lg>
-            <lb/>
-            </lg>
+            <p>Der Vatter nim&#x303;t Jhn wider an<lb/>
+            alß hett er nie kein Sünd getahn.</p>
+               <note type="bibl" rendition="#aq #right">Luce.XV.
+                  <lb/>
+                  v.ii.etc.</note>
+            </figure>
+            <cb type="end"/>
             
-            <note type="bibl" rendition="#aq">Luce.XV.
-            <lb/>
-            v.ii.etc.</note>
+            
             <lb/>
             <figure>
             <p rendition="#aq">Conrad Meÿer fecit.</p>
             </figure>
             <lb/>
             
+            <milestone unit="section" rendition="#hr"/>
+            
+            <cb type="start"/>
             <lg type="poem">
             <lg n="1">
             <head rendition="#c"><num>1.</num></head>
@@ -185,6 +179,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="3">
             <head rendition="#c"><num>3.</num></head>
             <lb/>
@@ -227,6 +222,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="5">
             <head rendition="#c"><num>5.</num></head>
             <lb/>
@@ -270,11 +266,12 @@
             <lb/>
             </lg>
             
-            <p>Der Kunſt- Zucht- und Tugendliebenden Jugend in Zu&#x364;rich/ Ab der Burgerbu&#x364;cherey daſelbſten/
-            <lb/>
-            fu&#x364;r das 1669. Jahre/ verehrt.</p>
-            <lb/>
-            
+            <closer rendition="#right #smaller">
+               Der Kunſt- Zucht- und Tugendliebenden Jugend in Zu&#x364;rich/ Ab der Burgerbu&#x364;cherey daſelbſten/
+               <lb/>
+               fu&#x364;r das 1669. Jahre/ verehrt.
+            </closer>
+            <cb type="end"/>
          </div>
       </body>
    </text>

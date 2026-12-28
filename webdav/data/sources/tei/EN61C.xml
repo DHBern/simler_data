@@ -98,8 +98,6 @@
             <lb/>
             
             <milestone unit="section" rendition="#hr"/>
-            <!-- TODO HiWi: links und rechts des Bildes; die griechische Zeile der Inschrift ist nicht transkribiert. -->
-            <figure/>
             <note place="left" type="marginalia" rendition="#aq">Inſcriptio Bibliothecæ
             <lb/>
             veteris,
@@ -108,15 +106,14 @@
             <lb/>
             uſurpata.
             <lb/>
-            
+            <!-- hier fehlt griechische Transkription -->
             <lb/>
-            
             <lb/>
             Bibliotheca eſt Pharma-<lb
             break="no"/>copolium &amp; medicina ani-<lb
             break="no"/>mæ.</note>
             <lb/>
-            
+            <figure/>
             <note place="right" type="marginalia">Alte Vberſchrifft
             <lb/>
             einer Bibliothec/
@@ -133,6 +130,9 @@
             Seelen.</note>
             <lb/>
             
+            <milestone unit="section" rendition="#hr"/>
+            
+            <cb type="start"/>
             <lg type="poem">
             <l><hi rendition="#in">D</hi>Je/ ſo an Heldenmuht/ dem Marſen gleich zuachten<choice><sic>/.</sic><corr>/</corr></choice></l>
             <lb/>
@@ -206,6 +206,7 @@
             <lb/>
             <l rendition="#et">verwundern deiner Gaab/ und ru&#x364;hmen ewig dich.</l>
             <lb/>
+            <cb/>
             <l>Das Lob der Dapferkeit/ ſo man im Krieg erwirbet/</l>
             <lb/>
             <l>dir zwaren nie gebrach; noch nicht; auch nicht erſtirbet:</l>
@@ -272,13 +273,15 @@
             </lg>
             <lb/>
             
-            <p>Der Lehr- und Ehrliebenden Jugend in Zu&#x364;rich/
+            <closer rendition="#right">
+               Der Lehr- und Ehrliebenden Jugend in Zu&#x364;rich/
+               <lb/>
+               ab der Burgerbu&#x364;cherey daſelbſten/
+               <lb/>
+               fu&#x364;r das 1661. jahr/ verehrt.
+            </closer>
             <lb/>
-            ab der Burgerbu&#x364;cherey daſelbſten/
-            <lb/>
-            fu&#x364;r das 1661. jahr/ verehrt.</p>
-            <lb/>
-            
+            <cb type="end"/> 
          </div>
       </body>
    </text>
