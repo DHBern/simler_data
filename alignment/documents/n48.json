@@ -2398,7 +2398,18 @@
         {"spans": {"A": [313, 314], "B": [311, 312], "C": [319, 320], "D": [267, 268]}},
         {
           "spans": {"A": [315, 316], "B": [313, 316], "C": [321, 324], "D": [269, 272]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0047"], "B": ["B-l0047"], "C": ["C-l0047"], "D": ["D-l0040"]}

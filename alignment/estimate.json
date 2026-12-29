@@ -8,8 +8,8 @@
   "alike": 22275,
   "unrelated": 214,
   "proposals": 33,
-  "to_check": 2167,
-  "to_check_default": 1352,
+  "to_check": 2211,
+  "to_check_default": 1329,
   "typos_found": 61,
   "moved_found": 5,
   "poems": 169,
@@ -25,27 +25,27 @@
   "lexical model": 331,
   "omission": 708,
   "open": 5,
-  "orthographic model": 224,
+  "orthographic model": 187,
   "orthographic rule": 2610,
   "other model": 165,
-  "punctuation model": 8,
+  "punctuation model": 3,
   "punctuation rule": 593,
-  "spelling model": 169,
+  "spelling model": 167,
   "spelling rule": 912,
   "transposition model": 6,
   "transposition rule": 1,
-  "uncertain model": 44
+  "uncertain model": 88
  },
  "categories": {
   "added none": 305,
   "deleted none": 403,
   "grammar model": 129,
   "open none": 5,
-  "orthography model": 393,
+  "orthography model": 354,
   "orthography rule": 3522,
-  "punctuation model": 8,
+  "punctuation model": 3,
   "punctuation rule": 593,
-  "unclear model": 209,
+  "unclear model": 253,
   "word model": 337,
   "word rule": 1
  },
@@ -54,9 +54,10 @@
   "deleted": 430
  },
  "confidence": {
+  "": 44,
   "0.9": 45,
-  "0.95": 432,
-  "1": 599
+  "0.95": 394,
+  "1": 593
  },
  "poems": {
   "B.1": {
@@ -160,8 +161,8 @@
     ]
    },
    "typos": [],
-   "to_check": 199,
-   "to_check_default": 199,
+   "to_check": 201,
+   "to_check_default": 201,
    "typos_found": 0,
    "moved": [
     {
@@ -370,8 +371,8 @@
    "proposals": 0,
    "doubts": {},
    "typos": [],
-   "to_check": 33,
-   "to_check_default": 33,
+   "to_check": 40,
+   "to_check_default": 40,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -848,8 +849,8 @@
     ]
    },
    "typos": [],
-   "to_check": 48,
-   "to_check_default": 11,
+   "to_check": 49,
+   "to_check_default": 5,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -1439,7 +1440,7 @@
      "letters": "n/u"
     }
    ],
-   "to_check": 10,
+   "to_check": 11,
    "to_check_default": 6,
    "typos_found": 2,
    "moved": [],
@@ -1788,7 +1789,7 @@
    },
    "typos": [],
    "to_check": 13,
-   "to_check_default": 13,
+   "to_check_default": 12,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -1821,8 +1822,8 @@
    "proposals": 0,
    "doubts": {},
    "typos": [],
-   "to_check": 0,
-   "to_check_default": 0,
+   "to_check": 1,
+   "to_check_default": 1,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -1838,8 +1839,8 @@
    "proposals": 0,
    "doubts": {},
    "typos": [],
-   "to_check": 1,
-   "to_check_default": 1,
+   "to_check": 3,
+   "to_check_default": 3,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -1860,8 +1861,8 @@
     ]
    },
    "typos": [],
-   "to_check": 2,
-   "to_check_default": 2,
+   "to_check": 3,
+   "to_check_default": 3,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -1877,8 +1878,8 @@
    "proposals": 0,
    "doubts": {},
    "typos": [],
-   "to_check": 0,
-   "to_check_default": 0,
+   "to_check": 1,
+   "to_check_default": 1,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -1973,8 +1974,8 @@
    "proposals": 0,
    "doubts": {},
    "typos": [],
-   "to_check": 0,
-   "to_check_default": 0,
+   "to_check": 1,
+   "to_check_default": 1,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -2007,8 +2008,8 @@
    "proposals": 0,
    "doubts": {},
    "typos": [],
-   "to_check": 0,
-   "to_check_default": 0,
+   "to_check": 1,
+   "to_check_default": 1,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -2144,8 +2145,8 @@
     ]
    },
    "typos": [],
-   "to_check": 25,
-   "to_check_default": 25,
+   "to_check": 26,
+   "to_check_default": 26,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -2344,8 +2345,8 @@
      "letters": "f/ſ"
     }
    ],
-   "to_check": 81,
-   "to_check_default": 81,
+   "to_check": 88,
+   "to_check_default": 88,
    "typos_found": 1,
    "moved": [],
    "moved_found": 0
@@ -2797,7 +2798,7 @@
     }
    ],
    "to_check": 5,
-   "to_check_default": 5,
+   "to_check_default": 3,
    "typos_found": 2,
    "moved": [],
    "moved_found": 0
@@ -2980,7 +2981,7 @@
     ]
    },
    "typos": [],
-   "to_check": 187,
+   "to_check": 189,
    "to_check_default": 73,
    "typos_found": 0,
    "moved": [],
@@ -3113,7 +3114,7 @@
    },
    "typos": [],
    "to_check": 25,
-   "to_check_default": 21,
+   "to_check_default": 20,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -3179,8 +3180,8 @@
      "letters": "f/ſ"
     }
    ],
-   "to_check": 31,
-   "to_check_default": 13,
+   "to_check": 33,
+   "to_check_default": 14,
    "typos_found": 2,
    "moved": [],
    "moved_found": 0
@@ -3320,7 +3321,7 @@
     }
    ],
    "to_check": 14,
-   "to_check_default": 11,
+   "to_check_default": 10,
    "typos_found": 1,
    "moved": [],
    "moved_found": 0
@@ -3578,7 +3579,7 @@
     ]
    },
    "typos": [],
-   "to_check": 19,
+   "to_check": 20,
    "to_check_default": 0,
    "typos_found": 0,
    "moved": [],
@@ -3872,8 +3873,8 @@
     ]
    },
    "typos": [],
-   "to_check": 249,
-   "to_check_default": 33,
+   "to_check": 257,
+   "to_check_default": 28,
    "typos_found": 0,
    "moved": [],
    "moved_found": 0
@@ -4141,8 +4142,8 @@
     ]
    },
    "typos": [],
-   "to_check": 149,
-   "to_check_default": 91,
+   "to_check": 154,
+   "to_check_default": 59,
    "typos_found": 0,
    "moved": [
     {

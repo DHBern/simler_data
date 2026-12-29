@@ -5013,7 +5013,18 @@
         {"spans": {"A": [330, 331], "B": [330, 331], "C": [330, 331], "D": [332, 333]}},
         {
           "spans": {"A": [332, 333], "B": [332, 333], "C": [332, 333], "D": [334, 335]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0021"], "B": ["B-l0021"], "C": ["C-l0021"], "D": ["D-l0021"]}
@@ -5398,7 +5409,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The primary difference is the spelling of the second element: 'feſt' vs 'faͤſt' (a vs ä). This is a spelling variation (vowel quality) within the same word form. The difference in 'braͤuch' vs 'brauch' in line D is also spelling, but the alignment focuses on the first word where B differs from A/C."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "D", "diacritics"], ["C", "D", "diacritics"]]}}
         },
         {"spans": {"A": [534, 535], "B": [532, 533], "C": [532, 533], "D": [534, 535]}},
         {
@@ -6057,7 +6069,18 @@
         {"spans": {"A": [899, 900], "B": [897, 898], "C": [897, 898], "D": [899, 900]}},
         {
           "spans": {"A": [901, 902], "B": [899, 900], "C": [899, 900], "D": [901, 902]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [903, 904], "B": [901, 902], "C": [901, 902], "D": [903, 904]}},
         {"spans": {"A": [905, 906], "B": [903, 904], "C": [903, 904], "D": [905, 906]}}

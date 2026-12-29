@@ -542,7 +542,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is the position of the long s (ſ) in the word 'præstantiſſimus' (præſtantiſſimus vs præstantisſimus), which is a graphic variation of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "long s, r rotunda"]]}}
         },
         {"spans": {"B": [39, 40], "C": [41, 42]}},
         {"spans": {"A": [41, 42], "B": [41, 42], "C": [43, 44]}},

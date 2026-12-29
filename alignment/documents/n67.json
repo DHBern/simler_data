@@ -3794,7 +3794,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is the use of the long s (ſ) versus the short s (s) in the word 'erdenken' vs 'erdaͤnken' (where the second reading uses a long s that looks like an f or is a variant representation, but here it is clearly a long s vs short s distinction in the context of early modern German typograph"
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "D", "punctuation"], ["C", "D", "punctuation"]]}}
         }
       ],
       "refs": {"A": ["A-l0007"], "B": ["B-l0007"], "C": ["C-l0007"], "D": ["D-l0007"]}
@@ -4970,7 +4971,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Differences are limited to the representation of the umlaut (u vs uͤ) and the long s (ſ), which are graphic variants of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "D", "diacritics"], ["C", "D", "diacritics"]]}}
         },
         {"spans": {"A": [786, 787], "B": [788, 789], "C": [789, 790], "D": [787, 788]}},
         {"spans": {"A": [788, 789], "B": [790, 791], "C": [791, 792], "D": [789, 790]}},

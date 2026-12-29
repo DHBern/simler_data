@@ -188,11 +188,10 @@
         {
           "spans": {"B": [0, 1], "C": [0, 1]},
           "relation": {
-            "type": "punctuation",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 1,
-            "rationale": "The difference is a full stop in B versus a virgule in C."
+            "rationale": "punctuation vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"B": [2, 3], "C": [2, 3]}},

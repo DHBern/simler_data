@@ -180,11 +180,10 @@
         {
           "spans": {"B": [0, 1], "C": [0, 1]},
           "relation": {
-            "type": "spelling",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is 'gaͤber' vs 'geber', which is a variation in the spelling of the vowel (ae vs e) for the same word."
+            "rationale": "spelling vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"B": [2, 3], "C": [2, 3]}},

@@ -3157,7 +3157,18 @@
         {"spans": {"A": [252, 253], "B": [252, 253], "C": [254, 255], "D": [252, 253]}},
         {
           "spans": {"A": [254, 255], "B": [254, 255], "C": [256, 257], "D": [254, 255]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0018"], "B": ["B-l0018"], "C": ["C-l0018"], "D": ["D-l0018"]}
@@ -3789,7 +3800,18 @@
         {"spans": {"A": [563, 564], "B": [563, 564], "C": [569, 570], "D": [561, 562]}},
         {
           "spans": {"A": [565, 566], "B": [565, 566], "C": [571, 572], "D": [563, 564]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "u/v, i/j"],
+                ["A", "C", "u/v, i/j"],
+                ["A", "D", "u/v, i/j"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [567, 568], "B": [567, 568], "C": [573, 574], "D": [565, 566]}},
         {"spans": {"A": [569, 570], "B": [569, 570], "C": [575, 576], "D": [567, 568]}},

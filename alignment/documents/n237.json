@@ -172,11 +172,10 @@
         {
           "spans": {"B": [0, 1], "C": [0, 1]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 1,
-            "rationale": "Difference in capitalization (waffen vs. Waffen) and punctuation (semicolon vs. period)."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"B": [2, 3], "C": [2, 3]}},

@@ -86,6 +86,8 @@ export interface Entry {
   step?: Step
   /** Siglum → the sigla reading the same here, itself included. */
   alike: Record<string, string[]>
+  /** The pairs of sigla a rule settles, with its step, where that says more than `step`: `['A', 'B', 'case']`. */
+  settled: [string, string, Step][]
 }
 
 export interface Segment {
@@ -302,7 +304,7 @@ export function charDiff(a: string, b: string): { text: string, differs: boolean
  * weighs on nothing in it. `compare` is a reading under the document's filters.
  */
 function entry(group: string, readings: Record<string, string>, relation: Relation | undefined,
-               compare: (text: string) => string): Entry {
+               settled: Entry['settled'], compare: (text: string) => string): Entry {
   const sigla = Object.keys(readings)
   const values = Object.values(readings).map((text) => text.trim())
   const apart = departing(readings)
@@ -330,6 +332,7 @@ function entry(group: string, readings: Record<string, string>, relation: Relati
     state: !relation ? 'open' : relation.by ? 'proposed' : relation.significant ? 'significant' : 'confirmed',
     ...(step ? { step } : {}),
     alike: Object.fromEntries(sigla.map((s) => [s, sigla.filter((t) => form(t) === form(s))])),
+    settled,
   }
 }
 
@@ -495,7 +498,7 @@ function readSegment(doc: any, raw: any, index: number, sigla: string[],
       [s, span(tokens[s], column.spans[s])]))
     if (new Set(present.map((s) => compare(readings[s]))).size < 2) return
     const group = `${raw.number ?? index + 1}-${c + 1}`
-    apparatus.push(entry(group, readings, column.relation, compare))
+    apparatus.push(entry(group, readings, column.relation, column.ext?.simler?.settled ?? [], compare))
     for (const s of present) {
       const at = column.spans[s]
       if (at) for (let k = at[0]; k < at[1]; k++) groupOf.get(s)!.set(k, group)

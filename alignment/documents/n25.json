@@ -1696,7 +1696,18 @@
       "columns": [
         {
           "spans": {"A": [10, 11], "B": [10, 11], "C": [10, 11], "D": [10, 11]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "doubled letters"],
+                ["A", "D", "u/v, i/j"],
+                ["B", "C", "doubled letters"],
+                ["B", "D", "u/v, i/j"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [12, 13], "B": [12, 13], "C": [12, 13], "D": [12, 13]}},
         {"spans": {"A": [14, 15], "B": [14, 15], "C": [14, 15], "D": [14, 15]}},
@@ -2155,11 +2166,10 @@
         {
           "spans": {"A": [156, 157], "B": [216, 217], "C": [216, 217], "D": [216, 217]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the presence of the umlaut (haͤtten vs hetten), which is a graphic/diacritic variation."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"A": [158, 159], "B": [218, 219], "C": [218, 219], "D": [218, 219]}}
@@ -2284,7 +2294,18 @@
         {"spans": {"A": [203, 204], "B": [261, 262], "C": [261, 262], "D": [261, 262]}},
         {
           "spans": {"A": [205, 208], "B": [263, 266], "C": [263, 266], "D": [263, 264]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [209, 210], "B": [267, 268], "C": [267, 268], "D": [265, 266]}},
         {"spans": {"A": [211, 212], "B": [269, 270], "C": [269, 270], "D": [267, 268]}}

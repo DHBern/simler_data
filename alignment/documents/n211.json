@@ -1051,7 +1051,16 @@
         {"spans": {"A": [8, 9], "B": [8, 9], "C": [8, 9]}},
         {
           "spans": {"A": [10, 11], "B": [10, 11], "C": [10, 11]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["B", "C", "diacritics"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-h001"], "B": ["B-h001"], "C": ["C-h001"]}
@@ -1064,7 +1073,12 @@
       "columns": [
         {
           "spans": {"A": [11, 12], "B": [11, 12], "C": [11, 12]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [["A", "B", "case"], ["A", "C", "doubled letters"], ["B", "C", "doubled letters"]]
+            }
+          }
         },
         {
           "spans": {"A": [13, 14], "B": [13, 14], "C": [13, 14]},
@@ -1179,7 +1193,16 @@
         },
         {
           "spans": {"A": [98, 99], "B": [98, 99], "C": [98, 99]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "nasal stroke"],
+                ["B", "C", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [100, 101], "B": [100, 101], "C": [100, 101]}},
         {"spans": {"A": [102, 103], "B": [102, 103], "C": [102, 103]}},

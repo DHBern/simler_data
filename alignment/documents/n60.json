@@ -2687,11 +2687,10 @@
         {
           "spans": {"C": [708, 709], "D": [628, 629]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "Difference is only in the long s vs short s (ſecht / Secht) and umlaut representation (freüden / freuͤden)."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"C": [710, 711]}},

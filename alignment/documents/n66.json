@@ -6779,7 +6779,21 @@
         {"spans": {"E42A": [181, 182]}},
         {
           "spans": {"A": [5, 6], "B": [5, 6], "C": [4, 5], "D": [4, 5], "E42A": [183, 184]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "case"],
+                ["A", "D", "case"],
+                ["A", "E42A", "doubled letters"],
+                ["B", "C", "case"],
+                ["B", "D", "case"],
+                ["B", "E42A", "doubled letters"],
+                ["C", "E42A", "doubled letters"],
+                ["D", "E42A", "doubled letters"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [7, 8], "B": [7, 8], "C": [6, 7], "D": [6, 7], "E42A": [185, 186]},
@@ -6794,11 +6808,10 @@
         {
           "spans": {"A": [9, 10], "B": [9, 10], "C": [8, 9], "D": [8, 9], "E42A": [187, 188]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the capitalization of the first letter in 'auf' (lowercase in A/B, uppercase in C/D), which is a graphic variation."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {
@@ -6814,11 +6827,10 @@
         {
           "spans": {"A": [13, 14], "B": [13, 14], "C": [12, 13], "D": [12, 13], "E42A": [191, 192]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between the full word 'heiliger' and its abbreviation 'H.', which is a standard graphic variation (abbreviation) in early modern texts."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {
@@ -6834,11 +6846,21 @@
         {
           "spans": {"A": [17, 18], "B": [17, 18], "C": [16, 17], "D": [16, 17], "E42A": [195, 196]},
           "relation": {
-            "type": "spelling",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The variants zuͦſamen, zuſamen, and zuſammen differ in the doubling of the letter 'm' (or the presence/absence of a second 'm' in the compound), which is a spelling variation of the same word form."
+            "rationale": "spelling vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "doubled letters"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
           }
         },
         {"spans": {"A": [19, 20], "B": [19, 20], "C": [18, 19], "D": [18, 19], "E42A": [197, 198]}}
@@ -6988,11 +7010,20 @@
         {
           "spans": {"A": [52, 53], "B": [50, 51], "C": [51, 52], "D": [51, 52], "E42A": [228, 229]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference between 'o' and 'ô' is a diacritic variation (circumflex), which falls under orthographic differences. The reading 'tractieren/' in E42A appears to be a misalignment or unrelated fragment in the provided list, but the primary comparison between the main variants (o vs ô) is orthograph"
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
           }
         }
       ],
@@ -7108,11 +7139,15 @@
         {
           "spans": {"A": [74, 75], "B": [72, 73], "C": [73, 74], "D": [73, 74], "E42A": [248, 249]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The primary difference between the main readings (A, B, C, D) is the capitalization of 'lobopfer' vs 'Lobopfer' and the spacing of 'zu bringen' vs 'zuͦbringen', which are orthographic variations. Reading E42A is a non-corresponding line (uncertain alignment) but the core variant set is orthographic."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {
+            "simler": {
+              "settled": [["A", "C", "case"], ["A", "D", "case"], ["B", "C", "case"], ["B", "D", "case"]]
+            }
           }
         },
         {
@@ -7128,12 +7163,12 @@
         {
           "spans": {"A": [78, 79], "B": [76, 77], "C": [77, 78], "D": [77, 78], "E42A": [252, 253]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The primary difference between the main variants (A, B, C, D) is the spacing of the prefix 'zu' (zu bringen vs zuͦbringen vs zubringen), which is a matter of word division/hyphenation. The case difference in 'Lobopfer' (lowercase vs uppercase) is also orthographic. Reading E is unrelated to this spe"
-          }
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {"simler": {"settled": [["A", "D", "diacritics"], ["B", "C", "diacritics"]]}}
         },
         {"spans": {"A": [80, 81], "D": [79, 80], "E42A": [254, 255]}}
       ],
@@ -7159,7 +7194,20 @@
       "columns": [
         {
           "spans": {"A": [81, 82], "B": [77, 78], "C": [78, 79], "D": [80, 81], "E42A": [255, 256]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "case"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "punctuation"],
+                ["A", "D", "punctuation"],
+                ["A", "E42A", "case"],
+                ["B", "E42A", "case"],
+                ["C", "E42A", "case"],
+                ["D", "E42A", "case"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [83, 84], "B": [79, 80], "C": [80, 81], "D": [82, 83], "E42A": [257, 258]}},
         {"spans": {"A": [85, 86], "B": [81, 82], "C": [82, 83], "D": [84, 85], "E42A": [259, 260]}},
@@ -7247,11 +7295,10 @@
         {
           "spans": {"A": [110, 111], "B": [106, 107], "C": [107, 108], "D": [109, 110], "E42A": [286, 287]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between 'feſt' and 'faͤſt', which is a diacritic variation (aͤ / e) representing the same sound/word."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"E42A": [288, 289]}}
@@ -7356,7 +7403,22 @@
         },
         {
           "spans": {"A": [132, 133], "B": [128, 129], "C": [129, 130], "D": [131, 132], "E42A": [312, 313]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "D", "doubled letters"],
+                ["A", "E42A", "doubled letters"],
+                ["B", "C", "doubled letters"],
+                ["B", "D", "nasal stroke"],
+                ["B", "E42A", "long s, r rotunda"],
+                ["C", "D", "doubled letters"],
+                ["C", "E42A", "doubled letters"],
+                ["D", "E42A", "long s, r rotunda"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [134, 135], "B": [130, 131], "C": [131, 132], "D": [133, 134], "E42A": [314, 315]}
@@ -7452,7 +7514,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The variants differ in the placement of the letter 'h' (ruh vs rhu) and the presence of a diacritic, which constitutes a spelling variation of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "E42A", "diacritics"], ["D", "E42A", "diacritics"]]}}
         }
       ],
       "refs": {
@@ -7502,7 +7565,10 @@
         "E42A": {"span": [352, 361]}
       },
       "columns": [
-        {"spans": {"A": [166, 167], "E42A": [352, 353]}},
+        {
+          "spans": {"A": [166, 167], "E42A": [352, 353]},
+          "ext": {"simler": {"settled": [["A", "E42A", "punctuation"]]}}
+        },
         {
           "spans": {"A": [168, 169], "B": [163, 164], "C": [164, 165], "D": [166, 167], "E42A": [354, 355]},
           "relation": {
@@ -7533,7 +7599,14 @@
             "rationale": "The readings differ in word choice and structure: 'wilt haben' vs 'haben' and 'woͤlleſt' vs 'woͤllſt' (different verb forms/words)."
           }
         },
-        {"spans": {"A": [174, 175], "B": [169, 170], "C": [170, 171], "D": [172, 173]}},
+        {
+          "spans": {"A": [174, 175], "B": [169, 170], "C": [170, 171], "D": [172, 173]},
+          "ext": {
+            "simler": {
+              "settled": [["A", "C", "case"], ["A", "D", "case"], ["B", "C", "case"], ["B", "D", "case"]]
+            }
+          }
+        },
         {"spans": {"A": [176, 177], "B": [171, 172], "C": [172, 173], "D": [174, 175]}},
         {"spans": {"A": [178, 179], "B": [173, 174], "C": [174, 175], "D": [176, 177]}},
         {"spans": {"A": [180, 181], "B": [175, 176], "C": [176, 177], "D": [178, 179]}},
@@ -7591,7 +7664,21 @@
         {"spans": {"A": [195, 196], "B": [190, 191], "C": [191, 192], "D": [193, 194]}},
         {
           "spans": {"A": [197, 198], "B": [192, 193], "C": [193, 194], "D": [195, 196], "E42A": [375, 376]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "spelling variants"],
+                ["C", "E42A", "spelling variants"],
+                ["D", "E42A", "spelling variants"]
+              ]
+            }
+          }
         }
       ],
       "refs": {
@@ -7635,7 +7722,20 @@
       "columns": [
         {
           "spans": {"A": [205, 206], "B": [200, 201], "C": [201, 202], "D": [203, 204], "E42A": [376, 377]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "E42A", "case"],
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["B", "E42A", "doubled letters"],
+                ["C", "E42A", "case"],
+                ["D", "E42A", "case"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [207, 208], "B": [202, 203], "C": [203, 204], "D": [205, 206], "E42A": [378, 379]},
@@ -7803,6 +7903,11 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Editions A-D use 'schreiben' (writing) while E42A uses 'beſchreiben' (describes), which is a different word/formation."
+          },
+          "ext": {
+            "simler": {
+              "settled": [["A", "B", "punctuation"], ["A", "C", "punctuation"], ["A", "D", "punctuation"]]
+            }
           }
         }
       ],
@@ -8027,7 +8132,21 @@
         },
         {
           "spans": {"A": [284, 285], "B": [279, 280], "C": [280, 281], "D": [282, 285], "E42A": [469, 472]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "diacritics"],
+                ["C", "D", "word division"],
+                ["C", "E42A", "word division"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [286, 287], "B": [281, 282], "C": [282, 283], "D": [286, 287], "E42A": [473, 474]}
@@ -8083,7 +8202,10 @@
             "rationale": "The readings differ in wording: 'darbey zufolgen' (along with following) vs 'folge' (follow), representing a different grammatical construction and word choice."
           }
         },
-        {"spans": {"A": [299, 300], "B": [294, 295], "C": [295, 296], "D": [299, 300]}},
+        {
+          "spans": {"A": [299, 300], "B": [294, 295], "C": [295, 296], "D": [299, 300]},
+          "ext": {"simler": {"settled": [["A", "C", "diacritics"], ["B", "C", "diacritics"]]}}
+        },
         {"spans": {"D": [301, 302]}},
         {
           "spans": {"A": [301, 302], "B": [296, 297], "C": [297, 298], "D": [303, 304], "E42A": [490, 491]},
@@ -8383,7 +8505,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Difference in long s (ſ) vs short s (s) and capitalization (Wilt vs wilt)."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "E42A", "case"]]}}
         },
         {
           "spans": {"A": [383, 384], "B": [378, 379], "C": [379, 380], "D": [385, 386], "E42A": [572, 573]}
@@ -8485,6 +8608,11 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is solely in capitalization (lowercase 'e' vs uppercase 'E') and the use of long s vs short s, which are orthographic variations."
+          },
+          "ext": {
+            "simler": {
+              "settled": [["A", "C", "case"], ["A", "D", "case"], ["B", "C", "case"], ["B", "D", "case"]]
+            }
           }
         },
         {
@@ -8499,7 +8627,20 @@
         },
         {
           "spans": {"A": [414, 415], "B": [409, 410], "C": [410, 411], "D": [416, 417], "E42A": [602, 603]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "spelling variants"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "spelling variants"],
+                ["C", "D", "diacritics"],
+                ["C", "E42A", "spelling variants"],
+                ["D", "E42A", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [416, 417], "B": [411, 412], "C": [412, 413], "D": [418, 419], "E42A": [604, 605]}
@@ -8540,12 +8681,12 @@
         {
           "spans": {"A": [423, 424], "B": [418, 419], "C": [419, 420], "D": [425, 426], "E42A": [611, 612]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The primary difference in the aligned segment is the hyphenation/word division of 'zuhalten' vs 'zu halten' and the long s vs short s in 'zuͦ' vs 'zu'. These are graphic/orthographic variations of the same word form."
-          }
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {"simler": {"settled": [["A", "C", "diacritics"], ["B", "C", "diacritics"]]}}
         },
         {"spans": {"D": [427, 428], "E42A": [613, 614]}},
         {
@@ -8607,6 +8748,9 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference between 'wie' and 'wte' is a graphic abbreviation (t for t, e for e), and 'Wie' vs 'wie' is a case difference, both falling under orthographic variations."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "E42A", "case"], ["B", "E42A", "case"], ["C", "E42A", "case"]]}
           }
         },
         {
@@ -8662,7 +8806,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference between 'ſolt' (2nd person singular) and 'ſolſt' (3rd person singular) is a change in grammatical person."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "E42A", "long s, r rotunda"]]}}
         },
         {
           "spans": {"A": [453, 454], "B": [448, 449], "C": [449, 450], "D": [457, 458], "E42A": [643, 644]}
@@ -8868,7 +9013,20 @@
         },
         {
           "spans": {"A": [512, 513], "B": [507, 508], "C": [508, 509], "D": [516, 517], "E42A": [700, 701]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "diacritics"],
+                ["C", "D", "diacritics"],
+                ["C", "E42A", "diacritics"],
+                ["D", "E42A", "punctuation"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [514, 515], "B": [509, 510], "C": [510, 511], "D": [518, 519], "E42A": [702, 703]},
@@ -8934,7 +9092,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The variants differ in the placement of the 'h' (ruh vs rhu) and the presence of the umlaut (ruͦh vs rhu), which are spelling variations of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "E42A", "diacritics"], ["D", "E42A", "diacritics"]]}}
         }
       ],
       "refs": {
@@ -9182,7 +9341,20 @@
         },
         {
           "spans": {"A": [598, 599], "B": [593, 594], "C": [594, 595], "D": [602, 603], "E42A": [787, 788]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["A", "E42A", "case"],
+                ["B", "E42A", "spelling variants"],
+                ["C", "E42A", "spelling variants"],
+                ["D", "E42A", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [600, 601], "B": [595, 596], "C": [596, 597], "D": [604, 605], "E42A": [789, 790]},
@@ -9270,7 +9442,21 @@
         },
         {
           "spans": {"A": [627, 628], "B": [622, 623], "C": [623, 624], "D": [631, 632], "E42A": [814, 815]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "case"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "case"],
+                ["C", "E42A", "diacritics"],
+                ["D", "E42A", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [629, 630], "B": [624, 625], "C": [625, 626], "D": [633, 634], "E42A": [816, 817]}
@@ -9429,7 +9615,21 @@
         },
         {
           "spans": {"A": [668, 669], "B": [663, 664], "C": [664, 665], "D": [672, 673], "E42A": [856, 857]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "case"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "punctuation"],
+                ["A", "D", "case"],
+                ["A", "E42A", "case"],
+                ["B", "D", "case"],
+                ["B", "E42A", "case"],
+                ["C", "D", "case"],
+                ["C", "E42A", "case"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [670, 671], "B": [665, 666], "C": [666, 667], "D": [674, 675], "E42A": [858, 859]}
@@ -9607,7 +9807,21 @@
       "columns": [
         {
           "spans": {"A": [718, 719], "B": [713, 714], "C": [714, 715], "D": [722, 723], "E42A": [906, 907]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "E42A", "case"],
+                ["B", "D", "doubled letters"],
+                ["B", "E42A", "doubled letters"],
+                ["C", "D", "doubled letters"],
+                ["C", "E42A", "doubled letters"],
+                ["D", "E42A", "case"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [720, 721], "B": [715, 716], "C": [716, 717], "D": [724, 725], "E42A": [908, 909]},
@@ -9625,7 +9839,20 @@
         },
         {
           "spans": {"A": [724, 725], "B": [719, 720], "C": [720, 721], "D": [728, 729], "E42A": [912, 913]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "case"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "case"],
+                ["C", "D", "diacritics"],
+                ["C", "E42A", "case"],
+                ["D", "E42A", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [726, 727], "B": [721, 722], "C": [722, 723], "D": [730, 731], "E42A": [914, 915]}
@@ -9813,6 +10040,15 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The variants differ in the spelling of the vowel (eu/ew) and the presence of a 'u' (erfreuen/erfreuwen), which are spelling variations of the same word form."
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"]
+              ]
+            }
           }
         },
         {
@@ -9868,7 +10104,10 @@
         "E42A": {"span": [975, 988]}
       },
       "columns": [
-        {"spans": {"A": [786, 787], "E42A": [975, 976]}},
+        {
+          "spans": {"A": [786, 787], "E42A": [975, 976]},
+          "ext": {"simler": {"settled": [["A", "E42A", "spelling variants"]]}}
+        },
         {
           "spans": {"A": [788, 789], "B": [782, 783], "C": [783, 784], "D": [791, 792], "E42A": [977, 978]}
         },
@@ -9916,7 +10155,20 @@
         },
         {
           "spans": {"A": [803, 804], "B": [797, 798], "C": [798, 799], "D": [804, 805], "E42A": [992, 993]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "spelling variants"],
+                ["A", "E42A", "doubled letters"],
+                ["B", "C", "spelling variants"],
+                ["B", "E42A", "doubled letters"],
+                ["C", "D", "spelling variants"],
+                ["C", "E42A", "spelling variants"],
+                ["D", "E42A", "doubled letters"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [805, 806], "B": [799, 800], "C": [800, 801], "D": [806, 807], "E42A": [994, 995]}
@@ -9957,6 +10209,16 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The readings differ between 'wann'/'wan' (conjunction) and 'So' (conjunction), which are different words."
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
           }
         },
         {
@@ -10044,6 +10306,16 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The variants zuͦ, zͦ, and zu represent different graphic forms of the same word (long s vs short s, presence/absence of umlaut diacritic), which falls under orthographic variation."
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["C", "E42A", "diacritics"],
+                ["D", "E42A", "diacritics"]
+              ]
+            }
           }
         },
         {
@@ -10131,7 +10403,20 @@
         },
         {
           "spans": {"A": [855, 856], "B": [849, 850], "C": [850, 851], "D": [856, 857], "E42A": [1044, 1045]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "case"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "case"],
+                ["A", "E42A", "case"],
+                ["B", "D", "case"],
+                ["B", "E42A", "case"],
+                ["C", "D", "case"],
+                ["C", "E42A", "case"],
+                ["D", "E42A", "punctuation"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [857, 858], "B": [851, 852], "C": [852, 853], "D": [858, 859], "E42A": [1046, 1047]}
@@ -10377,7 +10662,20 @@
         },
         {
           "spans": {"A": [915, 916], "B": [909, 910], "C": [910, 911], "D": [916, 917], "E42A": [1107, 1108]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "case"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "case"],
+                ["A", "E42A", "case"],
+                ["B", "D", "case"],
+                ["B", "E42A", "case"],
+                ["C", "D", "case"],
+                ["C", "E42A", "case"],
+                ["D", "E42A", "punctuation"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [917, 918], "B": [911, 912], "C": [912, 913], "D": [918, 919], "E42A": [1109, 1110]}
@@ -10462,8 +10760,31 @@
           "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
         },
         {"spans": {"A": [940, 941], "B": [934, 935], "C": [935, 936], "D": [941, 942]}},
-        {"spans": {"A": [942, 943], "B": [936, 937], "C": [937, 938], "D": [943, 944]}},
-        {"spans": {"A": [944, 945], "B": [938, 939], "C": [939, 940], "D": [945, 946]}},
+        {
+          "spans": {"A": [942, 943], "B": [936, 937], "C": [937, 938], "D": [943, 944]},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"]
+              ]
+            }
+          }
+        },
+        {
+          "spans": {"A": [944, 945], "B": [938, 939], "C": [939, 940], "D": [945, 946]},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"]
+              ]
+            }
+          }
+        },
         {
           "spans": {"A": [946, 947], "B": [940, 941], "C": [941, 942], "D": [947, 948], "E42A": [1133, 1134]}
         }
@@ -10498,7 +10819,20 @@
         },
         {
           "spans": {"A": [951, 954], "B": [945, 948], "C": [946, 949], "D": [952, 957], "E42A": [1138, 1143]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "word division"],
+                ["A", "E42A", "u/v, i/j"],
+                ["B", "D", "word division"],
+                ["B", "E42A", "u/v, i/j"],
+                ["C", "D", "word division"],
+                ["C", "E42A", "u/v, i/j"],
+                ["D", "E42A", "u/v, i/j"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [955, 956], "B": [949, 950], "C": [950, 951], "D": [958, 959], "E42A": [1144, 1145]}
@@ -10599,7 +10933,21 @@
         },
         {
           "spans": {"A": [985, 986], "B": [979, 980], "C": [980, 981], "D": [988, 989], "E42A": [1174, 1175]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "case"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "case"],
+                ["C", "E42A", "diacritics"],
+                ["D", "E42A", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [987, 988], "B": [981, 982], "C": [982, 983], "D": [990, 991], "E42A": [1176, 1177]}
@@ -10615,6 +10963,9 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Difference in capitalization (Gewaͤrb vs gewaͤrb) and long s vs short s (gewaͤrb vs gewerb)."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "E42A", "case"], ["B", "E42A", "case"], ["C", "E42A", "case"]]}
           }
         },
         {
@@ -10673,7 +11024,22 @@
             "D": [1003, 1004],
             "E42A": [1189, 1190]
           },
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["A", "E42A", "doubled letters"],
+                ["B", "C", "nasal stroke"],
+                ["B", "D", "nasal stroke"],
+                ["B", "E42A", "spelling variants"],
+                ["C", "E42A", "spelling variants"],
+                ["D", "E42A", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {
@@ -10832,7 +11198,21 @@
             "D": [1030, 1031],
             "E42A": [1216, 1217]
           },
-          "relation": {"type": "orthographic", "by": "rule", "rule": "long s, r rotunda"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "long s, r rotunda"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["A", "E42A", "long s, r rotunda"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "E42A", "long s, r rotunda"],
+                ["C", "E42A", "long s, r rotunda"],
+                ["D", "E42A", "long s, r rotunda"]
+              ]
+            }
+          }
         },
         {
           "spans": {
@@ -10964,7 +11344,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "Difference is only in capitalization (case) of the word 'Ehe'."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "D", "case"], ["B", "D", "case"], ["C", "D", "case"]]}}
         }
       ],
       "refs": {
@@ -11446,7 +11827,20 @@
             "D": [1116, 1117],
             "E42A": [1302, 1303]
           },
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "spelling variants"],
+                ["A", "E42A", "case"],
+                ["B", "D", "spelling variants"],
+                ["B", "E42A", "case"],
+                ["C", "D", "spelling variants"],
+                ["C", "E42A", "case"],
+                ["D", "E42A", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {
@@ -11456,7 +11850,21 @@
             "D": [1118, 1119],
             "E42A": [1304, 1305]
           },
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "doubled letters"],
+                ["A", "D", "doubled letters"],
+                ["A", "E42A", "spelling variants"],
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["B", "E42A", "spelling variants"],
+                ["C", "E42A", "spelling variants"],
+                ["D", "E42A", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {
@@ -11730,6 +12138,15 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The readings differ between 'alß' (as/like) and 'wie' (like/as), which are distinct words."
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "spelling variants"]
+              ]
+            }
           }
         },
         {
@@ -11835,6 +12252,16 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The variants zuͦ, zͦ, and zu represent different graphic forms of the same word (long s vs short s, presence/absence of umlaut diacritic), which falls under orthographic variation."
+          },
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["C", "E42A", "diacritics"],
+                ["D", "E42A", "diacritics"]
+              ]
+            }
           }
         },
         {
@@ -12478,7 +12905,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "Differences in capitalization (kalender/Kalender) and u/v usage (kalender/Calender) are orthographic variants."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "D", "case"], ["B", "D", "case"], ["C", "D", "case"]]}}
         },
         {
           "spans": {

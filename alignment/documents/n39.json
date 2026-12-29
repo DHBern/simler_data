@@ -1868,7 +1868,18 @@
         {"spans": {"A": [120, 121], "B": [122, 123], "C": [121, 122], "D": [36, 37]}},
         {
           "spans": {"A": [122, 125], "B": [124, 127], "C": [123, 126], "D": [38, 43]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0014"], "B": ["B-l0014"], "C": ["C-l0014"], "D": ["D-l0005"]}
@@ -2207,7 +2218,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The words 'feind' (enemy) and 'streit' (strife/battle) are different lexical items."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "punctuation"]]}}
         }
       ],
       "refs": {"A": ["A-l0028"], "B": ["B-l0028"], "C": ["C-l0028"], "D": ["D-l0019"]}

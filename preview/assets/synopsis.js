@@ -4,18 +4,30 @@
 // A place, as its line of the apparatus carries it: `cat`, the rule's `step`, and `apart`, the pairs
 // of columns that read otherwise there (`1-3`); a whole line more or less is a place too. A choice:
 // the categories (`cats`), the steps left out (`steps`) and the columns (`shown`), as lists.
+//
+// What a place is depends on the columns shown: `settled` gives the pairs a rule settles, with the
+// depth of its step (`{ '1-2': 3 }`), `cascade` what a step of that depth makes of a place, `own`
+// what the place is where that does not cover every pair shown.
 
-const differs = ({ apart }, shown) => apart.some((pair) => pair.split('-').every((w) => shown.includes(w)))
+const both = (pair, shown) => pair.split('-').every((w) => shown.includes(w))
+const judged = ({ apart, settled, own }, shown, cascade) => {
+  const depths = apart.filter((pair) => both(pair, shown)).map((pair) => settled[pair] ?? 0)
+  return depths.length && depths.every(Boolean) ? cascade[Math.max(...depths)] : own
+}
+
+const differs = ({ apart }, shown) => apart.some((pair) => both(pair, shown))
 /** Whether the steps left out and the columns shown leave a place, whatever its category. */
 const remains = (place, { steps, shown }) => !steps.includes(place.step) && differs(place, shown)
 const isOn = (place, choice) => choice.cats.includes(place.cat) && remains(place, choice)
 
 /** How often each key comes up. */
 const tally = (keys) => keys.reduce((n, key) => ({ ...n, [key]: (n[key] ?? 0) + 1 }), {})
-/** Places per category, chosen or not; and per pair of columns, shown or not. */
+/** Places per category, chosen or not; and per pair of columns, shown or not, each pair judged alone. */
 const perCategory = (places, choice) => tally(places.filter((p) => remains(p, choice)).map((p) => p.cat))
-const perPair = (places, { cats, steps }) =>
-  tally(places.filter((p) => cats.includes(p.cat) && !steps.includes(p.step)).flatMap((p) => p.apart))
+const perPair = (places, { cats, steps }, cascade) => tally(places.flatMap((p) => p.apart.filter((pair) => {
+  const { cat, step } = judged(p, pair.split('-'), cascade)
+  return cats.includes(cat) && !steps.includes(step)
+})))
 
 const summary = (n, total, sigla) => `${n} von ${total} Segmenten ${n === 1 ? 'weicht' : 'weichen'} ab (${sigla.join(', ')})`
 
@@ -61,41 +73,54 @@ function setUp(synopsis) {
   const cats = $$('[data-syn-cat]', synopsis), steps = $$('[data-syn-ignore]', synopsis), columns = $$('[data-syn-witness]', synopsis)
   const model = $('[data-syn-model]'), map = $('[data-syn-map]')
   const sigla = columns.map((c) => c.parentNode.textContent.trim())
+  const marks = Map.groupBy($$('.synopsis .var', synopsis), (el) => el.dataset.group)
+  const cascade = Object.fromEntries(steps.map((c) => [c.dataset.depth, {
+    cat: c.closest('[data-cat]').dataset.cat, step: c.dataset.synIgnore, state: 'proposed', rule: `${c.parentNode.textContent.trim()} · Regel`,
+  }]))
+  // `built` is a place as the page came, `own` that or, with the model's types taken back, open.
   const place = (el) => ({
-    el, step: el.dataset.step, apart: el.dataset.apart?.split(' ') ?? [], get cat() { return el.dataset.cat },
+    el, marks: marks.get(el.dataset.group) ?? [], apart: el.dataset.apart?.split(' ') ?? [],
+    settled: Object.fromEntries(el.dataset.settled?.split(' ').map((pair) => pair.split(':')) ?? []),
+    built: { cat: el.dataset.cat, step: el.dataset.step, state: marks.get(el.dataset.group)?.[0].dataset.state },
     readings: $$('.rdg', el).map((rdg) => ({ rdg, sign: rdg.querySelector('.sep'), columns: $$('[data-w]', rdg).map((s) => s.dataset.w) })),
   })
   const rows = $$('.synopsis tbody tr[id]', synopsis).map((el) => ({
     el, places: $$('.app-list li', el).map(place), has: $$('td[data-w]:not(.gap)', el).map((td) => td.dataset.w),
   }))
   const places = rows.flatMap((row) => row.places)
-  const marks = Map.groupBy($$('.synopsis .var', synopsis), (el) => el.dataset.group)
   const sets = $$('.syn-register li', synopsis).map(place)
   const folds = new Map($$('.syn-register .syn-cat', synopsis).map((el) => [el.dataset.cat, el]))
   const pairs = $$('[data-syn-pairs] td[data-pair]', synopsis)
-  const typed = $$('[data-by="model"][data-cat]', synopsis).map((el) => ({ el, cat: el.dataset.cat, state: el.dataset.state }))
   let choice, on = [] // `on`: the rows that differ, by index
 
-  // A model's types taken back: its places count as open, as before it was asked.
+  // What each place is now. A model's types taken back count as open, as before it was asked.
   const retype = () => {
-    for (const { el, cat, state } of typed) {
-      el.dataset.cat = model.checked ? cat : 'open'
-      if (state) el.dataset.state = model.checked ? state : 'open'
+    const taken = model && !model.checked
+    synopsis.toggleAttribute('data-no-model', !!taken)
+    for (const p of [...places, ...sets]) {
+      p.own = taken && p.el.dataset.by === 'model' ? { cat: 'open', state: 'open' } : p.built
+      const now = judged(p, choice.shown, cascade)
+      if (now === p.now) continue
+      Object.assign(p, { now, cat: now.cat, step: now.step })
+      for (const el of [p.el, ...p.marks]) el.dataset.cat = now.cat
+      for (const el of p.marks) el.dataset.state = now.state
+      // The label of the type it has over all prints gives way to the rule's.
+      if (now.rule) p.el.dataset.rule = now.rule
+      else delete p.el.dataset.rule
     }
-    synopsis.toggleAttribute('data-no-model', !model.checked)
   }
 
   const refresh = () => {
-    if (model) retype()
     const checked = (boxes, key) => boxes.filter((c) => c.checked).map((c) => c.dataset[key])
     choice = { cats: checked(cats, 'synCat'), steps: checked(steps, 'synIgnore'), shown: checked(columns, 'synWitness') }
     const { shown } = choice
+    retype()
     synopsis.dataset.hide = columns.filter((c) => !c.checked).map((c) => c.dataset.synWitness).join(' ')
     for (const g of $$('[data-syn-steps]', synopsis)) g.toggleAttribute('data-off', !choice.cats.includes(g.dataset.cat))
 
     for (const p of places) {
       const off = !isOn(p, choice)
-      for (const el of [p.el, ...marks.get(p.el.dataset.group) ?? []]) el.toggleAttribute('data-off', off)
+      for (const el of [p.el, ...p.marks]) el.toggleAttribute('data-off', off)
       signs(p.readings.map((r) => r.columns), shown).forEach((sign, i) => {
         const { rdg, sign: sep } = p.readings[i]
         rdg.hidden = sign === null
@@ -133,7 +158,7 @@ function setUp(synopsis) {
   }
 
   const matrix = () => {
-    const n = perPair(places, choice), most = Math.max(1, ...Object.values(n))
+    const n = perPair(places, choice, cascade), most = Math.max(1, ...Object.values(n))
     for (const td of pairs) {
       const k = td.textContent = n[td.dataset.pair] ?? 0
       td.style.setProperty('--k', (k / most).toFixed(2))

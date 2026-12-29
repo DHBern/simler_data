@@ -1816,7 +1816,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The primary difference between the main readings (A and B) is the doubling of the letter 'f' (kampff vs. kampff), which is a spelling variation. The other readings (C, Es.a.A) differ in capitalization and word division, which are orthographic, but the spelling difference is the most significant non-"
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "doubled letters"], ["A", "C", "doubled letters"]]}}
         }
       ],
       "refs": {"A": ["A-h001"], "B": ["B-h001"], "C": ["C-h001"], "Es.a.A": ["Es.a.A-h001"]}
@@ -1924,12 +1925,12 @@
         {
           "spans": {"A": [32, 33], "B": [32, 33], "C": [32, 33], "Es.a.A": [32, 33]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the use of the long s (zuͦ) versus the short s (zu) in the preposition 'zu', which is a graphic variant."
-          }
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {"simler": {"settled": [["A", "C", "diacritics"], ["B", "C", "diacritics"]]}}
         },
         {
           "spans": {"A": [34, 35], "B": [34, 35], "C": [34, 35], "Es.a.A": [34, 35]},
@@ -2143,7 +2144,19 @@
       "columns": [
         {
           "spans": {"A": [104, 109], "B": [104, 107], "C": [104, 107], "Es.a.A": [108, 113]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "diacritics"],
+                ["A", "Es.a.A", "u/v, i/j"],
+                ["B", "C", "diacritics"],
+                ["B", "Es.a.A", "u/v, i/j"],
+                ["C", "Es.a.A", "u/v, i/j"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [110, 111], "B": [108, 109], "C": [108, 109], "Es.a.A": [114, 115]},
@@ -2158,6 +2171,9 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The primary difference is the use of 'few' vs 'feuer' (u/v variation) and the word division in the Es.a.A reading ('fewrig pfeil' vs 'fewerpfeil'), which falls under orthographic variations (u/v, word division)."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "B", "spelling variants"], ["A", "C", "spelling variants"]]}
           }
         },
         {"spans": {"Es.a.A": [120, 121]}}
@@ -2328,7 +2344,18 @@
         },
         {
           "spans": {"A": [164, 165], "B": [162, 163], "C": [162, 163], "Es.a.A": [170, 171]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "Es.a.A", "doubled letters"],
+                ["B", "Es.a.A", "case"],
+                ["C", "Es.a.A", "case"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [166, 167], "B": [164, 165], "C": [164, 165], "Es.a.A": [172, 173]}},
         {
@@ -2363,7 +2390,18 @@
         {"spans": {"A": [179, 180], "B": [177, 178], "C": [177, 178], "Es.a.A": [185, 186]}},
         {
           "spans": {"A": [181, 182], "B": [179, 180], "C": [179, 180], "Es.a.A": [187, 188]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "Es.a.A", "doubled letters"],
+                ["B", "Es.a.A", "case"],
+                ["C", "Es.a.A", "case"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [183, 184], "B": [181, 182], "C": [181, 182], "Es.a.A": [189, 190]}},
         {"spans": {"A": [185, 186], "B": [183, 184], "C": [183, 184], "Es.a.A": [191, 192]}},
@@ -2457,7 +2495,10 @@
           "spans": {"A": [219, 220], "B": [217, 218], "C": [217, 218], "Es.a.A": [229, 230]},
           "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
         },
-        {"spans": {"A": [221, 222], "B": [219, 220], "C": [219, 220]}}
+        {
+          "spans": {"A": [221, 222], "B": [219, 220], "C": [219, 220]},
+          "ext": {"simler": {"settled": [["A", "B", "u/v, i/j"], ["A", "C", "u/v, i/j"]]}}
+        }
       ],
       "refs": {"A": ["A-l0015"], "B": ["B-l0015"], "C": ["C-l0015"], "Es.a.A": ["Es.a.A-l0015"]}
     },
@@ -2496,7 +2537,12 @@
             "rationale": "The difference is between the accusative plural 'euch' and the possessive adjective 'Ewer' (Your), representing a change in grammatical form and function."
           }
         },
-        {"spans": {"A": [228, 229], "B": [226, 227], "C": [226, 227]}},
+        {
+          "spans": {"A": [228, 229], "B": [226, 227], "C": [226, 227]},
+          "ext": {
+            "simler": {"settled": [["A", "B", "spelling variants"], ["A", "C", "spelling variants"]]}
+          }
+        },
         {
           "spans": {"A": [230, 231], "B": [228, 229], "C": [228, 229], "Es.a.A": [236, 237]},
           "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
@@ -2542,7 +2588,18 @@
         },
         {
           "spans": {"A": [251, 256], "B": [249, 254], "C": [249, 254], "Es.a.A": [257, 260]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "Es.a.A", "doubled letters"],
+                ["B", "C", "diacritics"],
+                ["B", "Es.a.A", "doubled letters"],
+                ["C", "Es.a.A", "doubled letters"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0017"], "B": ["B-l0017"], "C": ["C-l0017"], "Es.a.A": ["Es.a.A-l0017"]}
@@ -2579,7 +2636,10 @@
           "relation": {"type": "orthographic", "by": "rule", "rule": "long s, r rotunda"}
         },
         {"spans": {"A": [270, 271], "B": [268, 269], "C": [268, 269]}},
-        {"spans": {"A": [272, 273], "B": [270, 271], "C": [270, 271]}},
+        {
+          "spans": {"A": [272, 273], "B": [270, 271], "C": [270, 271]},
+          "ext": {"simler": {"settled": [["A", "C", "punctuation"], ["B", "C", "punctuation"]]}}
+        },
         {
           "spans": {"A": [274, 275], "B": [272, 273], "C": [272, 273], "Es.a.A": [276, 277]},
           "relation": {"type": "punctuation", "by": "rule", "rule": "punctuation"}
@@ -2600,7 +2660,19 @@
       "columns": [
         {
           "spans": {"A": [275, 280], "B": [273, 278], "C": [273, 278], "Es.a.A": [277, 280]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "u/v, i/j"],
+                ["A", "C", "u/v, i/j"],
+                ["A", "Es.a.A", "case"],
+                ["B", "C", "diacritics"],
+                ["B", "Es.a.A", "u/v, i/j"],
+                ["C", "Es.a.A", "u/v, i/j"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [281, 282], "B": [279, 280], "C": [279, 280], "Es.a.A": [281, 282]}},
         {"spans": {"A": [283, 284], "B": [281, 282], "C": [281, 282], "Es.a.A": [283, 284]}},
@@ -2828,7 +2900,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The readings differ in wording: 'ewig' (eternal) vs 'ewig-wehrend' (everlasting/eternal-lasting), which are distinct lexical items/compounds."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "punctuation"], ["A", "C", "punctuation"]]}}
         },
         {
           "spans": {"A": [360, 361], "B": [358, 359], "C": [358, 359], "Es.a.A": [362, 363]},
@@ -2861,7 +2934,10 @@
           }
         },
         {"spans": {"A": [366, 367], "B": [364, 365], "C": [364, 365]}},
-        {"spans": {"A": [368, 369], "B": [366, 367], "C": [366, 367]}}
+        {
+          "spans": {"A": [368, 369], "B": [366, 367], "C": [366, 367]},
+          "ext": {"simler": {"settled": [["A", "B", "punctuation"], ["A", "C", "punctuation"]]}}
+        }
       ],
       "refs": {"A": ["A-l0024"], "B": ["B-l0024"], "C": ["C-l0024"], "Es.a.A": ["Es.a.A-l0024"]}
     },
@@ -2900,7 +2976,18 @@
         },
         {
           "spans": {"A": [381, 382], "B": [379, 380], "C": [379, 380], "Es.a.A": [381, 382]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "Es.a.A", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "Es.a.A", "spelling variants"],
+                ["C", "Es.a.A", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [383, 384], "B": [381, 382], "C": [381, 382], "Es.a.A": [383, 384]},
@@ -3029,7 +3116,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The primary difference is between the bare stem 'bewaff' (A/B/C) and the inflected form 'bewaaffne' (Es.a.A), which adds a grammatical ending (likely a subjunctive or imperative marker). While there are also spelling differences (ff vs fff), the change in word form is the most significant classifica"
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "doubled letters"], ["A", "C", "doubled letters"]]}}
         },
         {
           "spans": {"A": [426, 427], "B": [424, 425], "C": [424, 425], "Es.a.A": [428, 429]},

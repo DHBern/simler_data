@@ -587,7 +587,10 @@
       "roles": {},
       "cells": {"B": {"span": [65, 78]}, "C": {"span": [47, 60]}, "D": {"span": [46, 59]}},
       "columns": [
-        {"spans": {"B": [65, 66], "C": [47, 48], "D": [46, 47]}},
+        {
+          "spans": {"B": [65, 66], "C": [47, 48], "D": [46, 47]},
+          "ext": {"simler": {"settled": [["B", "D", "case"]]}}
+        },
         {
           "spans": {"B": [67, 68], "C": [49, 50], "D": [48, 49]},
           "relation": {"type": "orthographic", "by": "rule", "rule": "case"}
@@ -628,7 +631,12 @@
         {"spans": {"B": [92, 93], "C": [74, 75], "D": [73, 74]}},
         {
           "spans": {"B": [94, 95], "C": [76, 77], "D": [75, 78]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"], ["C", "D", "word division"]]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0005"], "C": ["C-l0005"], "D": ["D-l0005"]}

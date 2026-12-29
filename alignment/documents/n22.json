@@ -4469,7 +4469,18 @@
         {"spans": {"A": [164, 165], "B": [166, 167], "C": [168, 169], "D": [166, 167]}},
         {
           "spans": {"A": [166, 167], "B": [168, 169], "C": [170, 171], "D": [168, 169]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [168, 169], "B": [170, 171], "C": [172, 173], "D": [170, 171]}}
       ],
@@ -6268,6 +6279,11 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The readings differ in the verb form: 'gedenk' (infinitive/imperative) vs 'gedaͤnk' (past participle) vs 'gedẽk' (archaic participle). This is a difference in tense/voice."
+          },
+          "ext": {
+            "simler": {
+              "settled": [["A", "C", "punctuation"], ["A", "D", "nasal stroke"], ["C", "D", "nasal stroke"]]
+            }
           }
         },
         {"spans": {"A": [848, 849], "B": [850, 851], "C": [862, 863], "D": [850, 851]}},
@@ -6295,7 +6311,19 @@
         {"spans": {"A": [857, 858], "B": [859, 860], "C": [871, 872], "D": [859, 860]}},
         {
           "spans": {"A": [859, 860], "B": [861, 862], "C": [873, 874], "D": [861, 862]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [861, 862], "B": [863, 864], "C": [875, 876], "D": [863, 864]}},
         {"spans": {"A": [863, 864], "B": [865, 866], "C": [877, 878], "D": [865, 866]}}
@@ -6493,7 +6521,18 @@
         {"spans": {"A": [935, 936], "B": [937, 938], "C": [950, 951], "D": [939, 940]}},
         {
           "spans": {"A": [937, 938], "B": [939, 940], "C": [952, 953], "D": [941, 942]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [939, 940], "B": [941, 942], "C": [954, 955], "D": [943, 944]}},
         {"spans": {"A": [941, 942], "B": [943, 944], "C": [956, 957], "D": [945, 946]}}

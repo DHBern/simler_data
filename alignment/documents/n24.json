@@ -322,7 +322,18 @@
         {"spans": {"A": [7, 8], "B": [7, 8], "C": [7, 8], "D": [7, 8]}},
         {
           "spans": {"A": [9, 10], "B": [9, 10], "C": [9, 10], "D": [9, 10]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "D", "doubled letters"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [11, 12], "B": [11, 12], "C": [11, 12], "D": [11, 12]}},
         {"spans": {"A": [13, 14], "B": [13, 14], "C": [13, 14], "D": [13, 14]}},

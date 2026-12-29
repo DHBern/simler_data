@@ -1520,7 +1520,18 @@
         {"spans": {"A": [179, 180], "B": [177, 178], "C": [177, 178], "D": [122, 123]}},
         {
           "spans": {"A": [181, 182], "B": [179, 180], "C": [179, 180], "D": [124, 125]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [183, 184], "B": [181, 182], "C": [181, 182], "D": [126, 127]}}
       ],

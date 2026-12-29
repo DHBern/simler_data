@@ -682,7 +682,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Different graphic forms of the same month abbreviation (Jan/Ian/lan)"
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "u/v, i/j"]]}}
         },
         {"spans": {"A": [169, 170], "B": [171, 172], "C": [171, 172]}}
       ],

@@ -2171,7 +2171,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Differences in long s (ſ) vs short s (s) and umlaut representation (ü vs uͤ) are purely graphic/orthographic variants of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "D", "diacritics"]]}}
         },
         {"spans": {"B": [359, 360], "C": [361, 362], "D": [275, 276]}},
         {
@@ -2256,7 +2257,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The readings differ only in the graphic representation of the preposition 'zu' (long s vs short s, and a typographical variant 'zn' for 'zu'), without changing the word's form or meaning."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
         },
         {"spans": {"B": [402, 403], "C": [403, 404], "D": [317, 318]}}
       ],
@@ -2294,7 +2296,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "Differences are limited to the use of the long s (ſ) versus short s (s) and the presence of an apostrophe in the third reading, which are graphic/orthographic variations."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "D", "diacritics"]]}}
         }
       ],
       "refs": {"B": ["B-l0049"], "C": ["C-l0049"], "D": ["D-l0041"]}

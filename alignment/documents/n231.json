@@ -288,11 +288,10 @@
         {
           "spans": {"B": [0, 1], "C": [0, 1]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the use of a superscript 'u' (uͦ) versus a standard 'u' in the word 'ſuͦchs' vs 'ſuchs', which is a graphic/orthographic variation."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"B": [2, 3], "C": [2, 3]}},

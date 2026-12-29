@@ -4486,7 +4486,16 @@
         {"spans": {"A": [183, 184], "B": [181, 182], "C": [181, 182]}},
         {
           "spans": {"A": [185, 186], "B": [183, 184], "C": [183, 184]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "long s, r rotunda"],
+                ["A", "C", "doubled letters"],
+                ["B", "C", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [187, 188], "B": [185, 186], "C": [185, 186]}},
         {"spans": {"A": [189, 190], "B": [187, 188], "C": [187, 188]}},
@@ -4556,7 +4565,16 @@
         },
         {
           "spans": {"A": [271, 276], "B": [265, 268], "C": [265, 268]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "spelling variants"],
+                ["B", "C", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [277, 278], "B": [269, 270], "C": [269, 270]},
@@ -5045,14 +5063,23 @@
           "spans": {"A": [751, 752], "B": [717, 718], "C": [715, 716]},
           "relation": {"type": "punctuation", "by": "rule", "rule": "punctuation"}
         },
-        {"spans": {"B": [719, 720], "C": [717, 718]}},
+        {
+          "spans": {"B": [719, 720], "C": [717, 718]},
+          "ext": {"simler": {"settled": [["B", "C", "spelling variants"]]}}
+        },
         {"spans": {"B": [721, 722], "C": [719, 720]}},
-        {"spans": {"B": [723, 724], "C": [721, 722]}},
+        {
+          "spans": {"B": [723, 724], "C": [721, 722]},
+          "ext": {"simler": {"settled": [["B", "C", "spelling variants"]]}}
+        },
         {"spans": {"B": [725, 726], "C": [723, 724]}},
         {"spans": {"B": [727, 728], "C": [725, 726]}},
         {"spans": {"B": [729, 730], "C": [727, 728]}},
         {"spans": {"B": [731, 732], "C": [729, 730]}},
-        {"spans": {"B": [733, 734], "C": [731, 732]}},
+        {
+          "spans": {"B": [733, 734], "C": [731, 732]},
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
+        },
         {"spans": {"B": [735, 736], "C": [733, 734]}},
         {"spans": {"B": [737, 738], "C": [735, 736]}},
         {"spans": {"A": [753, 754], "B": [739, 740], "C": [737, 738]}},
@@ -5086,7 +5113,10 @@
         {"spans": {"B": [789, 790], "C": [787, 788]}},
         {"spans": {"B": [791, 792], "C": [789, 790]}},
         {"spans": {"B": [793, 794], "C": [791, 792]}},
-        {"spans": {"B": [795, 796], "C": [793, 794]}},
+        {
+          "spans": {"B": [795, 796], "C": [793, 794]},
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
+        },
         {"spans": {"B": [797, 798], "C": [795, 796]}},
         {"spans": {"B": [799, 800], "C": [797, 798]}},
         {"spans": {"B": [801, 802], "C": [799, 800]}},
@@ -5096,11 +5126,17 @@
         {"spans": {"B": [809, 810], "C": [807, 808]}},
         {"spans": {"B": [811, 812], "C": [809, 810]}},
         {"spans": {"B": [813, 814], "C": [811, 812]}},
-        {"spans": {"B": [815, 816], "C": [813, 814]}},
+        {
+          "spans": {"B": [815, 816], "C": [813, 814]},
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
+        },
         {"spans": {"B": [817, 818], "C": [815, 816]}},
         {"spans": {"B": [819, 820], "C": [817, 818]}},
         {"spans": {"B": [821, 822], "C": [819, 820]}},
-        {"spans": {"B": [823, 824], "C": [821, 822]}},
+        {
+          "spans": {"B": [823, 824], "C": [821, 822]},
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
+        },
         {"spans": {"B": [825, 826], "C": [823, 824]}},
         {"spans": {"B": [827, 828], "C": [825, 826]}},
         {"spans": {"B": [829, 830], "C": [827, 828]}},
@@ -5149,10 +5185,16 @@
         {"spans": {"B": [915, 916], "C": [913, 914]}},
         {"spans": {"B": [917, 918], "C": [915, 916]}},
         {"spans": {"B": [919, 920], "C": [917, 918]}},
-        {"spans": {"B": [921, 922], "C": [919, 920]}},
+        {
+          "spans": {"B": [921, 922], "C": [919, 920]},
+          "ext": {"simler": {"settled": [["B", "C", "u/v, i/j"]]}}
+        },
         {"spans": {"B": [923, 924], "C": [921, 922]}},
         {"spans": {"B": [925, 926], "C": [923, 924]}},
-        {"spans": {"B": [927, 928], "C": [925, 926]}},
+        {
+          "spans": {"B": [927, 928], "C": [925, 926]},
+          "ext": {"simler": {"settled": [["B", "C", "long s, r rotunda"]]}}
+        },
         {"spans": {"B": [929, 930], "C": [927, 928]}},
         {"spans": {"B": [931, 932], "C": [929, 930]}},
         {"spans": {"B": [933, 934], "C": [931, 932]}},
@@ -5163,7 +5205,10 @@
         {"spans": {"B": [943, 944], "C": [941, 942]}},
         {"spans": {"B": [945, 946], "C": [943, 944]}},
         {"spans": {"B": [947, 948], "C": [945, 946]}},
-        {"spans": {"B": [949, 950], "C": [947, 948]}},
+        {
+          "spans": {"B": [949, 950], "C": [947, 948]},
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
+        },
         {"spans": {"B": [951, 952], "C": [949, 950]}},
         {"spans": {"B": [953, 954], "C": [951, 952]}},
         {"spans": {"B": [955, 956], "C": [953, 954]}},
@@ -5171,7 +5216,10 @@
         {"spans": {"B": [959, 960], "C": [957, 958]}},
         {"spans": {"B": [961, 962], "C": [959, 960]}},
         {"spans": {"B": [963, 964], "C": [961, 962]}},
-        {"spans": {"B": [965, 966], "C": [963, 964]}},
+        {
+          "spans": {"B": [965, 966], "C": [963, 964]},
+          "ext": {"simler": {"settled": [["B", "C", "punctuation"]]}}
+        },
         {"spans": {"B": [967, 968], "C": [965, 966]}},
         {"spans": {"B": [969, 970], "C": [967, 968]}},
         {"spans": {"B": [971, 972], "C": [969, 970]}},
@@ -5180,9 +5228,15 @@
         {"spans": {"B": [977, 978], "C": [975, 976]}},
         {"spans": {"B": [979, 980], "C": [977, 978]}},
         {"spans": {"B": [981, 982], "C": [979, 980]}},
-        {"spans": {"B": [983, 984], "C": [981, 982]}},
+        {
+          "spans": {"B": [983, 984], "C": [981, 982]},
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
+        },
         {"spans": {"B": [985, 986], "C": [983, 984]}},
-        {"spans": {"B": [987, 988], "C": [985, 986]}},
+        {
+          "spans": {"B": [987, 988], "C": [985, 986]},
+          "ext": {"simler": {"settled": [["B", "C", "doubled letters"]]}}
+        },
         {"spans": {"B": [989, 990], "C": [987, 988]}},
         {"spans": {"B": [991, 992], "C": [989, 990]}},
         {"spans": {"B": [993, 994], "C": [991, 992]}},
@@ -5249,11 +5303,10 @@
         {
           "spans": {"A": [814, 815], "B": [1052, 1053], "C": [1050, 1051]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 1,
-            "rationale": "The reading 'ꝛc.' is a standard abbreviation for 'nach' (or 'nachdem'/'nachfolgend' depending on context, but here clearly standing for the word 'nach' or similar preposition found in A). Abbreviations are considered orthographic variants."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"A": [816, 817]}},
@@ -5307,18 +5360,27 @@
         {"spans": {"A": [894, 895], "B": [1076, 1077], "C": [1074, 1075]}},
         {
           "spans": {"A": [896, 897], "B": [1078, 1079], "C": [1076, 1077]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["B", "C", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [898, 899], "B": [1080, 1081], "C": [1078, 1079]}},
         {
           "spans": {"A": [900, 901], "B": [1082, 1083], "C": [1080, 1081]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 1,
-            "rationale": "Difference in word division (zuͦ bezügen vs zuͦbezeügen) and long s/short s (zuͤgen vs zügen)."
-          }
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
         },
         {"spans": {"A": [902, 903]}},
         {"spans": {"A": [904, 905], "B": [1084, 1085], "C": [1082, 1083]}},
@@ -5418,7 +5480,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is the use of the long s (ſ) versus the short s (s) in the word 'wofuͤr' (worfür / warfür / warfuͤr). This is a graphic variation of the same letter."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
         },
         {"spans": {"A": [1018, 1019], "B": [1198, 1199], "C": [1196, 1197]}},
         {"spans": {"A": [1020, 1021], "B": [1200, 1201], "C": [1198, 1199]}},

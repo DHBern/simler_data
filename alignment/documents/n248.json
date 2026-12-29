@@ -5925,7 +5925,12 @@
       "columns": [
         {
           "spans": {"A": [307, 310], "B": [307, 308], "C": [308, 309]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["A", "B", "word division"], ["A", "C", "diacritics"], ["B", "C", "diacritics"]]
+            }
+          }
         },
         {"spans": {"A": [311, 312], "B": [309, 310], "C": [310, 311]}},
         {"spans": {"A": [313, 314], "B": [311, 312], "C": [312, 313]}},
@@ -6687,7 +6692,16 @@
       "columns": [
         {
           "spans": {"A": [882, 883], "B": [880, 881], "C": [881, 882]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["B", "C", "punctuation"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [884, 885], "B": [882, 883], "C": [883, 884]}},
         {"spans": {"A": [886, 887], "B": [884, 885], "C": [885, 886]}},
@@ -7272,7 +7286,16 @@
       "columns": [
         {
           "spans": {"A": [1295, 1296], "B": [1266, 1267], "C": [1267, 1268]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["B", "C", "punctuation"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [1297, 1298], "B": [1268, 1269], "C": [1269, 1270]}},
         {"spans": {"A": [1299, 1300], "B": [1270, 1271], "C": [1271, 1272]}},
@@ -7419,7 +7442,16 @@
         {"spans": {"A": [1400, 1401], "B": [1371, 1372], "C": [1372, 1373]}},
         {
           "spans": {"A": [1402, 1403], "B": [1373, 1374], "C": [1374, 1375]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["B", "C", "long s, r rotunda"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [1404, 1405], "B": [1375, 1376], "C": [1376, 1377]}},
         {"spans": {"A": [1406, 1407], "B": [1377, 1378], "C": [1378, 1379]}},
@@ -8007,7 +8039,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference between 'ſchenke' and 'ſchaͤnke' is a spelling variation (presence/absence of the umlaut/diaeresis), while the punctuation difference (period vs colon) is secondary to the word form difference."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "punctuation"]]}}
         }
       ],
       "refs": {"A": ["A-l0116"], "B": ["B-l0116"], "C": ["C-l0116"]}

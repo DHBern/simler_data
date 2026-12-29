@@ -223,10 +223,10 @@ test('the page offers the reading options, and the script that drives them', asy
   assert.equal((page.match(/data-syn-cat=/g) ?? []).length, CATEGORIES.length)
   assert.match(page, /<label class="syn-chip"[^>]* data-n="1"><input type="checkbox" data-syn-cat="orthography"> Orthographie <span class="n">1<\/span>/)
   // A box per step of the cascade, all on by default.
-  assert.equal((page.match(/data-syn-ignore="[^"]+" checked>/g) ?? []).length, STEPS.length)
-  assert.match(page, /title="ck\/k, th\/t[^"]*"><input type="checkbox" data-syn-ignore="spelling variants" checked> Schreibvarianten/)
+  assert.equal((page.match(/data-syn-ignore="[^"]+" data-depth="\d" checked>/g) ?? []).length, STEPS.length)
+  assert.match(page, /title="ck\/k, th\/t[^"]*"><input type="checkbox" data-syn-ignore="spelling variants" data-depth="9" checked> Schreibvarianten/)
   // The steps stand under the category they settle.
-  assert.match(page, /<span class="syn-steps" data-cat="punctuation" data-syn-steps><span class="syn-steps-of">Interpunktion:<\/span> <label[^>]*><input type="checkbox" data-syn-ignore="punctuation" checked> Interpunktion<\/label><\/span>/)
+  assert.match(page, /<span class="syn-steps" data-cat="punctuation" data-syn-steps><span class="syn-steps-of">Interpunktion:<\/span> <label[^>]*><input type="checkbox" data-syn-ignore="punctuation" data-depth="2" checked> Interpunktion<\/label><\/span>/)
   assert.match(page, /<span class="syn-steps" data-cat="orthography" data-syn-steps><span class="syn-steps-of">Orthographie:<\/span>[^]*?Schreibvarianten[^]*?<\/span>/)
   // The default is what the settings say; the categories and the steps each have all, default and none.
   assert.match(page, /data-syn-cat="unclear" checked>/)
@@ -696,7 +696,7 @@ test('any number of witnesses can be hidden or compared against: the page brings
 /** The script's functions, without a page; what they return comes from another realm, so it is copied. */
 const script = createContext({})
 runInContext(readFileSync(new URL('../assets/synopsis.js', import.meta.url), 'utf8') +
-  ';this.api = { isOn, perCategory, perPair, signs, nextRow, summary }', script)
+  ';this.api = { judged, isOn, perCategory, perPair, signs, nextRow, summary }', script)
 const api = Object.fromEntries(Object.entries(script.api as Record<string, Function>)
   .map(([name, run]) => [name, (...args: unknown[]) => structuredClone(run(...args))]))
 
@@ -709,7 +709,36 @@ test('a place shows while its category is chosen, its step counts, and two witne
   assert.equal(api.isOn(place, { ...choice, cats: ['open'] }), false)
   // The chips count what is left of a category, chosen or not; the pairs, every witness.
   assert.deepEqual(api.perCategory([place, place], { ...choice, cats: [] }), { word: 2 })
-  assert.deepEqual(api.perPair([place], { ...choice, shown: [] }), { '1-4': 1, '2-4': 1 })
+  const built = { ...place, settled: {}, own: place }
+  assert.deepEqual(api.perPair([built], { ...choice, shown: [] }, {}), { '1-4': 1, '2-4': 1 })
+})
+
+test('what a place is follows the witnesses shown: where rules settle every pair left, the deepest step', () => {
+  const [own, u, spelt] = [{ cat: 'word' }, { cat: 'orthography', step: 'u/v, i/j' }, { cat: 'orthography', step: 'spelling variants' }]
+  const cascade = { 7: u, 9: spelt }
+  // vertrawe | vertraue | vertraw | glaube nicht
+  const place = { apart: ['1-2', '1-3', '2-3', '1-4', '2-4', '3-4'], settled: { '1-2': 7, '1-3': 9, '2-3': 9 }, own }
+  assert.deepEqual(api.judged(place, ['1', '2', '3', '4'], cascade), own)
+  assert.deepEqual(api.judged(place, ['1', '2'], cascade), u)
+  assert.deepEqual(api.judged(place, ['1', '2', '3'], cascade), spelt)
+  assert.deepEqual(api.judged(place, ['1'], cascade), own) // nothing parts
+  // In the table of pairs each pair is judged alone.
+  assert.deepEqual(api.perPair([place], { cats: ['word'], steps: [] }, cascade), { '1-4': 1, '2-4': 1, '3-4': 1 })
+  assert.deepEqual(api.perPair([place], { cats: ['orthography'], steps: ['u/v, i/j'] }, cascade), { '1-3': 1, '2-3': 1 })
+})
+
+test('the page carries the pairs a rule settles, by the depth of its step, and counts them so', async () => {
+  const doc = alignment(SOURCES('A', 'B', 'F'), [{ cells: { A: ['vertrawe'], B: ['vertraue'], F: ['glaube'] },
+    relations: { 0: { type: 'lexical', by: 'model', model: 'm' } } }])
+  Object.assign(doc.segments[0].columns[0], { ext: { simler: { settled: [['A', 'B', 'spelling variants']] } } })
+  const dir = await mkdtemp(join(tmpdir(), 'settled-'))
+  await writeFile(join(dir, 'n1.json'), JSON.stringify(doc), 'utf8')
+  const page = synopsisPage((await loadSynopses(dir))[0])
+  const depth = STEPS.indexOf('spelling variants') + 1
+  assert.match(page, new RegExp(`data-apart="1-2 1-3 2-3" data-settled="1-2:${depth}"`))
+  assert.match(page, new RegExp(`data-syn-ignore="spelling variants" data-depth="${depth}"`))
+  assert.match(page, /title="A gegen B: 0 Stellen">0</)
+  assert.match(page, /title="A gegen F: 1 Stellen">1</)
 })
 
 test('the apparatus keeps the readings of the witnesses shown, the first as the lemma', () => {

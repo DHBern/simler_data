@@ -1882,7 +1882,12 @@
       "columns": [
         {
           "spans": {"B": [296, 299], "C": [293, 294], "D": [293, 296]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"], ["C", "D", "word division"]]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0047"], "C": ["C-l0047"], "D": ["D-l0047"]}
@@ -1895,7 +1900,12 @@
       "columns": [
         {
           "spans": {"B": [299, 300], "C": [294, 297], "D": [296, 299]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "word division"], ["B", "D", "diacritics"], ["C", "D", "diacritics"]]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0048"], "C": ["C-l0048"], "D": ["D-l0048"]}
@@ -1950,7 +1960,16 @@
         {"spans": {"B": [317, 318], "C": [313, 314], "D": [315, 316]}},
         {
           "spans": {"B": [319, 320], "C": [315, 316], "D": [317, 320]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0051"], "C": ["C-l0051"], "D": ["D-l0051"]}

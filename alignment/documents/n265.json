@@ -9251,11 +9251,10 @@
         {
           "spans": {"B": [181, 182], "C": [181, 182]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between Roman numerals (IV) and Arabic numerals (4), which are graphic variants representing the same number."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],
@@ -9528,11 +9527,10 @@
         {
           "spans": {"B": [372, 373], "C": [372, 373]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between Roman numerals (VII) and Arabic numerals (7), which is a graphic variation of the same number."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],
@@ -9896,11 +9894,10 @@
         {
           "spans": {"B": [620, 621], "C": [620, 621]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between Roman numerals (XI) and Arabic numerals (11), which is a graphic/orthographic variation."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],
@@ -9986,11 +9983,10 @@
         {
           "spans": {"B": [677, 678], "C": [675, 676]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between Roman numerals (XII) and Arabic numerals (12), which is a graphic variation of the same number."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],
@@ -10091,11 +10087,10 @@
         {
           "spans": {"B": [738, 739], "C": [736, 737]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between Roman numerals (XIII) and Arabic numerals (13), which is a graphic/orthographic variation for the same number."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],
@@ -11026,11 +11021,10 @@
         {
           "spans": {"B": [1336, 1337], "C": [1332, 1333]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "Difference between Roman numerals (XXIII) and Arabic numerals (23) is a graphic/orthographic variation."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],
@@ -11116,11 +11110,10 @@
         {
           "spans": {"B": [1397, 1398], "C": [1393, 1394]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is between Roman numerals (XXIV) and Arabic numerals (24), which are graphic variants representing the same number."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],

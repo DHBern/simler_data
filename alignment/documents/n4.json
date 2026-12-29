@@ -4860,6 +4860,9 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The variants differ in the spelling of the verb 'erfreuen' (erfrewet vs erſreuet vs erfreuet), specifically involving the presence/absence of 's' and the vowel 'e' vs 'e' (or 'ew' vs 'eu' context), which constitutes a spelling variation of the same grammatical form."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "C", "spelling variants"], ["A", "D", "spelling variants"]]}
           }
         }
       ],
@@ -5533,6 +5536,9 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The readings differ in verb form: 'jauchtze' and 'jauchze' are singular (3rd person), while 'jauchzen' is plural (3rd person). This is a difference in number."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "C", "spelling variants"], ["B", "C", "spelling variants"]]}
           }
         },
         {"spans": {"A": [547, 548], "B": [549, 550], "C": [547, 548], "D": [549, 550]}},
@@ -5881,7 +5887,18 @@
       "columns": [
         {
           "spans": {"A": [725, 726], "B": [728, 729], "C": [724, 725], "D": [728, 729]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "nasal stroke"],
+                ["A", "D", "nasal stroke"],
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [727, 728], "B": [730, 731], "C": [726, 727], "D": [730, 731]}},
         {"spans": {"A": [729, 730], "B": [732, 733], "C": [728, 729], "D": [732, 733]}},
@@ -5921,7 +5938,18 @@
         {"spans": {"A": [750, 751], "B": [753, 754], "C": [749, 750], "D": [753, 754]}},
         {
           "spans": {"A": [752, 755], "B": [755, 758], "C": [751, 754], "D": [755, 756]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [756, 757], "B": [759, 760], "C": [755, 756], "D": [757, 758]}}
       ],
@@ -6320,7 +6348,10 @@
         {"spans": {"A": [966, 967], "B": [969, 970], "C": [965, 966], "D": [967, 968]}},
         {"spans": {"A": [968, 969], "B": [971, 972], "C": [967, 968], "D": [969, 970]}},
         {"spans": {"A": [970, 971], "B": [973, 974], "C": [969, 970], "D": [971, 972]}},
-        {"spans": {"A": [972, 973], "B": [975, 976], "C": [971, 972]}},
+        {
+          "spans": {"A": [972, 973], "B": [975, 976], "C": [971, 972]},
+          "ext": {"simler": {"settled": [["A", "B", "punctuation"], ["A", "C", "punctuation"]]}}
+        },
         {"spans": {"A": [974, 975], "B": [977, 978], "C": [973, 974], "D": [973, 974]}},
         {"spans": {"A": [976, 977], "B": [979, 980], "C": [975, 976], "D": [975, 976]}},
         {"spans": {"A": [978, 979], "B": [981, 982], "C": [977, 978], "D": [977, 978]}},

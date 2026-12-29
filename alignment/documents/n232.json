@@ -338,11 +338,10 @@
         {
           "spans": {"B": [0, 1], "C": [0, 1]},
           "relation": {
-            "type": "punctuation",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 1,
-            "rationale": "The only difference is the punctuation mark after 'verfehl' (virgule in B, colon in C)."
+            "rationale": "punctuation vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"B": [2, 3], "C": [2, 3]}},
@@ -429,11 +428,10 @@
         {
           "spans": {"B": [71, 72], "C": [71, 72]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the long s (ſ) versus short s (s) in the word 'geſchezzet'."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         }
       ],

@@ -2597,7 +2597,7 @@
         {"t": " "},
         {"t": "zeIt.", "ref": "N-l0058"}
       ],
-      "source": "webdav/data/sources/tei/EN58A.xml"
+      "source": "webdav/data/sources/tei/EN58A.xml#n42"
     }
   ],
   "segments": [
@@ -3983,7 +3983,18 @@
         {"spans": {"A": [21, 22], "B": [21, 22], "C": [21, 22], "D": [425, 426]}},
         {
           "spans": {"A": [23, 24], "B": [23, 24], "C": [23, 24], "D": [427, 428]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "D", "nasal stroke"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [25, 26], "B": [25, 26], "C": [25, 26], "D": [429, 430]}},
         {"spans": {"A": [27, 28], "B": [27, 28], "C": [27, 28], "D": [431, 432]}},
@@ -4038,10 +4049,37 @@
       "columns": [
         {"spans": {"A": [53, 54], "B": [53, 54], "C": [53, 54], "D": [457, 458], "N": [217, 218]}},
         {"spans": {"A": [55, 56], "B": [55, 56], "C": [55, 56], "D": [459, 460], "N": [219, 220]}},
-        {"spans": {"A": [57, 58], "B": [57, 58], "D": [461, 462], "N": [221, 222]}},
+        {
+          "spans": {"A": [57, 58], "B": [57, 58], "D": [461, 462], "N": [221, 222]},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "diacritics"],
+                ["A", "N", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "N", "diacritics"]
+              ]
+            }
+          }
+        },
         {
           "spans": {"A": [59, 60], "B": [59, 60], "C": [57, 58], "D": [463, 464], "N": [223, 224]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["A", "N", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "N", "diacritics"],
+                ["C", "D", "diacritics"],
+                ["C", "N", "diacritics"],
+                ["D", "N", "punctuation"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [61, 62], "B": [61, 62], "C": [59, 60], "D": [465, 466], "N": [225, 226]}}
       ],
@@ -4223,7 +4261,20 @@
         },
         {
           "spans": {"A": [121, 122], "B": [121, 122], "C": [119, 120], "D": [525, 526], "N": [285, 288]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "D", "diacritics"],
+                ["A", "N", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["B", "N", "diacritics"],
+                ["C", "D", "diacritics"],
+                ["C", "N", "diacritics"],
+                ["D", "N", "word division"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [123, 124], "B": [123, 124], "C": [121, 122], "D": [527, 528], "N": [289, 290]}
@@ -4506,15 +4557,21 @@
           }
         },
         {"spans": {"A": [188, 189], "B": [188, 189], "C": [186, 187], "D": [592, 593]}},
-        {"spans": {"A": [190, 191], "B": [190, 191], "C": [188, 189], "D": [594, 595]}},
+        {
+          "spans": {"A": [190, 191], "B": [190, 191], "C": [188, 189], "D": [594, 595]},
+          "ext": {
+            "simler": {
+              "settled": [["A", "B", "punctuation"], ["A", "C", "punctuation"], ["A", "D", "punctuation"]]
+            }
+          }
+        },
         {
           "spans": {"A": [192, 193], "B": [192, 193], "C": [190, 191], "D": [596, 597], "N": [354, 355]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The primary difference is the spelling of the prefix 'um-' vs 'umb-' (long s vs short s context or historical variant), which is an orthographic variation. The word division in D is also orthographic."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"D": [598, 599]}}
@@ -5264,12 +5321,12 @@
         {
           "spans": {"B": [398, 399], "C": [396, 397], "D": [804, 805], "N": [560, 561]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the use of the long s (ſ) versus the short s (s) in the prefix 'zu-'. This is a graphic variation of the same word form."
-          }
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
+          },
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"]]}}
         },
         {"spans": {"N": [562, 563]}}
       ],

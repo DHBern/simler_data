@@ -1031,7 +1031,18 @@
         {"spans": {"A": [61, 62], "B": [61, 62], "C": [60, 61], "D": [60, 61]}},
         {
           "spans": {"A": [63, 64], "B": [63, 64], "C": [62, 63], "D": [62, 63]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "punctuation"],
+                ["A", "D", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [65, 66], "B": [65, 66], "C": [64, 65], "D": [64, 65]},

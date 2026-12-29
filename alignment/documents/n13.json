@@ -21100,7 +21100,10 @@
         {"spans": {"B": [857, 858], "C": [854, 855], "D": [849, 850]}},
         {
           "spans": {"B": [859, 860], "C": [856, 857], "D": [851, 852]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {"settled": [["B", "C", "case"], ["B", "D", "diacritics"], ["C", "D", "diacritics"]]}
+          }
         },
         {"spans": {"B": [861, 862], "C": [858, 859], "D": [853, 854]}},
         {
@@ -23545,7 +23548,12 @@
       "columns": [
         {
           "spans": {"B": [2137, 2138], "C": [2139, 2142], "D": [2134, 2135]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "word division"], ["B", "D", "diacritics"], ["C", "D", "diacritics"]]
+            }
+          }
         },
         {"spans": {"B": [2139, 2140], "C": [2143, 2144], "D": [2136, 2137]}},
         {"spans": {"B": [2141, 2142], "C": [2145, 2146], "D": [2138, 2139]}},
@@ -24996,7 +25004,12 @@
         },
         {
           "spans": {"B": [2899, 2902], "C": [2903, 2906], "D": [2895, 2896]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"], ["C", "D", "word division"]]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0324"], "C": ["C-l0323"], "D": ["D-l0323"]}
@@ -26377,7 +26390,10 @@
         {"spans": {"B": [3636, 3637], "C": [3640, 3641], "D": [3627, 3628]}},
         {
           "spans": {"B": [3638, 3639], "C": [3642, 3643], "D": [3629, 3630]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {"settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"], ["C", "D", "case"]]}
+          }
         },
         {"spans": {"B": [3640, 3641], "C": [3644, 3645], "D": [3631, 3632]}},
         {"spans": {"B": [3642, 3643], "C": [3646, 3647], "D": [3633, 3634]}}
@@ -27341,7 +27357,16 @@
         {"spans": {"B": [4102, 4103], "C": [4106, 4107], "D": [4088, 4089]}},
         {
           "spans": {"B": [4104, 4105], "C": [4108, 4109], "D": [4090, 4091]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"B": [4106, 4107], "C": [4110, 4111], "D": [4092, 4093]}},
         {"spans": {"B": [4108, 4109], "C": [4112, 4113], "D": [4094, 4095]}}
@@ -27649,7 +27674,16 @@
         {"spans": {"B": [4261, 4262], "C": [4265, 4266], "D": [4247, 4248]}},
         {
           "spans": {"B": [4263, 4264], "C": [4267, 4268], "D": [4249, 4252]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0482"], "C": ["C-l0481"], "D": ["D-l0481"]}
@@ -27803,7 +27837,16 @@
         {"spans": {"B": [4349, 4350], "C": [4353, 4354], "D": [4337, 4338]}},
         {
           "spans": {"B": [4351, 4352], "C": [4355, 4356], "D": [4339, 4340]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "long s, r rotunda"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0492"], "C": ["C-l0491"], "D": ["D-l0491"]}
@@ -28972,7 +29015,12 @@
         },
         {
           "spans": {"B": [4987, 4988], "C": [4993, 4994], "D": [4971, 4972]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"], ["C", "D", "punctuation"]]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0562"], "C": ["C-l0561"], "D": ["D-l0561"]}
@@ -30367,7 +30415,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Difference in the representation of the umlaut (aͤ vs a) and long s (ſ vs s)."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "diacritics"]]}}
         }
       ],
       "refs": {"B": ["B-l0643"], "C": ["C-l0642"], "D": ["D-l0642"]}
@@ -30762,7 +30811,12 @@
         {"spans": {"B": [5903, 5904], "C": [5911, 5912], "D": [5890, 5891]}},
         {
           "spans": {"B": [5905, 5908], "C": [5913, 5914], "D": [5892, 5893]},
-          "relation": {"type": "punctuation", "by": "rule", "rule": "punctuation"}
+          "relation": {"type": "punctuation", "by": "rule", "rule": "punctuation"},
+          "ext": {
+            "simler": {
+              "settled": [["B", "C", "word division"], ["B", "D", "punctuation"], ["C", "D", "punctuation"]]
+            }
+          }
         },
         {"spans": {"B": [5909, 5910], "C": [5915, 5916], "D": [5894, 5895]}},
         {"spans": {"B": [5911, 5912], "C": [5917, 5918], "D": [5896, 5897]}},
@@ -31075,7 +31129,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Differences in long s (ſ) vs short s (s) and umlaut representation (ü vs uͤ) are purely graphic/orthographic variants of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "diacritics"]]}}
         },
         {"spans": {"B": [6081, 6082], "C": [6087, 6088], "D": [6065, 6066]}},
         {

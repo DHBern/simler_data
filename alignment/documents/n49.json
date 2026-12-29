@@ -2995,7 +2995,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The readings differ by the presence or absence of the prefix 'recht-', changing the word from 'ein' (or 'ein züchtige') to 'rechtzüchtige'."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "D", "diacritics"], ["C", "D", "diacritics"]]}}
         },
         {"spans": {"A": [231, 232]}},
         {"spans": {"A": [233, 234], "B": [231, 232], "C": [233, 234], "D": [105, 106]}},
@@ -3885,7 +3886,18 @@
         {"spans": {"A": [582, 583], "B": [580, 581], "C": [586, 587], "D": [456, 457]}},
         {
           "spans": {"A": [584, 585], "B": [582, 583], "C": [588, 589], "D": [458, 459]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "punctuation"],
+                ["A", "D", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [586, 587], "B": [584, 585], "C": [590, 591], "D": [460, 461]}}
       ],

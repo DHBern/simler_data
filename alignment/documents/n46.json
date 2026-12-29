@@ -1956,7 +1956,19 @@
         {"spans": {"A": [138, 139], "B": [138, 139], "C": [139, 140], "D": [52, 53]}},
         {
           "spans": {"A": [140, 143], "B": [140, 143], "C": [141, 144], "D": [54, 55]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [144, 145], "B": [144, 145], "C": [145, 146], "D": [56, 57]}}
       ],
@@ -1976,7 +1988,18 @@
         {"spans": {"A": [145, 146], "B": [145, 146], "C": [146, 147], "D": [57, 58]}},
         {
           "spans": {"A": [147, 148], "B": [147, 148], "C": [148, 149], "D": [59, 60]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "D", "doubled letters"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [149, 150], "B": [149, 150], "C": [150, 151], "D": [61, 62]}},
         {

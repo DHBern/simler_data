@@ -2955,7 +2955,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The readings are different Roman numerals (7, 10, 8), which constitutes a difference in numbers."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "C", "doubled letters"]]}}
         }
       ],
       "refs": {"A": ["A-h001"], "B": ["B-h001"], "C": ["C-h001"]}
@@ -3571,7 +3572,12 @@
         {"spans": {"A": [482, 483], "B": [482, 483], "C": [480, 481]}},
         {
           "spans": {"A": [484, 487], "B": [484, 485], "C": [482, 483]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [["A", "B", "word division"], ["A", "C", "diacritics"], ["B", "C", "diacritics"]]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0030"], "B": ["B-l0030"], "C": ["C-l0030"]}

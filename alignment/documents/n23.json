@@ -1455,7 +1455,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference between 'mahlen' (infinitive) and 'mahlem' (archaic dative singular) is a change in grammatical form (case/ending)."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "punctuation"], ["A", "C", "punctuation"]]}}
         }
       ],
       "refs": {"A": ["A-l0003"], "B": ["B-l0003"], "C": ["C-l0003"], "D": ["D-l0003"]}
@@ -1579,7 +1580,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is the use of the long s (ſ) versus the short s (s) in the word 'worüber'/'warüber'."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "diacritics"]]}}
         },
         {"spans": {"A": [80, 81], "B": [80, 81], "C": [82, 83], "D": [82, 83]}},
         {"spans": {"A": [82, 83], "B": [82, 83], "C": [84, 85], "D": [84, 85]}},

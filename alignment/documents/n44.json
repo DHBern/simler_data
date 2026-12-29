@@ -5490,7 +5490,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is solely in the graphic representation of the umlaut (himmels vs him͂els) and word division (himmels friden vs himmelsfriden), which are orthographic variations."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "D", "doubled letters"]]}}
         },
         {"spans": {"A": [474, 475], "B": [476, 477], "D": [476, 477]}},
         {"spans": {"A": [476, 477], "C": [472, 473], "D": [478, 479]}}
@@ -6142,6 +6143,9 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The variants differ by the presence or absence of the letter 'h' (mahlzeit vs malzeit) and a minor spelling variation (mahlzelt), which constitutes a spelling difference."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "D", "spelling variants"], ["B", "D", "spelling variants"]]}
           }
         },
         {"spans": {"A": [686, 687], "B": [686, 687], "C": [682, 683], "D": [690, 691]}}
@@ -6393,7 +6397,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The primary difference is the use of a superscript n (himmels) versus a long s (himmelsſal) and a superscript n with a breve (him͂els), which are graphic variants of the same word form. The final 'l' vs 'k' in reading D is likely a transcription error or minor variant, but the core difference in the"
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "D", "doubled letters"], ["C", "D", "doubled letters"]]}}
         },
         {"spans": {"B": [774, 775], "C": [770, 771], "D": [778, 779]}}
       ],
@@ -7069,7 +7074,18 @@
       "columns": [
         {
           "spans": {"A": [995, 996], "B": [997, 998], "C": [993, 994], "D": [1001, 1002]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "D", "doubled letters"],
+                ["B", "D", "nasal stroke"],
+                ["C", "D", "nasal stroke"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [997, 998], "B": [999, 1000], "C": [995, 996], "D": [1003, 1004]}}
       ],

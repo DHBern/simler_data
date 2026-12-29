@@ -2184,7 +2184,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Differences are limited to u/v (jeder/ieder) and long s/short s (maͤnnlich/mennlich), which are graphic variants."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "u/v, i/j"]]}}
         },
         {
           "spans": {"A": [375, 376], "B": [387, 388], "C": [336, 337]},

@@ -3113,7 +3113,16 @@
         {"spans": {"B": [568, 569], "C": [562, 563], "D": [491, 492]}},
         {
           "spans": {"B": [570, 571], "C": [564, 565], "D": [493, 494]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "doubled letters"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0067"], "C": ["C-l0067"], "D": ["D-l0059"]}

@@ -2879,7 +2879,18 @@
         {"spans": {"A": [70, 71], "B": [70, 71], "C": [70, 71], "D": [70, 71]}},
         {
           "spans": {"A": [72, 73], "B": [72, 73], "C": [72, 73], "D": [72, 73]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [74, 75], "B": [74, 75], "C": [74, 75], "D": [74, 75]},
@@ -3572,7 +3583,19 @@
         {"spans": {"A": [435, 436], "B": [435, 436], "C": [439, 440], "D": [435, 436]}},
         {
           "spans": {"A": [437, 438], "B": [437, 438], "C": [441, 442], "D": [437, 438]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "case"],
+                ["B", "C", "case"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "spelling variants"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [439, 440], "B": [439, 440], "C": [443, 444], "D": [439, 440]}},
         {"spans": {"A": [441, 442], "B": [441, 442], "C": [445, 446], "D": [441, 442]}}
@@ -3691,7 +3714,19 @@
         {"spans": {"A": [483, 484], "B": [483, 484], "C": [488, 489], "D": [483, 484]}},
         {
           "spans": {"A": [485, 486], "B": [485, 486], "C": [490, 491], "D": [485, 486]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "spelling variants"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [487, 488], "B": [487, 488], "C": [492, 493], "D": [487, 488]},
@@ -3722,7 +3757,18 @@
         {"spans": {"A": [504, 505], "B": [504, 505], "C": [509, 510], "D": [504, 505]}},
         {
           "spans": {"A": [506, 507], "B": [506, 509], "C": [511, 514], "D": [506, 509]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0036"], "B": ["B-l0036"], "C": ["C-l0036"], "D": ["D-l0036"]}
@@ -3753,7 +3799,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The readings differ in the ending of the possessive pronoun (ewer/euer vs eure), indicating a difference in grammatical form (case or number)."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "spelling variants"]]}}
         },
         {"spans": {"A": [517, 518], "B": [519, 520], "C": [524, 525], "D": [519, 520]}}
       ],

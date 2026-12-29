@@ -8527,7 +8527,18 @@
         {"spans": {"A": [218, 219], "B": [218, 219], "C": [222, 223], "D": [222, 223]}},
         {
           "spans": {"A": [220, 221], "B": [220, 221], "C": [224, 225], "D": [224, 225]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "punctuation"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0013"], "B": ["B-l0013"], "C": ["C-l0013"], "D": ["D-l0013"]}
@@ -9849,7 +9860,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The readings differ in the core noun (bleibend ort vs. ruͦh/ruh), representing a different word or wording."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"], ["B", "D", "diacritics"]]}}
         },
         {"spans": {"A": [940, 941]}},
         {"spans": {"A": [942, 943], "B": [938, 939], "C": [944, 945], "D": [948, 949]}},
@@ -10925,16 +10937,16 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The primary difference is the capitalization of the first letter in 'gottesdienſt' vs 'Gottesdienſt'. While edition D shows a word division ('Gottes dienſt'), the core variation across the majority of readings and the most significant typographic difference is case, which falls under orthographic."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "case"], ["A", "C", "case"]]}}
         },
         {
           "spans": {"A": [1536, 1537], "B": [1532, 1533], "C": [1538, 1539], "D": [1542, 1543]},
           "relation": {
-            "type": "orthographic",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The difference is the use of a long s (ſ) versus a short s (s) in the word 'dienſt'."
+            "rationale": "orthographic vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"D": [1544, 1545]}},
@@ -11124,7 +11136,18 @@
         {"spans": {"A": [1632, 1633], "B": [1628, 1629], "C": [1634, 1635], "D": [1640, 1641]}},
         {
           "spans": {"A": [1634, 1635], "B": [1630, 1633], "C": [1636, 1639], "D": [1642, 1643]},
-          "relation": {"type": "punctuation", "by": "rule", "rule": "punctuation"}
+          "relation": {"type": "punctuation", "by": "rule", "rule": "punctuation"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "word division"],
+                ["A", "D", "punctuation"],
+                ["B", "D", "punctuation"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0101"], "B": ["B-l0101"], "C": ["C-l0101"], "D": ["D-l0101"]}
@@ -11270,7 +11293,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The variants differ in the spelling of the vowel combination (ae/ue/eu) and the consonant (str/stre), representing different orthographic conventions for the same word form."
-          }
+          },
+          "ext": {"simler": {"settled": [["A", "B", "spelling variants"]]}}
         }
       ],
       "refs": {"A": ["A-l0106"], "B": ["B-l0106"], "C": ["C-l0106"], "D": ["D-l0106"]}
@@ -11508,7 +11532,18 @@
         {"spans": {"A": [1834, 1835], "B": [1832, 1833], "C": [1838, 1839], "D": [1842, 1843]}},
         {
           "spans": {"A": [1836, 1837], "B": [1834, 1835], "C": [1840, 1841], "D": [1844, 1845]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "D", "punctuation"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0114"], "B": ["B-l0114"], "C": ["C-l0114"], "D": ["D-l0114"]}

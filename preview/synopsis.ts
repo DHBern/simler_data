@@ -5,7 +5,7 @@
  * knows nothing about the ODD, and the reading pages load none of its assets.
  */
 
-import { CATEGORIES, charDiff, SETTINGS, type Category, type Entry, type Group, type Segment, type Step, type Synopsis, type Unit, type Witness } from './alignments'
+import { CATEGORIES, charDiff, SETTINGS, STEPS, type Category, type Entry, type Group, type Segment, type Step, type Synopsis, type Unit, type Witness } from './alignments'
 import { corpusPage, esc } from './page'
 
 /** Where a poem's synopsis lives; the pages sit flat beside the documents. */
@@ -51,6 +51,9 @@ const STEP_LABELS: Record<Step, [string, string]> = {
 }
 /** The category a step settles a place in: the type its rule gives, as `categories.json` files it. */
 const stepCategory = (s: Step) => (SETTINGS.types as Record<string, Category>)[s === 'punctuation' ? 'punctuation' : 'orthographic']
+
+/** How deep in the cascade a step stands, from 1: of several, the deepest settles them all. */
+const depth = (s: Step) => STEPS.indexOf(s) + 1
 
 /**
  * Where each poem of a bundle begins. It is the one thing the filter cannot
@@ -117,7 +120,7 @@ function synopsisControls(synopsis: Synopsis): string {
   const chip = (c: Category) => `<label class="syn-chip" data-cat="${c}" title="${esc(CATEGORY_LABELS[c][1])}" data-n="${counts.get(c) ?? 0}">` +
     `<input type="checkbox" data-syn-cat="${c}"${SETTINGS.shown.includes(c) ? ' checked' : ''}> ${CATEGORY_LABELS[c][0]} <span class="n">${counts.get(c) ?? 0}</span></label>`
   const filter = ([step, [label, title]]: [string, [string, string]]) =>
-    `<label class="ctrl" title="${esc(title)}"><input type="checkbox" data-syn-ignore="${esc(step)}" checked> ${esc(label)}</label>`
+    `<label class="ctrl" title="${esc(title)}"><input type="checkbox" data-syn-ignore="${esc(step)}" data-depth="${depth(step as Step)}" checked> ${esc(label)}</label>`
   // The steps under the category they settle, in its colour; the script hides a group whose category is not shown.
   const steps = [...new Set((Object.keys(STEP_LABELS) as Step[]).map(stepCategory))].map((c) => `<span class="syn-steps" data-cat="${c}" data-syn-steps>` +
     `<span class="syn-steps-of">${CATEGORY_LABELS[c][0]}:</span> ` +
@@ -241,7 +244,7 @@ function pairMatrix(witnesses: Witness[], segments: Segment[]): string {
   const column = new Map(witnesses.map((w, i) => [w.siglum, i + 1]))
   const places = segments.flatMap((s) => [
     ...(s.line ? [{ category: s.line, pairs: linePairs(s, column) }] : []),
-    ...s.apparatus.map((e) => ({ ...e, pairs: apartPairs(e, column) }))])
+    ...s.apparatus.map((e) => ({ ...e, pairs: apartPairs(e, column).filter((p) => !settledPairs(e, column).has(p)) }))])
   const shown = (p: (typeof places)[number]) => (SETTINGS.shown as string[]).includes(p.category) && !('step' in p && p.step)
   const counts = witnesses.map((_, i) => witnesses.map((_, j) =>
     places.filter((p) => shown(p) && p.pairs.includes(`${Math.min(i, j) + 1}-${Math.max(i, j) + 1}`)).length))
@@ -258,15 +261,20 @@ function pairMatrix(witnesses: Witness[], segments: Segment[]): string {
     </details>`
 }
 
-/** The pairs of columns (`1-3`) that read otherwise at a place. */
+/** Two witnesses as a pair of columns: `1-3`. */
+const pairOf = (a: string, b: string, column: Map<string, number>) =>
+  [column.get(a)!, column.get(b)!].sort((x, y) => x - y).join('-')
+/** The pairs of columns that read otherwise at a place. */
 const apartPairs = (e: Entry, column: Map<string, number>): string[] => {
   const sigla = Object.keys(e.readings)
-  return sigla.flatMap((a, i) => sigla.slice(i + 1).filter((b) => !e.alike[a].includes(b))
-    .map((b) => [column.get(a)!, column.get(b)!].sort((x, y) => x - y).join('-')))
+  return sigla.flatMap((a, i) => sigla.slice(i + 1).filter((b) => !e.alike[a].includes(b)).map((b) => pairOf(a, b, column)))
 }
+/** Those a rule settles, whatever the place is over all witnesses, each with the depth of its step. */
+const settledPairs = (e: Entry, column: Map<string, number>): Map<string, number> =>
+  new Map(e.settled.filter(([a, b]) => !e.alike[a].includes(b)).map(([a, b, step]) => [pairOf(a, b, column), depth(step)]))
 /** And for a whole line: each witness without it against each with it. */
 const linePairs = (s: Segment, column: Map<string, number>): string[] =>
-  s.missing.flatMap((a) => Object.keys(s.cells).map((b) => [column.get(a)!, column.get(b)!].sort((x, y) => x - y).join('-')))
+  s.missing.flatMap((a) => Object.keys(s.cells).map((b) => pairOf(a, b, column)))
 
 /** At most this many cells of a strip: what 10rem can still tell apart, and upright, what a screen's height can. */
 const STACK_BINS = 120
@@ -511,7 +519,8 @@ export function synopsisPage(synopsis: Synopsis): string {
     const line = whole ? `<li data-cat="${whole}" data-apart="${linePairs(segment, column).join(' ')}"${n ? '' : ' class="cont"'}>
             ${n > 1 ? `${n} ganze Zeilen (${segment.n}–${segment.n + n - 1})` : 'Ganze Zeile'}: fehlt in ${named(missing, column)}
           </li>` : ''
-    const items = line + segment.apparatus.map((e) => `<li data-group="${esc(e.group)}" ${placeAttrs(e)} data-apart="${apartPairs(e, column).join(' ')}">
+    const settled = (e: Entry) => [...settledPairs(e, column)].map((pair) => pair.join(':')).join(' ')
+    const items = line + segment.apparatus.map((e) => `<li data-group="${esc(e.group)}" ${placeAttrs(e)} data-apart="${apartPairs(e, column).join(' ')}"${e.settled.length ? ` data-settled="${settled(e)}"` : ''}>
             ${lemmatised(e, column)}${e.relation ? relationLabel(e.relation) : ''}
           </li>`).join('')
     return `<td class="app"><ul class="app-list">${items}</ul></td>`

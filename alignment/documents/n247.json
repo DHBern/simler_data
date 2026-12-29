@@ -6809,7 +6809,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference is between 'tadlen' and 'tadeln', which is a variation in spelling (l vs. el) for the same word and grammatical form."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "diacritics"]]}}
         },
         {"spans": {"A": [970, 971], "B": [969, 970], "C": [969, 970]}},
         {
@@ -7571,7 +7572,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "Difference in capitalization (lowercase vs. uppercase) and diacritic representation (e vs. ä) of the same word."
-          }
+          },
+          "ext": {"simler": {"settled": [["B", "C", "long s, r rotunda"]]}}
         },
         {"spans": {"A": [1536, 1537], "B": [1530, 1531], "C": [1530, 1531]}},
         {"spans": {"A": [1538, 1539], "B": [1532, 1533], "C": [1532, 1533]}},

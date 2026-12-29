@@ -9647,7 +9647,18 @@
         {"spans": {"A": [51, 52], "B": [51, 52], "C": [50, 51], "D": [50, 51]}},
         {
           "spans": {"A": [53, 54], "B": [53, 54], "C": [52, 53], "D": [52, 55]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [55, 56], "B": [55, 56], "C": [54, 55], "D": [56, 57]}}
       ],
@@ -10260,7 +10271,19 @@
         {"spans": {"A": [283, 284], "B": [283, 284], "C": [284, 285], "D": [282, 283]}},
         {
           "spans": {"A": [285, 286], "B": [285, 286], "C": [286, 287], "D": [284, 285]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "punctuation"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "punctuation"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [287, 288], "B": [287, 288], "C": [288, 289], "D": [286, 287]}},
         {"spans": {"A": [289, 290], "B": [289, 290], "C": [290, 291], "D": [288, 289]}},
@@ -10861,7 +10884,18 @@
       "columns": [
         {
           "spans": {"A": [518, 521], "B": [518, 521], "C": [522, 525], "D": [518, 519]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [522, 523], "B": [522, 523], "C": [526, 527], "D": [520, 521]}},
         {"spans": {"A": [524, 525], "B": [524, 525], "C": [528, 529], "D": [522, 523]}},
@@ -13528,14 +13562,36 @@
         },
         {
           "spans": {"A": [1533, 1534], "B": [1538, 1539], "C": [1556, 1557], "D": [1536, 1537]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [1535, 1536], "B": [1540, 1541], "C": [1558, 1559], "D": [1538, 1539]}},
         {"spans": {"A": [1537, 1538], "B": [1542, 1543], "C": [1560, 1561], "D": [1540, 1541]}},
         {"spans": {"A": [1539, 1540], "B": [1544, 1545], "C": [1562, 1563], "D": [1542, 1543]}},
         {
           "spans": {"A": [1541, 1542], "B": [1546, 1547], "C": [1564, 1565], "D": [1544, 1545]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0167"], "B": ["B-l0167"], "C": ["C-l0167"], "D": ["D-l0167"]}
@@ -13557,7 +13613,18 @@
         {"spans": {"A": [1548, 1549], "B": [1553, 1554], "C": [1571, 1572], "D": [1551, 1552]}},
         {
           "spans": {"A": [1550, 1551], "B": [1555, 1556], "C": [1573, 1574], "D": [1553, 1554]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0168"], "B": ["B-l0168"], "C": ["C-l0168"], "D": ["D-l0168"]}
@@ -14107,7 +14174,18 @@
         {"spans": {"A": [1751, 1752], "B": [1756, 1757], "C": [1776, 1777], "D": [1752, 1753]}},
         {
           "spans": {"A": [1753, 1754], "B": [1758, 1759], "C": [1778, 1779], "D": [1754, 1755]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [1755, 1756], "B": [1760, 1761], "C": [1780, 1781], "D": [1756, 1757]}}
       ],
@@ -14227,7 +14305,18 @@
         {"spans": {"A": [1798, 1799], "B": [1803, 1804], "C": [1823, 1824], "D": [1799, 1800]}},
         {
           "spans": {"A": [1800, 1801], "B": [1805, 1806], "C": [1825, 1826], "D": [1801, 1802]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "doubled letters"],
+                ["A", "C", "doubled letters"],
+                ["A", "D", "doubled letters"],
+                ["B", "D", "punctuation"],
+                ["C", "D", "punctuation"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0196"], "B": ["B-l0196"], "C": ["C-l0196"], "D": ["D-l0196"]}
@@ -14478,7 +14567,18 @@
         {"spans": {"A": [1870, 1871], "B": [1875, 1876], "C": [1897, 1898], "D": [1872, 1873]}},
         {
           "spans": {"A": [1872, 1875], "B": [1877, 1878], "C": [1899, 1900], "D": [1874, 1875]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"A": [1876, 1877], "B": [1879, 1880], "C": [1901, 1902], "D": [1876, 1877]},
@@ -14545,7 +14645,18 @@
         {"spans": {"A": [1901, 1902], "B": [1904, 1905], "C": [1926, 1927], "D": [1901, 1902]}},
         {
           "spans": {"A": [1903, 1904], "B": [1906, 1907], "C": [1928, 1929], "D": [1903, 1904]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "case"],
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [1905, 1906], "B": [1908, 1909], "C": [1930, 1931], "D": [1905, 1906]}},
         {"spans": {"A": [1907, 1908], "B": [1910, 1911], "C": [1932, 1933], "D": [1907, 1908]}},
@@ -14569,7 +14680,18 @@
         {"spans": {"A": [1914, 1915], "B": [1917, 1918], "C": [1939, 1940], "D": [1914, 1915]}},
         {
           "spans": {"A": [1916, 1917], "B": [1919, 1920], "C": [1941, 1942], "D": [1916, 1917]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [1918, 1919], "B": [1921, 1922], "C": [1943, 1944], "D": [1918, 1919]}}
       ],
@@ -14837,7 +14959,18 @@
         {"spans": {"A": [2020, 2021], "B": [2023, 2024], "C": [2047, 2048], "D": [2020, 2021]}},
         {
           "spans": {"A": [2022, 2023], "B": [2025, 2026], "C": [2049, 2050], "D": [2022, 2023]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [2024, 2025], "B": [2027, 2028], "C": [2051, 2052], "D": [2024, 2025]}}
       ],
@@ -15477,7 +15610,18 @@
         {"spans": {"A": [2260, 2261], "B": [2265, 2266], "C": [2289, 2290], "D": [2258, 2259]}},
         {
           "spans": {"A": [2262, 2265], "B": [2267, 2270], "C": [2291, 2292], "D": [2260, 2263]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "C", "diacritics"],
+                ["A", "D", "diacritics"],
+                ["B", "C", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [2266, 2267], "B": [2271, 2272], "C": [2293, 2294], "D": [2264, 2265]}},
         {"spans": {"A": [2268, 2269], "B": [2273, 2274], "C": [2295, 2296], "D": [2266, 2267]}}

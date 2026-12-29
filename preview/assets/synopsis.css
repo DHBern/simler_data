@@ -247,8 +247,9 @@
 .app-rel::before { content: '· '; color: rgb(var(--c-muted)); }
 .app-rel[data-by] { color: rgb(var(--c-muted)); border-bottom: 1px dotted rgb(var(--c-muted)); }
 .app-rel small { font-size: 0.85em; }
+.app-list [data-rule]::after { content: '· ' attr(data-rule); margin-left: 0.4rem; color: rgb(var(--c-muted)); }
 /* The reader took the model's types back. */
-[data-no-model] .app-rel[data-by='model'] { display: none; }
+[data-no-model] .app-rel[data-by='model'], [data-rule] > .app-rel { display: none; }
 .app-list i { font-style: normal; font-weight: 600; color: rgb(var(--c-ink)); }
 .app-list li.is-linked { background-color: rgb(var(--c-accent) / 0.14); border-radius: 3px; }
 

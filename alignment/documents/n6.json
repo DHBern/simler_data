@@ -10272,7 +10272,16 @@
         {"spans": {"B": [78, 79], "C": [78, 79], "D": [78, 79]}},
         {
           "spans": {"B": [80, 81], "C": [80, 81], "D": [80, 83]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "word division"]
+              ]
+            }
+          }
         },
         {"spans": {"B": [82, 83], "C": [82, 83], "D": [84, 85]}}
       ],
@@ -10501,7 +10510,16 @@
         },
         {
           "spans": {"B": [202, 203], "C": [202, 203], "D": [204, 205]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "diacritics"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"B": [204, 205], "C": [204, 205], "D": [206, 207]}},
         {
@@ -12756,7 +12774,16 @@
         {"spans": {"B": [1385, 1386], "C": [1389, 1390], "D": [1397, 1398]}},
         {
           "spans": {"B": [1387, 1388], "C": [1391, 1392], "D": [1399, 1400]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"B": [1389, 1390], "C": [1393, 1394], "D": [1401, 1402]}},
         {
@@ -12925,7 +12952,16 @@
         {"spans": {"B": [1475, 1476], "C": [1479, 1480], "D": [1487, 1488]}},
         {
           "spans": {"B": [1477, 1478], "C": [1481, 1482], "D": [1489, 1490]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"B": [1479, 1480], "C": [1483, 1484], "D": [1491, 1492]}}
       ],
@@ -12998,7 +13034,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference lies in the spelling of the vowel combination (ae/ae/ae represented as ä/ë/ë) and the placement of the umlaut/diaeresis, which constitutes a spelling variation of the same word form."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "diacritics"]]}}
         }
       ],
       "refs": {"B": ["B-l0135"], "C": ["C-l0135"], "D": ["D-l0135"]}
@@ -13030,7 +13067,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "The difference is the use of the long s (ſ) versus the short s (s) in the word 'erfreuͤt'."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "diacritics"]]}}
         }
       ],
       "refs": {"B": ["B-l0136"], "C": ["C-l0136"], "D": ["D-l0136"]}
@@ -13740,7 +13778,16 @@
         {"spans": {"B": [1896, 1897], "C": [1900, 1901], "D": [1912, 1913]}},
         {
           "spans": {"B": [1898, 1899], "C": [1902, 1903], "D": [1914, 1915]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "diacritics"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "doubled letters"]
+              ]
+            }
+          }
         },
         {"spans": {"B": [1900, 1901], "C": [1904, 1905], "D": [1916, 1917]}},
         {"spans": {"B": [1902, 1903], "C": [1906, 1907], "D": [1918, 1919]}}
@@ -14158,7 +14205,8 @@
             "model": "qwen3.8-27b",
             "confidence": 1,
             "rationale": "Difference in long s (ſ) vs short s (s) and punctuation (virgule vs full stop)."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "punctuation"]]}}
         }
       ],
       "refs": {"B": ["B-l0190"], "C": ["C-l0189"], "D": ["D-l0189"]}
@@ -14376,11 +14424,29 @@
         {"spans": {"B": [2213, 2214], "C": [2218, 2219], "D": [2230, 2231]}},
         {
           "spans": {"B": [2215, 2216], "C": [2220, 2221], "D": [2232, 2233]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "doubled letters"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "doubled letters"],
+                ["B", "D", "doubled letters"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {
           "spans": {"B": [2217, 2218], "C": [2222, 2223], "D": [2234, 2235]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"B": ["B-l0199"], "C": ["C-l0198"], "D": ["D-l0198"]}
@@ -15530,7 +15596,8 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The difference lies in the representation of the umlaut (ä vs. eu) and the long s (ſ vs. s), which are spelling variations for the same word form."
-          }
+          },
+          "ext": {"simler": {"settled": [["C", "D", "diacritics"]]}}
         }
       ],
       "refs": {"B": ["B-l0253"], "C": ["C-l0252"], "D": ["D-l0252"]}

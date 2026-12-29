@@ -1900,11 +1900,10 @@
         {
           "spans": {"A": [20, 21], "B": [20, 21], "C": [20, 21], "D": [20, 21]},
           "relation": {
-            "type": "punctuation",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The readings differ only in the presence or absence of spaces and periods around the chapter and verse numbers (e.g., '31/ v.10.' vs '31. v.10.'), which are punctuation/formatting variations."
+            "rationale": "punctuation vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"D": [22, 23]}},
@@ -1915,17 +1914,19 @@
         {"spans": {"D": [32, 33]}},
         {"spans": {"D": [34, 35]}},
         {"spans": {"D": [36, 37]}},
-        {"spans": {"A": [22, 23], "D": [38, 39]}},
+        {
+          "spans": {"A": [22, 23], "D": [38, 39]},
+          "ext": {"simler": {"settled": [["A", "D", "u/v, i/j"]]}}
+        },
         {"spans": {"A": [24, 25], "D": [40, 41]}},
         {"spans": {"A": [26, 27], "D": [42, 43]}},
         {
           "spans": {"A": [28, 29], "B": [22, 23], "C": [22, 23], "D": [44, 45]},
           "relation": {
-            "type": "punctuation",
+            "type": "uncertain",
             "by": "model",
             "model": "qwen3.8-27b",
-            "confidence": 0.95,
-            "rationale": "The readings differ only in the presence or absence of a period after 'cap. 31' and 'v. 10'."
+            "rationale": "punctuation vorgeschlagen, aber die Lesarten sind zu ungleich"
           }
         },
         {"spans": {"D": [46, 47]}},
@@ -2078,6 +2079,9 @@
             "model": "qwen3.8-27b",
             "confidence": 0.95,
             "rationale": "The variants differ by the presence or absence of the letter 's' (erfrewet vs erfreuet vs erſreuet), which is a spelling variation of the same word form."
+          },
+          "ext": {
+            "simler": {"settled": [["A", "B", "spelling variants"], ["A", "C", "spelling variants"]]}
           }
         },
         {"spans": {"A": [74, 75], "B": [68, 69], "C": [68, 69], "D": [104, 105]}},
@@ -2175,7 +2179,18 @@
         {"spans": {"A": [110, 111], "B": [104, 105], "C": [105, 106], "D": [140, 141]}},
         {
           "spans": {"A": [112, 113], "B": [106, 107], "C": [107, 108], "D": [142, 143]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0010"], "B": ["B-l0010"], "C": ["C-l0010"], "D": ["D-l0010"]}
@@ -2269,7 +2284,18 @@
         {"spans": {"A": [144, 145], "B": [138, 139], "C": [140, 141], "D": [174, 175]}},
         {
           "spans": {"A": [146, 147], "B": [140, 141], "C": [142, 143], "D": [176, 177]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0014"], "B": ["B-l0014"], "C": ["C-l0014"], "D": ["D-l0014"]}
@@ -2289,7 +2315,18 @@
         {"spans": {"A": [149, 150], "B": [143, 144], "C": [145, 146], "D": [179, 180]}},
         {
           "spans": {"A": [151, 152], "B": [145, 146], "C": [147, 148], "D": [181, 182]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "diacritics"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "punctuation"],
+                ["A", "D", "diacritics"],
+                ["B", "D", "diacritics"],
+                ["C", "D", "diacritics"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [153, 154], "B": [147, 148], "C": [149, 150], "D": [183, 184]}},
         {"spans": {"A": [155, 156], "B": [149, 150], "C": [151, 152], "D": [185, 186]}}
@@ -2443,7 +2480,18 @@
       "columns": [
         {
           "spans": {"A": [206, 207], "B": [200, 201], "C": [203, 204], "D": [236, 237]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "punctuation"],
+                ["A", "C", "spelling variants"],
+                ["A", "D", "spelling variants"],
+                ["B", "C", "spelling variants"],
+                ["B", "D", "spelling variants"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [208, 209], "B": [202, 203], "C": [205, 206], "D": [238, 239]}},
         {"spans": {"A": [210, 211], "B": [204, 205], "C": [207, 208], "D": [240, 241]}},

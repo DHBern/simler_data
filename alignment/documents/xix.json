@@ -879,7 +879,16 @@
         {"spans": {"A": [67, 68], "B": [67, 68], "C": [69, 70]}},
         {
           "spans": {"A": [69, 70], "B": [69, 70], "C": [71, 72]},
-          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"}
+          "relation": {"type": "spelling", "by": "rule", "rule": "spelling variants"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "spelling variants"],
+                ["A", "C", "spelling variants"],
+                ["B", "C", "long s, r rotunda"]
+              ]
+            }
+          }
         }
       ],
       "refs": {"A": ["A-l0001"], "B": ["B-l0001"], "C": ["C-l0001"]}

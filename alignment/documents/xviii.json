@@ -386,7 +386,16 @@
       "columns": [
         {
           "spans": {"A": [41, 42], "B": [23, 26], "C": [23, 26]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "long s, r rotunda"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "long s, r rotunda"},
+          "ext": {
+            "simler": {
+              "settled": [
+                ["A", "B", "word division"],
+                ["A", "C", "long s, r rotunda"],
+                ["B", "C", "long s, r rotunda"]
+              ]
+            }
+          }
         },
         {"spans": {"A": [43, 44], "B": [27, 28], "C": [27, 28]}},
         {"spans": {"A": [45, 46], "B": [29, 30], "C": [29, 30]}},
@@ -434,7 +443,10 @@
         {"spans": {"A": [72, 73], "B": [56, 57], "C": [56, 57]}},
         {
           "spans": {"A": [74, 75], "B": [58, 59], "C": [58, 59]},
-          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"}
+          "relation": {"type": "orthographic", "by": "rule", "rule": "u/v, i/j"},
+          "ext": {
+            "simler": {"settled": [["A", "B", "u/v, i/j"], ["A", "C", "punctuation"], ["B", "C", "u/v, i/j"]]}
+          }
         },
         {
           "spans": {"A": [76, 77], "B": [60, 61], "C": [60, 61]},
