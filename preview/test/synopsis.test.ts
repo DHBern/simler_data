@@ -148,11 +148,9 @@ test("a place keeps the type the pipeline's rules gave it; one nobody typed is o
   const [, wording, spelling] = synopsis.segments
 
   // `auff`/`auf` is one word twice; `nimmermehr`/`glaube` is two words.
-  assert.equal(spelling.apparatus[0].spelling, true)
   assert.deepEqual(spelling.apparatus[0].relation, { type: 'spelling', by: 'rule', rule: 'doubled letters' })
   assert.equal(spelling.apparatus[0].category, 'orthography')
   assert.equal(spelling.apparatus[0].state, 'proposed')
-  assert.equal(wording.apparatus[0].spelling, false)
   assert.equal(wording.apparatus[0].relation, undefined)
   assert.equal(wording.apparatus[0].category, 'open')
 
@@ -266,15 +264,6 @@ test('the apparatus groups witnesses that read alike, and says where one reads n
   assert.match(page, /<span class="rdg lem">mir <i data-w="1">A<\/i> <i data-w="2">B<\/i> <i data-w="4">D<\/i><span class="sep"> ]<\/span><\/span> <span class="rdg"><em>fehlt<\/em> <i data-w="3">C<\/i>/)
 })
 
-test('each witness gets its distance from the others, segment by segment', async () => {
-  const [synopsis] = await load()
-  const [head, wording, spelling] = synopsis.segments
-
-  assert.deepEqual(head.departures, { A: 0, F42A: -1 }) // F42A has no text there
-  assert.deepEqual(wording.departures, { A: 2, F42A: 2 }) // two witnesses, one word apart
-  assert.deepEqual(spelling.departures, { A: 1, F42A: 1 })
-})
-
 test('a strip per print, upright beside the table and flat above it: a hole where it has no text', async () => {
   const [synopsis] = await load()
   const page = synopsisPage(synopsis)
@@ -282,8 +271,9 @@ test('a strip per print, upright beside the table and flat above it: a hole wher
   const map = page.slice(page.indexOf('<aside class="syn-aside'), page.indexOf('</aside>'))
   assert.match(map, /hidden data-syn-map/) // the script shows it
   assert.match(map, /<b data-w="2">F42A<\/b>/)
-  // F42A has no heading: its strip starts one row down; the spelling, in row 3, is the lightest departure.
-  assert.match(map, /<svg data-w="2" viewBox="0 0 1 3"[^>]*><rect x="0" y="1\.000" width="1" height="0\.999" class="l2"><\/rect><rect x="0" y="2\.000"[^>]*class="l1">/)
+  // F42A has no heading: its strip starts one row down; the open place in row 2 is painted, the spelling in row 3 is not shown at first.
+  assert.match(map, /<svg data-w="2" viewBox="0 0 1 3"[^>]*><path class="has" d="M0 1h1v2H0z"\/><path data-cat="orthography" d=""\/>/)
+  assert.match(map, /<path data-cat="open" d="M0 1h1v1H0z"\/>/)
   assert.match(map, /<i class="syn-frame"><\/i>/)
   assert.doesNotMatch(page, /<a href="#seg-\d+"><title>/) // the strips are pictures; the minimap jumps
 })
@@ -620,23 +610,23 @@ test('a stanza opens with a gap in that print only; without a line map there is 
   const rows: Row[] = [1, 2].map((n) => ({ cells: { A: ['a'], B: ['a'] }, refs: { A: [`A-l${n}`], B: [`B-l${n}`] } }))
   const page = synopsisPage(await stacked(rows, { 'A-l1': '1', 'A-l2': '2' }))
   const strips = page.split('class="syn-strip"')
-  assert.match(strips[1], /<rect x="0\.000"[^>]*><\/rect><rect x="1\.0\d\d"/) // A's second stanza starts past its cell's edge
-  assert.match(strips[2], /^[^]*?<rect x="0\.000" y="0" width="1\.99\d"[^>]*><\/rect><\/svg>/) // B's cells run together
-  assert.match(synopsisPage(await stacked(rows)).split('class="syn-strip"')[1], /^[^]*?<rect x="0\.000" y="0" width="1\.99\d"/)
+  assert.match(strips[1], /class="has" d="M0 0h1v2H0z"[^]*class="stanza" d="M0 1h1v0\.\d+H0z"/) // the cells run together, a gap on top
+  assert.match(strips[2], /^[^]*?class="stanza" d=""/)
+  assert.match(synopsisPage(await stacked(rows)).split('class="syn-strip"')[1], /class="stanza" d=""/)
 })
 
-test('a long poem stays at 120 columns, and a bin keeps its strongest state', async () => {
+test('a long poem stays at 120 columns, and a bin shows what departs in any of its rows', async () => {
   const rows: Row[] = Array.from({ length: 300 }, (_, i) => ({ cells: { A: [i === 5 ? 'x' : 'a'], B: ['a'] } }))
   const page = synopsisPage(await stacked(rows))
   assert.match(page, /viewBox="0 0 120 1"/)
-  assert.match(page.split('class="syn-strip"')[1], /<rect x="2\.000" y="0" width="[\d.]+" height="1" class="l2">/) // row 6 is in bin 2
+  assert.match(page.split('class="syn-strip"')[1], /<path data-cat="open" d="M0 2h1v1H0z"\/>/) // row 6 is in bin 2
   assert.match(page, /viewBox="0 0 1 300"/) // upright, every row: a screen's height tells more apart
 })
 
 test('a line estimate.py found moved has a colour of its own, and says where to', async () => {
   const rows: Row[] = [1, 2, 3].map(() => ({ cells: { A: ['a'], B: ['a'] } }))
   const page = synopsisPage(await stacked(rows, {}, [{ segment: 's1', siglum: 'B', like: 's3' }]))
-  assert.match(page, /class="moved"><title>Segment 1: steht wohl anders, vgl\. Segment 3<\/title><\/rect>/)
+  assert.match(page, /class="moved" d="M0 0h1v1H0z"><title>Segment 1: steht wohl anders, vgl\. Segment 3<\/title><\/path>/)
 })
 
 test('the colours come with the page, from the settings', async () => {
@@ -696,7 +686,7 @@ test('any number of witnesses can be hidden or compared against: the page brings
 /** The script's functions, without a page; what they return comes from another realm, so it is copied. */
 const script = createContext({})
 runInContext(readFileSync(new URL('../assets/synopsis.js', import.meta.url), 'utf8') +
-  ';this.api = { judged, isOn, perCategory, perPair, signs, nextRow, summary }', script)
+  ';this.api = { judged, isOn, perCategory, perPair, signs, nextRow, summary, departing, cells }', script)
 const api = Object.fromEntries(Object.entries(script.api as Record<string, Function>)
   .map(([name, run]) => [name, (...args: unknown[]) => structuredClone(run(...args))]))
 
@@ -746,6 +736,14 @@ test('the apparatus keeps the readings of the witnesses shown, the first as the 
   assert.deepEqual(api.signs(readings, ['1', '2', '3', '4']), [' ]', ';', ''])
   assert.deepEqual(api.signs(readings, ['1', '3']), [' ]', '', null])
   assert.deepEqual(api.signs(readings, ['2', '4']), [null, ' ]', ''])
+})
+
+test('a strip is painted where its print departs from most of those shown, neighbouring rows as one', () => {
+  const readings = [['1', '2'], ['3'], ['4']]
+  assert.deepEqual(api.departing(readings, ['1', '2', '3', '4']), ['3', '4'])
+  assert.deepEqual(api.departing(readings, ['1', '3']), ['1', '3']) // no majority
+  assert.equal(api.cells([0, 1, 1, 4]), 'M0 0h1v2H0zM0 4h1v1H0z')
+  assert.equal(api.cells([]), '')
 })
 
 test('n and p go on from the row a link points at, one that agrees too, and round the end', () => {

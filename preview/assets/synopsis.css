@@ -319,11 +319,10 @@
 .syn-strip svg { display: block; flex: 1; min-width: 0; height: 3px; background: rgb(var(--c-muted) / 0.08); }
 .syn-glance .syn-strip svg { height: 9px; }
 .syn-strip b { width: 2.2rem; font: 600 0.6rem/9px var(--f-ui); color: rgb(var(--c-muted)); text-align: right; }
-.syn-strip .l0, .syn-map .l0 { fill: rgb(var(--c-muted) / 0.6); }
-.syn-strip .l1, .syn-map .l1 { fill: rgb(var(--c-accent) / 0.45); }
-.syn-strip .l2, .syn-map .l2 { fill: rgb(var(--c-accent) / 0.75); }
-.syn-strip .l3, .syn-map .l3 { fill: rgb(var(--c-accent)); }
-.syn-strip .moved, .syn-map .moved { fill: rgb(var(--c-gap)); }
+:is(.syn-strip, .syn-map) .has { fill: rgb(var(--c-muted) / 0.3); }
+:is(.syn-strip, .syn-map) [data-cat] { fill: rgb(var(--hue)); }
+:is(.syn-strip, .syn-map) .moved { fill: rgb(var(--c-gap)); }
+:is(.syn-strip, .syn-map) .stanza { fill: rgb(var(--c-paper)); }
 .syn-moved-key { display: inline-block; width: 0.7rem; height: 0.4rem; background: rgb(var(--c-gap)); }
 /* On a synopsis the strips stand upright beside the table, a minimap with a
    frame over the rows on screen; on a narrow screen, flat above it. */

@@ -176,7 +176,7 @@ function synopsisControls(synopsis: Synopsis): string {
           ${key(Object.keys(lines).length, '<span class="line-link">↗</span>', 'zur Zeile in der Ausgabe')}
           ${key(doubtful, '<span class="doubt">?</span>', 'Ausrichtung zweifelhaft')}
           ${key(proposed, '<span class="pairing">⇄</span>', 'andere Zeilenpaarung vorgeschlagen')}
-          <span class="syn-swatch">Streifen rechts (schmal: oben), einer je Textzeuge: Lücke = Zeilen fehlen, Spalt = neue Strophe, dunkler = stärkere Abweichung</span>
+          <span class="syn-swatch">Streifen rechts (schmal: oben), einer je Textzeuge: Lücke = Zeilen fehlen, Spalt = neue Strophe, farbig = weicht von den übrigen ab, nach dem, was oben gewählt ist</span>
           ${key(segments.some((s) => Object.keys(s.moved).length), '<span class="syn-moved-key"></span>', 'wohl verschoben')}
         </p>
       </div>
@@ -280,44 +280,49 @@ const linePairs = (s: Segment, column: Map<string, number>): string[] =>
 const STACK_BINS = 120
 const MAP_BINS = 400
 
+/** The categories as the strips paint them: what is checked first, and of that the first, on top. */
+const PAINTED = [...CATEGORIES].reverse().sort((a, b) => Number(SETTINGS.checkFirst.includes(a)) - Number(SETTINGS.checkFirst.includes(b)))
+
 /**
  * A poem's rows as one strip per print, on one axis: what a print lacks is a
- * hole, a stanza it lacks a long hole, against the other strips. A cell is as
- * dark as its print departs most in that bin (0 same, 1 a spelling, 2 a word,
- * 3 several), a thin gap starts a stanza, and a line that seems moved has a
- * colour of its own and says where to. Like cells run together. Upright, the
- * strips make the synopsis' minimap; an SVG per print, so each can be hidden.
+ * hole, a stanza it lacks a long hole, against the other strips. Where a print
+ * departs from most of the others, its cell has the category's colour; a thin
+ * gap starts a stanza, and a line that seems moved has a colour of its own and
+ * says where to. The categories are built as a page opens, but over all prints;
+ * the script paints them anew for each choice. Upright, the strips make the
+ * synopsis' minimap; an SVG per print, so each can be hidden.
  */
 function stack({ witnesses, segments, stanzas }: Synopsis, upright = false): string[] {
   const bins = Math.min(upright ? MAP_BINS : STACK_BINS, segments.length)
-  // In viewBox units, which stretch to the strip: about a pixel.
-  const px = bins / (upright ? 600 : 160)
-  const bin = (i: number) => segments.slice(Math.floor(i * segments.length / bins), Math.floor((i + 1) * segments.length / bins))
+  const bin = (row: number) => Math.floor(row * bins / segments.length)
+  // The bins of some rows as a path, neighbours as one; `synopsis.js` draws its own the same way.
+  const cells = (test: (s: Segment) => unknown, height?: number) => {
+    const on = new Set(segments.flatMap((s, i) => test(s) ? [bin(i)] : []))
+    return [...on].filter((b) => height || !on.has(b - 1)).map((b) => {
+      let end = b + 1
+      while (on.has(end)) end++
+      return `M0 ${b}h1v${height ?? end - b}H0z`
+    }).join('')
+  }
   return witnesses.map(({ siglum }) => {
     let stanza: number | undefined
-    const runs: { from: number, to: number, cls: string, said?: string }[] = []
-    for (let i = 0; i < bins; i++) {
-      const part = bin(i)
-      const level = Math.max(...part.map((s) => s.departures[siglum]))
-      if (level < 0) continue
-      const moved = part.find((s) => siglum in s.moved)
-      const here = part.flatMap((s) => s.refs[siglum] ?? []).map((ref) => stanzas[ref]).find(Boolean)
-      const opens = here !== undefined && stanza !== undefined && here !== stanza
-      if (here !== undefined) stanza = here
-      const cls = moved ? 'moved' : `l${level}`
-      const last = runs.at(-1)
-      if (!moved && !opens && last?.cls === cls && last.to === i) last.to = i + 1
-      else runs.push({ from: i + (opens ? 1.5 * px : 0), to: i + 1, cls,
-        said: moved && `Segment ${moved.n}: steht wohl anders, vgl. Segment ${moved.moved[siglum]}` })
-    }
-    const rect = ({ from, to, cls, said }: (typeof runs)[number]) => {
-      const [at, size] = [from.toFixed(3), Math.max(0.05, to - from - px / 4).toFixed(3)]
-      return `<rect ${upright ? `x="0" y="${at}" width="1" height="${size}"` : `x="${at}" y="0" width="${size}" height="1"`} class="${cls}">` +
-        `${said ? `<title>${esc(said)}</title>` : ''}</rect>`
-    }
-    const has = segments.filter((s) => s.departures[siglum] >= 0).length
+    const opens = new Set(segments.filter((s) => {
+      const here = (s.refs[siglum] ?? []).map((ref) => stanzas[ref]).find(Boolean)
+      const before = stanza
+      stanza = here ?? stanza
+      return before !== undefined && stanza !== before
+    }))
+    const departs = (s: Segment, c: Category) => (SETTINGS.shown as string[]).includes(c) &&
+      s.apparatus.some((e) => e.category === c && !e.step && e.departing.includes(siglum))
+    const has = segments.filter((s) => !s.missing.includes(siglum)).length
+    const paths = `<path class="has" d="${cells((s) => !s.missing.includes(siglum))}"/>` +
+      PAINTED.map((c) => `<path data-cat="${c}" d="${cells((s) => departs(s, c))}"/>`).join('') +
+      segments.filter((s) => siglum in s.moved).map((s) => `<path class="moved" d="${cells((o) => o === s)}">` +
+        `<title>${esc(`Segment ${s.n}: steht wohl anders, vgl. Segment ${s.moved[siglum]}`)}</title></path>`).join('') +
+      // About a pixel and a half, in units that stretch to the strip.
+      `<path class="stanza" d="${cells((s) => opens.has(s), +(1.5 * bins / (upright ? 600 : 160)).toFixed(3))}"/>`
     return `<svg viewBox="0 0 ${upright ? `1 ${bins}` : `${bins} 1`}" preserveAspectRatio="none" role="img" ` +
-      `aria-label="${esc(`${siglum}: ${has} von ${segments.length} Segmenten`)}">${runs.map(rect).join('')}</svg>`
+      `aria-label="${esc(`${siglum}: ${has} von ${segments.length} Segmenten`)}">${upright ? paths : `<g transform="matrix(0 1 1 0 0 0)">${paths}</g>`}</svg>`
   })
 }
 
@@ -608,7 +613,8 @@ export function synopsesPage(synopses: Synopsis[]): string {
       und hebt die Abweichungen hervor. <i>Grundlage</i> sagt, wer ausgerichtet hat — TextAlign
       oder LERA, beide automatisch — und ob eine Person die Ausrichtung geprüft hat;
       <i>zweifelhaft</i> zählt die Segmente, deren Ausrichtung noch jemand prüfen sollte.
-      <i>Arten</i> teilt die Varianten nach Kategorie, <i>Verlauf</i> zeigt je Textzeuge, wo im Gedicht Zeilen fehlen und wo er abweicht.
+      <i>Arten</i> teilt die Varianten nach Kategorie, <i>Verlauf</i> zeigt je Textzeuge, wo im Gedicht Zeilen fehlen und wo er
+      abweicht, in der Farbe der Kategorie (ohne ${CATEGORIES.filter((c) => !(SETTINGS.shown as string[]).includes(c)).map((c) => CATEGORY_LABELS[c][0]).join(' und ')}).
     </p>
     ${synopses.length ? `<p class="no-print"><label class="ctrl">Sortieren nach
       <select data-syn-sort>${sorts.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></label></p>

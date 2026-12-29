@@ -38,6 +38,24 @@ function signs(readings, shown) {
   return seen.map((on, i) => !on ? null : i === first ? ' ]' : i === last ? '' : ';')
 }
 
+/** The columns shown that do not read what most of those shown read; all of them where no reading is shared. */
+const departing = (readings, shown) => {
+  const left = readings.map((columns) => columns.filter((w) => shown.includes(w)))
+  const most = Math.max(...left.map((columns) => columns.length))
+  const majority = most > 1 ? left.findIndex((columns) => columns.length === most) : -1
+  return left.filter((_, i) => i !== majority).flat()
+}
+
+/** Bins of a strip as a path, neighbours as one. */
+const cells = (bins) => {
+  const on = new Set(bins)
+  return [...on].filter((b) => !on.has(b - 1)).map((b) => {
+    let end = b + 1
+    while (on.has(end)) end++
+    return `M0 ${b}h1v${end - b}H0z`
+  }).join('')
+}
+
 /** From row `at` (-1: none) to the next of `rows` in the direction `by`, round the end. */
 const nextRow = (rows, at, by) => by > 0 ? rows.find((i) => i > at) ?? rows[0]
   : rows.findLast((i) => i < at) ?? rows.at(-1)
@@ -71,6 +89,10 @@ if (typeof document !== 'undefined') {
 function setUp(synopsis) {
   const $ = (selector) => synopsis.querySelector(selector)
   const cats = $$('[data-syn-cat]', synopsis), steps = $$('[data-syn-ignore]', synopsis), columns = $$('[data-syn-witness]', synopsis)
+  const strips = $$('.syn-strip svg, .syn-map svg', synopsis).map((svg) => ({
+    w: svg.closest('[data-w]').dataset.w, bins: Math.max(svg.viewBox.baseVal.width, svg.viewBox.baseVal.height),
+    paths: $$('path[data-cat]', svg),
+  }))
   const model = $('[data-syn-model]'), map = $('[data-syn-map]')
   const sigla = columns.map((c) => c.parentNode.textContent.trim())
   const marks = Map.groupBy($$('.synopsis .var', synopsis), (el) => el.dataset.group)
@@ -142,6 +164,7 @@ function setUp(synopsis) {
     for (const { parentNode: chip, dataset } of cats) chip.dataset.n = chip.querySelector('.n').textContent = left[dataset.synCat] ?? 0
     register()
     matrix()
+    paint()
     // A bundle's bands span the columns shown: one more would take width from the text.
     for (const th of $$('.synopsis tr.unit th', synopsis)) th.colSpan = 1 + shown.length + synopsis.hasAttribute('data-apparatus')
     frame()
@@ -155,6 +178,19 @@ function setUp(synopsis) {
       if (list && el.parentNode !== list) list.insertBefore(el, [...list.children].find((o) => +o.dataset.n < +el.dataset.n) ?? null)
     }
     for (const fold of folds.values()) fold.querySelector('.count').textContent = $$('li:not([data-off])', fold).length
+  }
+
+  // The strips, in the colours of the places that show: where a print departs from the others shown.
+  const paint = () => {
+    const at = {} // `column category` to the rows
+    rows.forEach((row, i) => {
+      for (const p of row.places) {
+        if (isOn(p, choice)) for (const w of departing(p.readings.map((r) => r.columns), choice.shown)) (at[`${w} ${p.cat}`] ??= []).push(i)
+      }
+    })
+    for (const { w, bins, paths } of strips) for (const path of paths) {
+      path.setAttribute('d', cells((at[`${w} ${path.dataset.cat}`] ?? []).map((i) => Math.floor(i * bins / rows.length))))
+    }
   }
 
   const matrix = () => {

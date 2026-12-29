@@ -66,8 +66,6 @@ export interface Entry {
   group: string
   /** Siglum → its reading; a witness that omits reads the empty string. */
   readings: Record<string, string>
-  /** Its type is punctuation or orthography — one word, written otherwise — or no reading holds a letter. */
-  spelling: boolean
   /** How far apart the witnesses are here: 1 to 3, as LERA grades its scale. */
   degree: number
   /** A witness present in the row reads nothing here: an addition or a deletion, not a substitution. */
@@ -111,8 +109,6 @@ export interface Segment {
   apparatus: Entry[]
   /** A place varies here, or a witness has no text: what *nur Abweichungen* keeps. */
   differs: boolean
-  /** Siglum → how far it stands from the others here, as the map shades it. */
-  departures: Record<string, number>
   /** Why the alignment editor doubts this row (`estimate.json`); empty where it does not. */
   doubts: string[]
   /** Siglum → the row that print's line here seems to answer instead (`estimate.json`). */
@@ -234,8 +230,7 @@ export interface Synopsis {
  * The sigla that stand apart at one place: those not reading, letter for
  * letter, what most of the others read. Where no reading is shared — two
  * witnesses that differ never share one — no witness holds the majority and
- * all of them depart. Spellings count here; whether they are a difference
- * worth showing is `spelling`'s to say.
+ * all of them depart. `synopsis.js` does the same for the witnesses shown.
  */
 function departing(readings: Record<string, string>): string[] {
   const values = Object.entries(readings).map(([siglum, text]) => [siglum, text.trim()] as const)
@@ -243,19 +238,6 @@ function departing(readings: Record<string, string>): string[] {
   for (const [, text] of values) counts.set(text, (counts.get(text) ?? 0) + 1)
   const [majority, most] = [...counts].sort((a, b) => b[1] - a[1])[0] ?? ['', 0]
   return values.filter(([, text]) => most < 2 || text !== majority).map(([siglum]) => siglum)
-}
-
-/**
- * How far each witness stands from the rest in one segment, as the map shades
- * it: 0 none, 1 a spelling, 2 one word, 3 several; -1 where it has no text.
- */
-function departures(entries: Entry[], sigla: string[], missing: string[]): Record<string, number> {
-  return Object.fromEntries(sigla.map((siglum) => {
-    if (missing.includes(siglum)) return [siglum, -1]
-    const own = entries.filter((e) => e.departing.includes(siglum))
-    const words = own.filter((e) => !e.spelling).length
-    return [siglum, words > 1 ? 3 : words ? 2 : own.length ? 1 : 0]
-  }))
 }
 
 /**
@@ -319,8 +301,6 @@ function entry(group: string, readings: Record<string, string>, relation: Relati
   return {
     group,
     readings,
-    // A mark against nothing is no other word either.
-    spelling: category === 'orthography' || category === 'punctuation' || values.every((v) => !/[\p{L}\p{N}]/u.test(v)),
     // Two readings among four witnesses is a lesser difference than four.
     degree: Math.min(3, Math.max(1, new Set(values).size - 1)),
     departing: apart,
@@ -538,7 +518,6 @@ function readSegment(doc: any, raw: any, index: number, sigla: string[],
     copy,
     apparatus,
     differs: apparatus.length > 0 || missing.length > 0,
-    departures: departures(apparatus, sigla, missing),
     doubts,
     moved: {},
     unit: 0,
