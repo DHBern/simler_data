@@ -372,7 +372,7 @@ test("a model's other pairing of the lines is marked on its rows, not shown in t
   const page = synopsisPage(synopsis)
   assert.equal((page.match(/<tr id="seg-/g) ?? []).length, 2) // the rows as they are
   assert.match(page, /data-syn-link>1<\/a><span class="pairing" title="Das Modell m schlägt vor, die Zeilen der Segmente 1–2 anders zu paaren: one verse\./)
-  assert.match(page, /<p class="lead syn-summary">1 Variante <span class="syn-mix">[^]*?<\/span> · 2 andere Zeilenpaarungen vorgeschlagen · /)
+  assert.match(page, /<p class="lead syn-summary"><output[^>]*>1 von 2 Segmenten weicht ab \(A, B\)<\/output> · 2 andere Zeilenpaarungen vorgeschlagen · /)
 })
 
 test('the rows the alignment editor doubts are marked, with its reasons', async () => {
@@ -400,7 +400,7 @@ test('the rows the alignment editor doubts are marked, with its reasons', async 
 
 test('the page says first what a reader acts on and whether a person checked it; at its foot, who aligned and typed it', async () => {
   const [synopsis] = await load()
-  assert.match(synopsisPage(synopsis), /<p class="lead syn-summary">2 Varianten <span class="syn-mix">[^]*?<\/span> · <span title="[^"]*">noch ungeprüft<\/span><\/p>/)
+  assert.match(synopsisPage(synopsis), /<p class="lead syn-summary"><output data-syn-sum[^>]*>3 von 3 Segmenten weichen ab \(A, F42A\)<\/output> · <span title="[^"]*">noch ungeprüft<\/span><\/p>/)
   assert.match(synopsisPage(synopsis), /Automatisch ausgerichtet in LERA, Verfahren <code>cgsa<\/code>, zuletzt geändert am 29\.09\.2026;\s+Typen: 1 von Regeln; Datei/)
   assert.match(synopsesPage([synopsis]), /<td><b class="basis" data-basis="lera">LERA<\/b><\/td>/)
   // A place a person typed is a row a person worked on.
@@ -410,7 +410,7 @@ test('the page says first what a reader acts on and whether a person checked it;
   const dir = await mkdtemp(join(tmpdir(), 'basis-'))
   await writeFile(join(dir, 'n7.json'), JSON.stringify(doc), 'utf8')
   const [checked] = await loadSynopses(dir)
-  assert.match(synopsisPage(checked), /1 Variante <span class="syn-mix">[^]*?<\/span> · <b class="basis" data-basis="person">von Hand geprüft<\/b> 1 von 2 Segmenten<\/p>/)
+  assert.match(synopsisPage(checked), /1 von 2 Segmenten weicht ab \(A, B\)<\/output> · <b class="basis" data-basis="person">von Hand geprüft<\/b> 1 von 2 Segmenten<\/p>/)
   assert.match(synopsisPage(checked), /Typen: 1 bestätigt;/)
   assert.match(synopsesPage([checked]), /TextAlign<\/b> <b class="basis" data-basis="person">geprüft<\/b><\/td>/)
 })
@@ -424,8 +424,8 @@ test("a poem's variants are summed up by category, and by pair of witnesses", as
   await writeFile(join(dir, 'n7.json'), JSON.stringify(doc), 'utf8')
   const [synopsis] = await loadSynopses(dir)
   const page = synopsisPage(synopsis)
-  // One bar in the summary, a part per category.
-  assert.match(page, /3 Varianten <span class="syn-mix"><i data-cat="orthography" style="flex-grow:2" title="Orthographie 2"><\/i><i data-cat="open"[^>]*flex-grow:1/)
+  // The totals at the foot, with one bar, a part per category.
+  assert.match(page, /In allen Textzeugen 3 Varianten <span class="syn-mix"><i data-cat="orthography" style="flex-grow:2" title="Orthographie 2"><\/i><i data-cat="open"[^>]*flex-grow:1/)
   // The register in a fold per category, in its colour; each set says how often, for the script to keep the order.
   assert.match(page, /<details class="syn-cat" data-cat="orthography" open>\s*<summary>Orthographie <span class="count">1<\/span><\/summary>\s*<ol><li data-cat="orthography"[^>]* data-n="2"><b>vnd<\/b>/)
   // Each place names the pairs of columns that read otherwise there, for the matrix.
@@ -491,6 +491,17 @@ test('the colouring modes and their legend come from one table', async () => {
   assert.match(page, /<span class="syn-keys" data-for="change">[\s\S]*?<span class="var" data-change="om">/)
   assert.match(page, /<span class="syn-keys" data-for="w1">[\s\S]*?weicht von A ab/)
   assert.match(page, /<span class="var"[^>]* data-change="sub"/)
+})
+
+test('the legend names only what the page has', async () => {
+  const legend = (page: string) => /<p class="syn-legend">[^]*?<\/p>/.exec(page)![0]
+  const plain = legend(synopsisPage(await synopsisOf(SOURCES('A', 'B'), [
+    { cells: { A: ['vnd'], B: ['und'] }, relations: { 0: { type: 'orthographic' } } }])))
+  assert.match(plain, /Typ bestätigt/)
+  assert.doesNotMatch(plain, /vorgeschlagen|offen|kein Text|wiederholt|zur Zeile|zweifelhaft|verschoben/)
+  const full = legend(synopsisPage((await load())[0]))
+  assert.match(full, /kein Text[^]*wiederholt[^]*zur Zeile/)
+  assert.doesNotMatch(full, /Typ bestätigt|verschoben/)
 })
 
 test('the register lists each set of readings once, the most frequent first', async () => {

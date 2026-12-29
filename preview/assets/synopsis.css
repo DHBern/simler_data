@@ -155,19 +155,20 @@
 }
 .syn-row > .syn-label:first-child, .syn-row > :first-child > .syn-label { min-width: 7.5rem; }
 .syn-witnesses { gap: 0.6rem; }
-/* The steps under the category they settle, marked in its colour. */
+/* The steps under the category they settle, marked in its colour: there while
+   that category is shown, since a step changes nothing otherwise. */
 .syn-steps { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; padding-left: 0.5rem; border-left: 3px solid rgb(var(--hue)); }
 .syn-steps-of { font-family: var(--f-ui); font-size: 0.75rem; color: rgb(var(--c-muted)); }
-.syn-steps[data-off] { opacity: 0.5; }
+.syn-steps[data-off], .syn-row:has(> .syn-steps):not(:has(> .syn-steps:not([data-off]))) { display: none; }
 .syn-witnesses label { display: inline-flex; align-items: center; gap: 0.25rem; }
 .syn-bar select { font: inherit; color: inherit; background-color: transparent; }
 .syn-count { color: rgb(var(--c-muted)); font-family: var(--f-ui); font-size: 0.8rem; }
 /* Margins, not a gap: the content of a details element sits in a box of its own. */
 .syn-view > .syn-row + * { margin-top: 0.9rem; }
 .syn-view[open] { padding-bottom: 0.4rem; }
-.syn-options > * + * { margin-top: 0.6rem; }
 /* What is changed rarely, set off by a line. */
-.syn-options { padding-top: 0.6rem; border-top: 1px solid rgb(var(--c-line) / 0.6); }
+/* A grid: its gaps go with a row that is hidden. */
+.syn-options { display: grid; gap: 0.6rem; padding-top: 0.6rem; border-top: 1px solid rgb(var(--c-line) / 0.6); }
 /* *Ansicht* folds the controls on a narrow screen; on a wide one they stay open, without it. */
 .syn-view > summary { display: none; }
 
@@ -274,6 +275,8 @@
   line-height: 1.7;
   color: rgb(var(--c-muted));
 }
+.syn-options > .syn-legend { margin: 0; }
+.index .syn-summary { max-width: none; }
 /* Under the options, closing them off from the text. */
 .syn-bar { margin-bottom: 1rem; border-bottom: 1px solid rgb(var(--c-line)); }
 .syn-source { display: block; } /* a sentence, not a row of swatches */
@@ -308,7 +311,7 @@
 
 /* A poem's variants as one bar, a part per category. */
 .syn-mix { display: flex; gap: 1px; width: 6rem; height: 0.55rem; border-radius: 2px; overflow: hidden; }
-.syn-summary .syn-mix { display: inline-flex; margin: 0 0.2rem; vertical-align: middle; }
+.syn-source .syn-mix { display: inline-flex; margin: 0 0.2rem; vertical-align: middle; }
 .syn-mix > i { display: block; flex-basis: 0; min-width: 2px; background-color: rgb(var(--hue) / 0.7); }
 
 /* A poem per print: a strip of its rows, holes where it has no text. */

@@ -104,17 +104,21 @@ const swatch = (attrs: string, label: string) =>
  * the page shows everything, coloured by type.
  */
 function synopsisControls(synopsis: Synopsis): string {
-  const { witnesses, units, segments, doubtful, proposed } = synopsis
+  const { witnesses, units, segments, doubtful, proposed, lines } = synopsis
   const counts = tally(counted(segments))
   const shown = firstShown(witnesses.map((w) => w.siglum))
   const modes = colours(witnesses)
-  const machine = segments.some((s) => s.apparatus.some((e) => e.relation?.by === 'model'))
+  const entries = segments.flatMap((s) => s.apparatus)
+  const machine = entries.some((e) => e.relation?.by === 'model')
+  // The legend names only what the page has; a model's types taken back are open.
+  const state = (test: (e: Entry) => boolean, name: string, label: string) => entries.some(test) ? swatch(`data-state="${name}"`, label) : ''
+  const key = (has: unknown, sign: string, label: string) => has ? `<span class="syn-swatch">${sign} ${label}</span>` : ''
 
   const chip = (c: Category) => `<label class="syn-chip" data-cat="${c}" title="${esc(CATEGORY_LABELS[c][1])}" data-n="${counts.get(c) ?? 0}">` +
     `<input type="checkbox" data-syn-cat="${c}"${SETTINGS.shown.includes(c) ? ' checked' : ''}> ${CATEGORY_LABELS[c][0]} <span class="n">${counts.get(c) ?? 0}</span></label>`
   const filter = ([step, [label, title]]: [string, [string, string]]) =>
     `<label class="ctrl" title="${esc(title)}"><input type="checkbox" data-syn-ignore="${esc(step)}" checked> ${esc(label)}</label>`
-  // The steps under the category they settle, in its colour; the script dims a group whose category is not shown.
+  // The steps under the category they settle, in its colour; the script hides a group whose category is not shown.
   const steps = [...new Set((Object.keys(STEP_LABELS) as Step[]).map(stepCategory))].map((c) => `<span class="syn-steps" data-cat="${c}" data-syn-steps>` +
     `<span class="syn-steps-of">${CATEGORY_LABELS[c][0]}:</span> ` +
     `${Object.entries(STEP_LABELS).filter(([s]) => stepCategory(s as Step) === c).map(filter).join('')}</span>`).join('')
@@ -161,13 +165,16 @@ function synopsisControls(synopsis: Synopsis): string {
         <p class="syn-legend">
           ${Object.entries(modes).map(([mode, { keys }]) =>
             `<span class="syn-keys" data-for="${mode}">${keys.map(([attrs, label]) => swatch(attrs, label)).join('')}</span>`).join('')}
-          ${swatch('data-state="confirmed"', 'Typ bestätigt')}${swatch('data-state="proposed"', 'von Regel oder Modell vorgeschlagen')}${swatch('data-state="open"', 'offen')}
-          <span class="syn-swatch"><span class="gap-key"></span> kein Text</span>
-          <span class="syn-swatch"><span class="copy">grau</span> wiederholt ein früheres Segment</span>
-          <span class="syn-swatch"><span class="line-link">↗</span> zur Zeile in der Ausgabe</span>
-          ${doubtful ? '<span class="syn-swatch"><span class="doubt">?</span> Ausrichtung zweifelhaft</span>' : ''}
-          ${proposed ? '<span class="syn-swatch"><span class="pairing">⇄</span> andere Zeilenpaarung vorgeschlagen</span>' : ''}
-          <span class="syn-swatch">Streifen rechts (schmal: oben), einer je Textzeuge: Lücke = Zeilen fehlen, Spalt = neue Strophe, dunkler = stärkere Abweichung, <span class="syn-moved-key"></span> wohl verschoben</span>
+          ${state((e) => e.state === 'confirmed' || e.state === 'significant', 'confirmed', 'Typ bestätigt')}
+          ${state((e) => e.state === 'proposed', 'proposed', 'von Regel oder Modell vorgeschlagen')}
+          ${state((e) => e.state === 'open' || e.relation?.by === 'model', 'open', 'offen')}
+          ${key(segments.some((s) => s.missing.length), '<span class="gap-key"></span>', 'kein Text')}
+          ${key(segments.some((s) => Object.keys(s.copy).length), '<span class="copy">grau</span>', 'wiederholt ein früheres Segment')}
+          ${key(Object.keys(lines).length, '<span class="line-link">↗</span>', 'zur Zeile in der Ausgabe')}
+          ${key(doubtful, '<span class="doubt">?</span>', 'Ausrichtung zweifelhaft')}
+          ${key(proposed, '<span class="pairing">⇄</span>', 'andere Zeilenpaarung vorgeschlagen')}
+          <span class="syn-swatch">Streifen rechts (schmal: oben), einer je Textzeuge: Lücke = Zeilen fehlen, Spalt = neue Strophe, dunkler = stärkere Abweichung</span>
+          ${key(segments.some((s) => Object.keys(s.moved).length), '<span class="syn-moved-key"></span>', 'wohl verschoben')}
         </p>
       </div>
       </details>
@@ -414,12 +421,15 @@ const basisTag = ({ basis }: Synopsis['provenance']) =>
 /**
  * The page in one line, before anything else: what a reader acts on, and
  * whether a person has checked it — a machine's work looks no different from a
- * person's, so this is what tells them apart. Who aligned it stands at the foot.
+ * person's, so this is what tells them apart. The script counts again as the
+ * reader chooses; the totals, and who aligned it, stand at the foot.
  */
-function summaryLine({ provenance, segments, variants, doubtful, proposed }: Synopsis): string {
+function summaryLine({ provenance, witnesses, segments, doubtful, proposed }: Synopsis): string {
   const n = (k: number, one: string, more: string) => `${k} ${k === 1 ? one : more}`
+  const differ = segments.filter((s) => s.differs).length
   return `<p class="lead syn-summary">${[
-    `${n(variants, 'Variante', 'Varianten')} ${mixBar(tally(counted(segments)))}`,
+    `<output data-syn-sum title="In den gezeigten Textzeugen, nach dem, was unter Zeigen und Gleich trotz gewählt ist">${differ} von ${segments.length} Segmenten ${
+      differ === 1 ? 'weicht' : 'weichen'} ab (${witnesses.map((w) => esc(w.siglum)).join(', ')})</output>`,
     doubtful && `${n(doubtful, 'Segment', 'Segmente')} zweifelhaft ausgerichtet`,
     proposed && `${n(proposed, 'andere Zeilenpaarung', 'andere Zeilenpaarungen')} vorgeschlagen`,
     provenance.checked ? `<b class="basis" data-basis="person">von Hand geprüft</b> ${provenance.checked} von ${segments.length} Segmenten`
@@ -427,12 +437,14 @@ function summaryLine({ provenance, segments, variants, doubtful, proposed }: Syn
   ].filter(Boolean).join(' · ')}</p>`
 }
 
-/** Who aligned the poem and gave the types, at its foot. */
-function sourceLine({ id, provenance, segments }: Synopsis): string {
+/** The poem's totals over all witnesses, and who aligned it and gave the types, at its foot. */
+function sourceLine({ id, provenance, segments, variants }: Synopsis): string {
+  const whole = segments.filter((s) => s.line).length
   const count = (by?: string) => segments.flatMap((s) => s.apparatus).filter((e) => e.relation && e.relation.by === by).length
   const types = [[count('rule'), 'von Regeln'], [count('model'), 'vom Modell vorgeschlagen'], [count(), 'bestätigt']]
     .filter(([n]) => n).map(([n, who]) => `${n} ${who}`).join(', ')
   return `<p class="syn-source">
+      In allen Textzeugen ${variants} ${variants === 1 ? 'Variante' : 'Varianten'}${whole ? ` und ${whole} ${whole === 1 ? 'Zeile' : 'Zeilen'}, die nicht alle haben` : ''} ${mixBar(tally(counted(segments)))}<br>
       Automatisch ausgerichtet ${provenance.tool ? `mit ${esc(provenance.tool)}` : 'in LERA'}, Verfahren <code>${esc(provenance.algorithm)}</code>${provenance.updated ? `, zuletzt geändert am ${esc(provenance.updated)}` : ''};
       ${types ? `Typen: ${types}; ` : ''}Datei <code>alignment/documents/${esc(id)}.json</code>.
       · <a href="varianten.html">Alle Gedichte mit Varianten</a>

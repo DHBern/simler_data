@@ -89,7 +89,7 @@
         return ignored.indexOf(el.dataset.step) >= 0 || agree[el.dataset.group] === true
       }
       places.forEach(function (el) { el.toggleAttribute('data-off', chosen.indexOf(el.dataset.cat) < 0 || gone(el)) })
-      // A step only acts on its category: while that is not shown, the step is dimmed.
+      // A step only acts on its category: while that is not shown, the step is hidden.
       all('[data-syn-steps]', controls).forEach(function (g) { g.toggleAttribute('data-off', chosen.indexOf(g.dataset.cat) < 0) })
       register()
       pairs(function (el) { return chosen.indexOf(el.dataset.cat) >= 0 && ignored.indexOf(el.dataset.step) < 0 })
@@ -218,9 +218,16 @@
 
     // The places that vary, as the reader has just defined them: what the
     // counter counts and what n and p step through.
+    // One number, beside *nur Abweichungen* and in the summary, over the rows the prints shown have.
     var counter = controls.querySelector('[data-syn-count]')
-    var differing = function () {
-      return rows.filter(function (row) { return !row.classList.contains('quiet') && row.offsetParent !== null })
+    var sum = document.querySelector('[data-syn-sum]')
+    var seen = function () { return rows.filter(function (row) { return !row.classList.contains('unseen') }) }
+    var differing = function () { return seen().filter(function (row) { return !row.classList.contains('quiet') }) }
+    var summary = function () {
+      var n = differing().length
+      var sigla = columns.filter(function (c) { return c.checked }).map(function (c) { return c.parentNode.textContent.trim() })
+      sum.textContent = n + ' von ' + seen().length + ' Segmenten ' + (n === 1 ? 'weicht' : 'weichen') + ' ab (' + sigla.join(', ') + ')'
+      tally(0, n)
     }
 
     var tally = function (at, total) {
@@ -236,7 +243,7 @@
 
     var changed = function () {
       spanned()
-      tally(0, differing().length)
+      summary()
       frame()
     }
 
@@ -286,6 +293,7 @@
       button.addEventListener('click', function () {
         var how = button.dataset.synPreset
         all('input', button.closest('.syn-row')).forEach(function (c) {
+          if (c.closest('[data-off]')) return // steps not in view stay as they are
           c.checked = how === 'all' || (how === 'default' && c.defaultChecked)
         })
         refresh()
@@ -310,7 +318,7 @@
     })
     refresh()
     spanned()
-    tally(0, differing().length)
+    summary()
   }
 
   // The overview, sorted by any of its counts, the largest first; by poem, as built.
