@@ -100,6 +100,10 @@ export interface Segment {
   missing: string[]
   /** Some witnesses have no text in this row: a whole line more or less. */
   line?: Category
+  /** Siglum → how many rows it has no text in from here on; 0 where that run goes on. */
+  gaps: Record<string, number>
+  /** The same for a run of whole lines the same witnesses lack. */
+  lines: number
   /** Siglum → the segment its cell repeats. */
   copy: Record<string, number>
   apparatus: Entry[]
@@ -169,9 +173,10 @@ export interface Provenance {
 export interface Group {
   /** The distinct readings, in reading order; an omission reads `''`. */
   forms: string[]
-  /** The segments it occurs in, in order. */
+  /** How often it occurs, and the segments it occurs in, in order. */
+  count: number
   places: number[]
-  /** As the first place's entry: the same readings fold alike everywhere. */
+  /** One set can be an addition here and a deletion there: each is a group of its own. */
   category: Category
   step?: Step
   by?: string
@@ -187,13 +192,15 @@ function readingGroups(segments: Segment[]): Group[] {
   for (const segment of segments) {
     for (const entry of segment.apparatus) {
       const forms = [...new Set(Object.values(entry.readings).map((text) => text.trim()))]
-      const key = [...forms].sort().join('\u0001')
-      const group = groups.get(key) ?? { forms, places: [], category: entry.category, step: entry.step, by: entry.relation?.by }
+      const { category, step, relation } = entry
+      const key = [category, step, relation?.by, ...[...forms].sort()].join('\u0001')
+      const group = groups.get(key) ?? { forms, count: 0, places: [], category, step, by: relation?.by }
+      group.count += 1
       if (group.places.at(-1) !== segment.n) group.places.push(segment.n)
       groups.set(key, group)
     }
   }
-  return [...groups.values()].sort((a, b) => b.places.length - a.places.length ||
+  return [...groups.values()].sort((a, b) => b.count - a.count ||
     a.forms[0].localeCompare(b.forms[0], 'de'))
 }
 
@@ -361,6 +368,21 @@ function divide(segments: Segment[]): Unit[] {
   return units
 }
 
+/**
+ * How long each run of neighbouring segments of one poem with the same `key` is:
+ * its length where it starts, 0 where it goes on or a segment has no key.
+ */
+function runs(segments: Segment[], key: (s: Segment) => string | undefined): number[] {
+  const lengths = segments.map(() => 0)
+  let start = 0
+  segments.forEach((s, i) => {
+    const before = segments[i - 1]
+    if (!before || key(s) !== key(before) || s.unit !== before.unit) start = i
+    if (key(s) !== undefined) lengths[start] += 1
+  })
+  return lengths
+}
+
 /** A witness's `source`, `…/A_1648.xml#n69`, as its page: `A_1648.html#n69`. */
 const href = (source = ''): string => encodeURI(source.split('/').pop()!.replace(/\.xml(?=#|$)/, '.html'))
 
@@ -508,6 +530,8 @@ function readSegment(doc: any, raw: any, index: number, sigla: string[],
     missing,
     ...(present.length && missing.length
       ? { line: direction(Object.fromEntries(sigla.map((s) => [s, present.includes(s)]))) } : {}),
+    gaps: {},
+    lines: 0,
     copy,
     apparatus,
     differs: apparatus.length > 0 || missing.length > 0,
@@ -538,6 +562,12 @@ function readDocument(id: string, doc: any, { lines, stanzas }: Pick<Synopsis, '
   }
   for (const m of measured.moved ?? []) segments.find((s) => s.n === numbers.get(m.segment))!.moved[m.siglum] = numbers.get(m.like)!
   const units = divide(segments)
+  for (const siglum of sigla) {
+    runs(segments, (s) => s.missing.includes(siglum) ? 'gap' : undefined).forEach((n, i) => {
+      if (segments[i].missing.includes(siglum)) segments[i].gaps[siglum] = n
+    })
+  }
+  runs(segments, (s) => s.line && s.missing.join()).forEach((n, i) => { segments[i].lines = n })
   const by = doc.meta?.aligned_by
 
   return {

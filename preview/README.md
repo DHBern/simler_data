@@ -82,7 +82,7 @@ number scrolls the text to that place. Corrections still go to the WebDAV.
 | `assets/preview.js` | The reading pages: the switches, the two anchored panels, the way into a synopsis and into the source |
 | `assets/source.js` | The TEI file from `dist/sources/`, numbered and highlighted, only the lines in view drawn: for the source view (`source.html?A_1648.xml#L12-L80`) and the drawer |
 | `assets/store.js` | What a reader chose, kept across pages; the one thing the two scripts share |
-| `assets/synopsis.css`, `synopsis.js` | The synopsis pages, loaded by them alone |
+| `assets/synopsis.css`, `synopsis.js` | The synopsis pages, loaded by them alone: what a choice leaves of a poem is plain functions, so the tests run them too |
 | `assets/transmission.css`, `transmission.js` | `gedichte.html`: the script lays out and draws the list, the bump chart and the slopegraph from the page's data, for all four editions or any two; plain functions, so the tests run them too |
 | `assets/facsimile.js` | The drawer: open, close, resize, facsimile or XML, both following the text; OpenSeadragon over the IIIF images |
 | `assets/normalize.js` | Search normalisation — plain ESM |

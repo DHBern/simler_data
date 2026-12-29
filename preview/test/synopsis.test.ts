@@ -7,10 +7,12 @@
  */
 
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { createContext, runInContext } from 'node:vm'
 
 import { CATEGORIES, loadSynopses, numberLines, SETTINGS, STEPS } from '../alignments'
 import { findingsPage } from '../page'
@@ -250,7 +252,7 @@ test('the apparatus of a segment lists its readings', async () => {
   // Each entry carries what the reader's choice is matched against.
   assert.match(page, /<li data-group="3-1" data-cat="orthography" data-step="doubled letters" data-apart="1-2">/)
   // Lemma, bracket, the departing readings with their sigla.
-  assert.match(page, /<li data-group="2-2"[^>]*>\s*<span class="rdg lem">nimmermehr <i>A<\/i><\/span> <span class="sep">]<\/span> <span class="rdg">glaube <i>F42A<\/i><\/span>/)
+  assert.match(page, /<li data-group="2-2"[^>]*>\s*<span class="rdg lem">nimmermehr <i data-w="1">A<\/i><span class="sep"> ]<\/span><\/span> <span class="rdg">glaube <i data-w="2">F42A<\/i><span class="sep"><\/span><\/span>/)
 })
 
 test('the apparatus groups witnesses that read alike, and says where one reads nothing', async () => {
@@ -260,8 +262,8 @@ test('the apparatus groups witnesses that read alike, and says where one reads n
   const dir = await mkdtemp(join(tmpdir(), 'lemma-'))
   await writeFile(join(dir, 'n7.json'), JSON.stringify(doc), 'utf8')
   const page = synopsisPage((await loadSynopses(dir))[0])
-  assert.match(page, /<span class="rdg lem">vertrawe <i>A<\/i><\/span> <span class="sep">]<\/span> <span class="rdg">vertraue <i>B C<\/i><\/span><span class="sep">;<\/span> <span class="rdg">glaube nicht <i>D<\/i><\/span>/)
-  assert.match(page, /<span class="rdg lem">mir <i>A B D<\/i><\/span> <span class="sep">]<\/span> <span class="rdg"><em>fehlt<\/em> <i>C<\/i><\/span>/)
+  assert.match(page, /<span class="rdg lem">vertrawe <i data-w="1">A<\/i><span class="sep"> ]<\/span><\/span> <span class="rdg">vertraue <i data-w="2">B<\/i> <i data-w="3">C<\/i><span class="sep">;<\/span><\/span> <span class="rdg">glaube nicht <i data-w="4">D<\/i>/)
+  assert.match(page, /<span class="rdg lem">mir <i data-w="1">A<\/i> <i data-w="2">B<\/i> <i data-w="4">D<\/i><span class="sep"> ]<\/span><\/span> <span class="rdg"><em>fehlt<\/em> <i data-w="3">C<\/i>/)
 })
 
 test('each witness gets its distance from the others, segment by segment', async () => {
@@ -582,7 +584,7 @@ test('a witness without text in a row makes it a whole line more or less, and on
   ])
   assert.deepEqual(synopsis.segments.map((s) => s.line), [undefined, 'deleted', 'added'])
   const page = synopsisPage(synopsis)
-  assert.match(page, /<li data-cat="deleted" data-missing="2 3" data-present="1">\s*Ganze Zeile: fehlt in B D/)
+  assert.match(page, /<li data-cat="deleted" data-apart="1-2 1-3">\s*Ganze Zeile: fehlt in <i data-w="2">B<\/i> <i data-w="3">D<\/i>/)
   assert.match(page, /data-syn-witness="1" checked> A/)
   assert.match(page, /data-syn-witness="3"> D/)
   assert.match(page, /data-syn-cat="word" checked>/)
@@ -662,7 +664,7 @@ test('a run of lines a witness lacks is one band, said once', async () => {
   assert.match(page, /<td class="gap more" data-w="1" title="fehlt in A"><span class="gap-label">fehlt · 3 Zeilen<\/span><\/td>/)
   assert.match(page, /<td class="gap cont more" data-w="1" title="fehlt in A"><\/td>/)
   assert.match(page, /<td class="gap cont" data-w="1" title="fehlt in A"><\/td>/)
-  assert.match(page, /3 ganze Zeilen \(2–4\): fehlt in A/)
+  assert.match(page, /3 ganze Zeilen \(2–4\): fehlt in <i data-w="1">A<\/i>/)
   // The others still count, but are not said again.
   assert.equal((page.match(/<li data-cat="added"[^>]* class="cont">/g) ?? []).length, 2)
 })
@@ -673,5 +675,53 @@ test('on a phone the controls fold under Ansicht, the strips stay above, and eac
   assert.match(view, /^<details class="syn-view" open data-syn-view>\s*<summary>Ansicht<\/summary>/)
   for (const control of ['data-syn-cat', 'data-syn-witness', 'syn-options']) assert.ok(view.includes(control), control)
   assert.ok(page.indexOf('class="syn-glance"') < page.indexOf('class="syn-view"'))
-  assert.match(page, /<style>\.synopsis \[data-w="1"\]\{--siglum:"A"\}\.synopsis \[data-w="2"\]\{--siglum:"F42A"\}<\/style>/)
+  assert.match(page, /\.synopsis \[data-w="1"\]\{--siglum:"A"\}[^]*\.synopsis \[data-w="2"\]\{--siglum:"F42A"\}/)
+})
+
+test('the same readings are an addition here and a deletion there: a set of its own each, every place counted', async () => {
+  const synopsis = await synopsisOf(SOURCES('A', 'B'), [
+    { cells: { A: ['in', '', 'x', ''], B: ['', 'in', 'x', 'in'] } },
+    { cells: { A: ['x', ''], B: ['x', 'in'] } },
+  ])
+  assert.deepEqual(synopsis.groups.map((g) => [g.category, g.count, g.places]), [['added', 3, [1, 2]], ['deleted', 1, [1]]])
+})
+
+test('any number of witnesses can be hidden or compared against: the page brings the rules', async () => {
+  const sigla = ['A', 'B', 'C', 'D', 'E1', 'E2', 'E3', 'E4']
+  const page = synopsisPage(await synopsisOf(SOURCES(...sigla), [{ cells: Object.fromEntries(sigla.map((s) => [s, [s]])) }]))
+  assert.match(page, /\[data-hide~="8"\] \[data-w="8"\]\{display:none\}\[data-colour="w8"\] tr:not/)
+  assert.match(page, /\.synopsis \[data-w="8"\]\{--siglum:"E4"\}/)
+})
+
+/** The script's functions, without a page; what they return comes from another realm, so it is copied. */
+const script = createContext({})
+runInContext(readFileSync(new URL('../assets/synopsis.js', import.meta.url), 'utf8') +
+  ';this.api = { isOn, perCategory, perPair, signs, nextRow, summary }', script)
+const api = Object.fromEntries(Object.entries(script.api as Record<string, Function>)
+  .map(([name, run]) => [name, (...args: unknown[]) => structuredClone(run(...args))]))
+
+test('a place shows while its category is chosen, its step counts, and two witnesses shown read otherwise', () => {
+  const place = { cat: 'word', step: 'case', apart: ['1-4', '2-4'] }
+  const choice = { cats: ['word'], steps: [] as string[], shown: ['1', '2', '4'] }
+  assert.equal(api.isOn(place, choice), true)
+  assert.equal(api.isOn(place, { ...choice, shown: ['1', '2'] }), false) // only the hidden one departs
+  assert.equal(api.isOn(place, { ...choice, steps: ['case'] }), false)
+  assert.equal(api.isOn(place, { ...choice, cats: ['open'] }), false)
+  // The chips count what is left of a category, chosen or not; the pairs, every witness.
+  assert.deepEqual(api.perCategory([place, place], { ...choice, cats: [] }), { word: 2 })
+  assert.deepEqual(api.perPair([place], { ...choice, shown: [] }), { '1-4': 1, '2-4': 1 })
+})
+
+test('the apparatus keeps the readings of the witnesses shown, the first as the lemma', () => {
+  const readings = [['1'], ['2', '3'], ['4']]
+  assert.deepEqual(api.signs(readings, ['1', '2', '3', '4']), [' ]', ';', ''])
+  assert.deepEqual(api.signs(readings, ['1', '3']), [' ]', '', null])
+  assert.deepEqual(api.signs(readings, ['2', '4']), [null, ' ]', ''])
+})
+
+test('n and p go on from the row a link points at, one that agrees too, and round the end', () => {
+  const rows = [2, 5, 9]
+  assert.deepEqual([[-1, 1], [5, 1], [6, 1], [9, 1], [6, -1], [2, -1], [-1, -1]].map(([at, by]) => api.nextRow(rows, at, by)), [2, 9, 9, 2, 5, 9, 9])
+  assert.equal(api.nextRow([], -1, 1), undefined)
+  assert.equal(api.summary(1, 13, ['A', 'B']), '1 von 13 Segmenten weicht ab (A, B)')
 })

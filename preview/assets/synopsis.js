@@ -1,336 +1,248 @@
-/**
- * The synopsis pages: what the reader can choose, and the keys; the overview's sort.
- *
- * A classic script, loaded only by `varianten-*.html`; `store.js` comes first and
- * holds the one thing this shares with `preview.js`.
- */
-(function () {
-  'use strict'
+// varianten-*.html: what the reader can choose, the keys and the minimap; the overview's sort.
+// What a choice leaves of the poem is plain functions (the tests run them too); the page part follows.
+//
+// A place, as its line of the apparatus carries it: `cat`, the rule's `step`, and `apart`, the pairs
+// of columns that read otherwise there (`1-3`); a whole line more or less is a place too. A choice:
+// the categories (`cats`), the steps left out (`steps`) and the columns (`shown`), as lists.
 
-  // Pointing at a variant marks the readings that answer it — the cross-witness
-  // correspondence the alignment records as a shared apparatus id.
+const differs = ({ apart }, shown) => apart.some((pair) => pair.split('-').every((w) => shown.includes(w)))
+/** Whether the steps left out and the columns shown leave a place, whatever its category. */
+const remains = (place, { steps, shown }) => !steps.includes(place.step) && differs(place, shown)
+const isOn = (place, choice) => choice.cats.includes(place.cat) && remains(place, choice)
 
-  var table = document.querySelector('.synopsis')
-  if (table) {
-    var marked = []
-    table.addEventListener('mouseover', function (event) {
-      var run = event.target.closest('.var')
-      var group = run && run.dataset.group
-      marked.forEach(function (el) { el.classList.remove('is-linked') })
-      marked = group ? [].slice.call(table.querySelectorAll('[data-group="' + group + '"]')) : []
-      marked.forEach(function (el) { el.classList.add('is-linked') })
-    })
-  }
+/** How often each key comes up. */
+const tally = (keys) => keys.reduce((n, key) => ({ ...n, [key]: (n[key] ?? 0) + 1 }), {})
+/** Places per category, chosen or not; and per pair of columns, shown or not. */
+const perCategory = (places, choice) => tally(places.filter((p) => remains(p, choice)).map((p) => p.cat))
+const perPair = (places, { cats, steps }) =>
+  tally(places.filter((p) => cats.includes(p.cat) && !steps.includes(p.step)).flatMap((p) => p.apart))
 
-  // What to show is kept across poems; which witnesses to show belongs to the
-  // poem being read. Categories and filters are applied here, since both hide a
-  // place; every other control writes one attribute and the stylesheet reacts.
-  var synopsis = document.querySelector('[data-synopsis]')
-  var controls = document.querySelector('[data-syn-controls]')
-  if (synopsis && controls) {
-    var hidden = []
-    var all = function (selector, root) { return [].slice.call((root || synopsis).querySelectorAll(selector)) }
-    var chips = all('[data-syn-cat]', controls)
-    var filters = all('[data-syn-ignore]', controls)
-    var places = all('.synopsis [data-cat], .syn-register li[data-cat]')
-    var entries = all('.app-list [data-cat]') // one per place: what the counts count
-    var rows = all('.synopsis tbody tr[id]')
-    var columns = all('[data-syn-witness]', controls)
-    var spans = {} // apparatus id → its marked readings, for comparing the columns shown
-    all('.synopsis .var').forEach(function (s) { (spans[s.dataset.group] = spans[s.dataset.group] || []).push(s) })
+const summary = (n, total, sigla) => `${n} von ${total} Segmenten ${n === 1 ? 'weicht' : 'weichen'} ab (${sigla.join(', ')})`
 
-    // The places whose readings agree among the witnesses shown: each column's
-    // `data-alike` lists the columns reading as it does, and a witness that
-    // reads nothing at the place has no mark, so it is in no such list.
-    var shownColumns = function () {
-      return columns.filter(function (c) { return c.checked }).map(function (c) { return c.dataset.synWitness })
-    }
-    var agreeing = function (shown) {
-      var agree = {}
-      if (shown.length === columns.length) return agree
-      Object.keys(spans).forEach(function (group) {
-        var row = spans[group][0].closest('tr')
-        var present = all('td[data-w]:not(.gap)', row).map(function (td) { return td.dataset.w })
-          .filter(function (w) { return shown.indexOf(w) >= 0 })
-        var seen = spans[group].filter(function (s) { return shown.indexOf(s.closest('td').dataset.w) >= 0 })
-        var alike = seen.length ? seen[0].dataset.alike.split(' ') : []
-        agree[group] = present.length < 2 || !seen.length ||
-          present.every(function (w) { return alike.indexOf(w) >= 0 })
-      })
-      return agree
-    }
+/** The sign after each reading of a place, given its columns: the first shown is the lemma, null is not shown. */
+function signs(readings, shown) {
+  const seen = readings.map((columns) => columns.some((w) => shown.includes(w)))
+  const [first, last] = [seen.indexOf(true), seen.lastIndexOf(true)]
+  return seen.map((on, i) => !on ? null : i === first ? ' ]' : i === last ? '' : ';')
+}
 
-    // A model's types taken back: its places count as open again, as before it
-    // was asked, in the chips, the colours and the apparatus.
-    var model = controls.querySelector('[data-syn-model]')
-    var machine = all('[data-by="model"][data-cat]')
-    machine.forEach(function (el) { el.dataset.typed = el.dataset.cat + ' ' + (el.dataset.state || '') })
-    var typed = function () {
-      machine.forEach(function (el) {
-        var was = el.dataset.typed.split(' ')
-        el.dataset.cat = model.checked ? was[0] : 'open'
-        if (was[1]) el.dataset.state = model.checked ? was[1] : 'open'
-      })
-      synopsis.toggleAttribute('data-no-model', !model.checked)
-      previewStore.set('syn-model', model.checked ? 'on' : 'off')
-    }
+/** From row `at` (-1: none) to the next of `rows` in the direction `by`, round the end. */
+const nextRow = (rows, at, by) => by > 0 ? rows.find((i) => i > at) ?? rows[0]
+  : rows.findLast((i) => i < at) ?? rows.at(-1)
 
-    // A place is shown when its category is chosen and the step of the rule
-    // cascade that settles it (`data-step`) is not one the reader leaves out.
-    var refresh = function () {
-      var chosen = chips.filter(function (c) { return c.checked }).map(function (c) { return c.dataset.synCat })
-      var ignored = filters.filter(function (f) { return f.checked }).map(function (f) { return f.dataset.synIgnore })
-      var shown = shownColumns()
-      var agree = agreeing(shown)
-      // A whole line more or less counts while a witness shown has it and one shown has not.
-      var some = function (list) { return list.split(' ').some(function (w) { return shown.indexOf(w) >= 0 }) }
-      var gone = function (el) {
-        if (el.dataset.missing) return !some(el.dataset.missing) || !some(el.dataset.present)
-        return ignored.indexOf(el.dataset.step) >= 0 || agree[el.dataset.group] === true
-      }
-      places.forEach(function (el) { el.toggleAttribute('data-off', chosen.indexOf(el.dataset.cat) < 0 || gone(el)) })
-      // A step only acts on its category: while that is not shown, the step is hidden.
-      all('[data-syn-steps]', controls).forEach(function (g) { g.toggleAttribute('data-off', chosen.indexOf(g.dataset.cat) < 0) })
-      register()
-      pairs(function (el) { return chosen.indexOf(el.dataset.cat) >= 0 && ignored.indexOf(el.dataset.step) < 0 })
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)]
 
-      // Each count says what the filters leave of its category, chosen or not.
-      chips.forEach(function (chip) {
-        var n = entries.filter(function (e) { return e.dataset.cat === chip.dataset.synCat && !gone(e) }).length
-        chip.parentNode.dataset.n = n
-        chip.parentNode.querySelector('.n').textContent = n
-      })
+if (typeof document !== 'undefined') {
+  // Pointing at a variant marks the readings that answer it, which share its apparatus id.
+  const table = document.querySelector('.synopsis')
+  let linked = []
+  table?.addEventListener('mouseover', ({ target }) => {
+    const group = target.closest('.var')?.dataset.group
+    linked.forEach((el) => el.classList.remove('is-linked'))
+    linked = group ? $$(`[data-group="${group}"]`, table) : []
+    linked.forEach((el) => el.classList.add('is-linked'))
+  })
 
-      // A row with nothing left to show is quiet, its whole line included.
-      rows.forEach(function (row) {
-        var line = row.querySelector('li[data-missing]:not([data-off])')
-        row.classList.toggle('quiet', !row.querySelector('.var:not([data-off])') && !line)
-        // Text only in witnesses not shown: nothing to read here.
-        row.classList.toggle('unseen', !all('td[data-w]:not(.gap)', row).some(function (td) { return shown.indexOf(td.dataset.w) >= 0 }))
-      })
-      previewStore.set('syn-cats', chosen.join(' '))
-      previewStore.set('syn-steps', ignored.join('|'))
-      frame()
-    }
-
-    // The register follows the model and the filters: a set stands in the fold of
-    // its category as it is now, the most frequent first, and a fold counts what is left.
-    var folds = {}
-    all('.syn-register .syn-cat').forEach(function (fold) { folds[fold.dataset.cat] = fold })
-    var register = function () {
-      all('.syn-register li[data-cat]').forEach(function (li) {
-        var list = folds[li.dataset.cat] && folds[li.dataset.cat].querySelector('ol')
-        if (!list || li.parentNode === list) return
-        var before = [].slice.call(list.children).filter(function (o) { return +o.dataset.n < +li.dataset.n })[0]
-        list.insertBefore(li, before || null)
-      })
-      Object.keys(folds).forEach(function (c) {
-        folds[c].querySelector('.count').textContent = all('li:not([data-off])', folds[c]).length
-      })
-    }
-
-    // Witness against witness, over the places the categories and steps chosen
-    // leave; the columns shown do not matter here, every pair is in the table.
-    var cells = all('[data-syn-pairs] td[data-pair]')
-    var pairs = function (counts) {
-      var n = {}
-      entries.filter(counts).forEach(function (el) {
-        var apart = el.dataset.apart ? el.dataset.apart.split(' ') : []
-        if (el.dataset.missing) {
-          el.dataset.missing.split(' ').forEach(function (a) {
-            el.dataset.present.split(' ').forEach(function (b) { apart.push(Math.min(a, b) + '-' + Math.max(a, b)) })
-          })
-        }
-        apart.forEach(function (pair) { n[pair] = (n[pair] || 0) + 1 })
-      })
-      var most = Math.max.apply(null, [1].concat(cells.map(function (td) { return n[td.dataset.pair] || 0 })))
-      cells.forEach(function (td) {
-        var k = n[td.dataset.pair] || 0
-        td.textContent = k
-        td.style.setProperty('--k', (k / most).toFixed(2))
-        td.title = td.title.replace(/\d+ Stellen$/, k + ' Stellen')
-      })
-    }
-
-    // The minimap: a frame over the rows on screen, and a click or a drag on it
-    // goes to the row at that height. Its axis is the rows, hidden ones too.
-    var map = synopsis.querySelector('[data-syn-map]')
-    var area = map && map.querySelector('.syn-map')
-    var box = map && map.querySelector('.syn-frame')
-    var queued = false
-    var frame = function () {
-      if (!map || queued) return
-      queued = true
-      requestAnimationFrame(function () {
-        queued = false
-        var first = -1
-        var last = -1
-        for (var i = 0; i < rows.length; i++) {
-          if (!rows[i].offsetParent) continue
-          var r = rows[i].getBoundingClientRect()
-          if (r.top > innerHeight) break
-          if (r.bottom < 0) continue
-          if (first < 0) first = i
-          last = i
-        }
-        box.hidden = first < 0
-        box.style.top = first / rows.length * 100 + '%'
-        box.style.height = (last - first + 1) / rows.length * 100 + '%'
-      })
-    }
-    if (map) {
-      map.hidden = false
-      var go = function (event) {
-        var r = area.getBoundingClientRect()
-        var i = Math.max(0, Math.min(rows.length - 1, Math.floor((event.clientY - r.top) / r.height * rows.length)))
-        while (i < rows.length - 1 && !rows[i].offsetParent) i++
-        rows[i].scrollIntoView({ block: 'start' })
-      }
-      area.addEventListener('pointerdown', function (event) { area.setPointerCapture(event.pointerId); go(event) })
-      area.addEventListener('pointermove', function (event) { if (area.hasPointerCapture(event.pointerId)) go(event) })
-      addEventListener('scroll', frame, { passive: true })
-      addEventListener('resize', frame)
-    }
-
-    // On a narrow screen the controls start folded under *Ansicht*; on a wide one they are always open.
-    var view = controls.querySelector('[data-syn-view]')
-    var narrow = matchMedia('(max-width: 40rem)')
-    var fit = function () { view.open = !narrow.matches }
-    fit()
-    narrow.addEventListener('change', fit)
-
-    var key = function (name) { return 'syn-' + (name === 'colour' ? 'colouring' : name) }
-    var apply = function (control) {
-      var name = control.dataset.syn
-      if (control.dataset.synWitness) {
-        var column = control.dataset.synWitness
-        hidden = hidden.filter(function (c) { return c !== column })
-        if (!control.checked) hidden.push(column)
-        synopsis.dataset.hide = hidden.join(' ')
-      } else if (control.type === 'checkbox') {
-        synopsis.toggleAttribute('data-' + name, control.checked)
-        previewStore.set(key(name), control.checked ? 'on' : 'off')
-      } else {
-        synopsis.dataset[name] = control.value
-        previewStore.set(key(name), control.value)
-      }
-    }
-
-    // The places that vary, as the reader has just defined them: what the
-    // counter counts and what n and p step through.
-    // One number, beside *nur Abweichungen* and in the summary, over the rows the prints shown have.
-    var counter = controls.querySelector('[data-syn-count]')
-    var sum = document.querySelector('[data-syn-sum]')
-    var seen = function () { return rows.filter(function (row) { return !row.classList.contains('unseen') }) }
-    var differing = function () { return seen().filter(function (row) { return !row.classList.contains('quiet') }) }
-    var summary = function () {
-      var n = differing().length
-      var sigla = columns.filter(function (c) { return c.checked }).map(function (c) { return c.parentNode.textContent.trim() })
-      sum.textContent = n + ' von ' + seen().length + ' Segmenten ' + (n === 1 ? 'weicht' : 'weichen') + ' ab (' + sigla.join(', ') + ')'
-      tally(0, n)
-    }
-
-    var tally = function (at, total) {
-      counter.textContent = !total ? '' : '(' + (at ? at + ' von ' : '') + total + ')'
-    }
-
-    // A bundle's bands span the columns shown: one more would take width from the text.
-    var bands = all('.synopsis tr.unit th')
-    var spanned = function () {
-      var n = 1 + shownColumns().length + (synopsis.hasAttribute('data-apparatus') ? 1 : 0)
-      bands.forEach(function (th) { th.colSpan = n })
-    }
-
-    var changed = function () {
-      spanned()
-      summary()
-      frame()
-    }
-
-    var step = function (by) {
-      var them = differing()
-      if (!them.length) return
-      var here = them.indexOf(synopsis.querySelector('tbody tr:target'))
-      var at = here < 0 ? (by > 0 ? 0 : them.length - 1) : (here + by + them.length) % them.length
-      location.hash = them[at].id
-      them[at].scrollIntoView({ block: 'center' })
-      tally(at + 1, them.length)
-    }
-
-    document.addEventListener('keydown', function (event) {
-      if (event.metaKey || event.ctrlKey || event.altKey) return
-      // A box keeps the focus once clicked, but takes no letters.
-      if (document.activeElement.matches('select, textarea, input:not([type="checkbox"])')) return
-      if (event.key === 'n') step(1)
-      else if (event.key === 'p') step(-1)
-    })
-
-    // The row number is a link to its segment; clicking it puts that link on
-    // the clipboard too, which is what a reader wants for a handout or a mail.
-    synopsis.addEventListener('click', function (event) {
-      var link = event.target.closest('a[data-syn-link]')
-      if (!link || !navigator.clipboard) return
-      navigator.clipboard.writeText(link.href).then(function () {
-        link.classList.add('copied')
-        setTimeout(function () { link.classList.remove('copied') }, 1200)
-      }, function () {})
-    })
-
-    var show = previewStore.get('syn-cats')
-    var ignore = previewStore.get('syn-steps')
-    if (show !== null) chips.forEach(function (c) { c.checked = show.split(' ').indexOf(c.dataset.synCat) >= 0 })
-    if (ignore !== null) filters.forEach(function (f) { f.checked = ignore.split('|').indexOf(f.dataset.synIgnore) >= 0 })
-    chips.concat(filters).forEach(function (control) {
-      control.addEventListener('change', function () { refresh(); changed() })
-    })
-    if (model) {
-      model.checked = previewStore.get('syn-model') !== 'off'
-      typed()
-      model.addEventListener('change', function () { typed(); refresh(); changed() })
-    }
-    // All, none, or as the page came: the boxes of the button's row.
-    all('[data-syn-preset]', controls).forEach(function (button) {
-      button.addEventListener('click', function () {
-        var how = button.dataset.synPreset
-        all('input', button.closest('.syn-row')).forEach(function (c) {
-          if (c.closest('[data-off]')) return // steps not in view stay as they are
-          c.checked = how === 'all' || (how === 'default' && c.defaultChecked)
-        })
-        refresh()
-        changed()
-      })
-    })
-
-    all('[data-syn], [data-syn-witness]', controls).forEach(function (control) {
-      var value = control.dataset.syn && previewStore.get(key(control.dataset.syn))
-      if (value) {
-        if (control.type === 'checkbox') control.checked = value === 'on'
-        // Against a column belongs to the poem: column 2 is another witness in the next.
-        else if (!/^w/.test(value)) control.value = value
-        if (control.value === '') control.selectedIndex = 0 // a mode this page does not have
-      }
-      apply(control)
-      control.addEventListener('change', function () {
-        apply(control)
-        if (control.dataset.synWitness) refresh() // the marks follow the witnesses shown
-        changed()
-      })
-    })
-    refresh()
-    spanned()
-    summary()
-  }
+  const synopsis = document.querySelector('[data-synopsis]')
+  if (synopsis) setUp(synopsis)
 
   // The overview, sorted by any of its counts, the largest first; by poem, as built.
-  var sort = document.querySelector('[data-syn-sort]')
-  if (sort) {
-    var body = document.querySelector('[data-syn-rows]')
-    var built = [].slice.call(body.rows)
-    sort.addEventListener('change', function () {
-      var key = sort.value
-      var order = built.slice()
-      if (key) order.sort(function (a, b) { return b.getAttribute(key) - a.getAttribute(key) })
-      order.forEach(function (row) { body.appendChild(row) })
+  const sort = document.querySelector('[data-syn-sort]')
+  const body = document.querySelector('[data-syn-rows]'), built = body && [...body.rows]
+  sort?.addEventListener('change', () => {
+    const key = sort.value
+    body.append(...key ? built.toSorted((a, b) => b.getAttribute(key) - a.getAttribute(key)) : built)
+  })
+}
+
+/** A synopsis: everything follows from the controls, read anew at each change. */
+function setUp(synopsis) {
+  const $ = (selector) => synopsis.querySelector(selector)
+  const cats = $$('[data-syn-cat]', synopsis), steps = $$('[data-syn-ignore]', synopsis), columns = $$('[data-syn-witness]', synopsis)
+  const model = $('[data-syn-model]'), map = $('[data-syn-map]')
+  const sigla = columns.map((c) => c.parentNode.textContent.trim())
+  const place = (el) => ({
+    el, step: el.dataset.step, apart: el.dataset.apart?.split(' ') ?? [], get cat() { return el.dataset.cat },
+    readings: $$('.rdg', el).map((rdg) => ({ rdg, sign: rdg.querySelector('.sep'), columns: $$('[data-w]', rdg).map((s) => s.dataset.w) })),
+  })
+  const rows = $$('.synopsis tbody tr[id]', synopsis).map((el) => ({
+    el, places: $$('.app-list li', el).map(place), has: $$('td[data-w]:not(.gap)', el).map((td) => td.dataset.w),
+  }))
+  const places = rows.flatMap((row) => row.places)
+  const marks = Map.groupBy($$('.synopsis .var', synopsis), (el) => el.dataset.group)
+  const sets = $$('.syn-register li', synopsis).map(place)
+  const folds = new Map($$('.syn-register .syn-cat', synopsis).map((el) => [el.dataset.cat, el]))
+  const pairs = $$('[data-syn-pairs] td[data-pair]', synopsis)
+  const typed = $$('[data-by="model"][data-cat]', synopsis).map((el) => ({ el, cat: el.dataset.cat, state: el.dataset.state }))
+  let choice, on = [] // `on`: the rows that differ, by index
+
+  // A model's types taken back: its places count as open, as before it was asked.
+  const retype = () => {
+    for (const { el, cat, state } of typed) {
+      el.dataset.cat = model.checked ? cat : 'open'
+      if (state) el.dataset.state = model.checked ? state : 'open'
+    }
+    synopsis.toggleAttribute('data-no-model', !model.checked)
+  }
+
+  const refresh = () => {
+    if (model) retype()
+    const checked = (boxes, key) => boxes.filter((c) => c.checked).map((c) => c.dataset[key])
+    choice = { cats: checked(cats, 'synCat'), steps: checked(steps, 'synIgnore'), shown: checked(columns, 'synWitness') }
+    const { shown } = choice
+    synopsis.dataset.hide = columns.filter((c) => !c.checked).map((c) => c.dataset.synWitness).join(' ')
+    for (const g of $$('[data-syn-steps]', synopsis)) g.toggleAttribute('data-off', !choice.cats.includes(g.dataset.cat))
+
+    for (const p of places) {
+      const off = !isOn(p, choice)
+      for (const el of [p.el, ...marks.get(p.el.dataset.group) ?? []]) el.toggleAttribute('data-off', off)
+      signs(p.readings.map((r) => r.columns), shown).forEach((sign, i) => {
+        const { rdg, sign: sep } = p.readings[i]
+        rdg.hidden = sign === null
+        rdg.classList.toggle('lem', sign === ' ]')
+        sep.textContent = sign ?? ''
+      })
+    }
+    // A row with nothing left to show is quiet; one only hidden witnesses have is not shown.
+    for (const { el, places: own, has } of rows) {
+      el.classList.toggle('quiet', !own.some((p) => isOn(p, choice)))
+      el.classList.toggle('unseen', !has.some((w) => shown.includes(w)))
+    }
+    const seen = rows.filter(({ el }) => !el.classList.contains('unseen'))
+    on = [...rows.keys()].filter((i) => !rows[i].el.matches('.quiet, .unseen'))
+    document.querySelector('[data-syn-sum]').textContent = summary(on.length, seen.length, sigla.filter((_, i) => columns[i].checked))
+    count(0)
+
+    const left = perCategory(places, choice)
+    for (const { parentNode: chip, dataset } of cats) chip.dataset.n = chip.querySelector('.n').textContent = left[dataset.synCat] ?? 0
+    register()
+    matrix()
+    // A bundle's bands span the columns shown: one more would take width from the text.
+    for (const th of $$('.synopsis tr.unit th', synopsis)) th.colSpan = 1 + shown.length + synopsis.hasAttribute('data-apparatus')
+    frame()
+  }
+
+  // A set of readings stands in the fold of its category as it is now, the most frequent first.
+  const register = () => {
+    for (const { el, cat, step } of sets) {
+      el.toggleAttribute('data-off', !choice.cats.includes(cat) || choice.steps.includes(step))
+      const list = folds.get(cat)?.querySelector('ol')
+      if (list && el.parentNode !== list) list.insertBefore(el, [...list.children].find((o) => +o.dataset.n < +el.dataset.n) ?? null)
+    }
+    for (const fold of folds.values()) fold.querySelector('.count').textContent = $$('li:not([data-off])', fold).length
+  }
+
+  const matrix = () => {
+    const n = perPair(places, choice), most = Math.max(1, ...Object.values(n))
+    for (const td of pairs) {
+      const k = td.textContent = n[td.dataset.pair] ?? 0
+      td.style.setProperty('--k', (k / most).toFixed(2))
+      td.title = td.title.replace(/\d+ Stellen$/, `${k} Stellen`)
+    }
+  }
+
+  // The counter beside *nur Abweichungen*, and n and p, which step through the rows it counts.
+  const count = (at) => { $('[data-syn-count]').textContent = on.length ? `(${at ? `${at} von ` : ''}${on.length})` : '' }
+  const step = (by) => {
+    const at = nextRow(on, rows.findIndex(({ el }) => el.matches(':target')), by)
+    if (at === undefined) return
+    location.hash = rows[at].el.id
+    rows[at].el.scrollIntoView({ block: 'center' })
+    count(on.indexOf(at) + 1)
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return
+    // A box keeps the focus once clicked, but takes no letters.
+    if (document.activeElement.matches('select, textarea, input:not([type="checkbox"])')) return
+    if (event.key === 'n') step(1)
+    else if (event.key === 'p') step(-1)
+  })
+
+  // The minimap: a frame over the rows on screen, and a click or a drag goes to the row at that
+  // height. Its axis is the rows, hidden ones too.
+  const area = map?.querySelector('.syn-map'), box = map?.querySelector('.syn-frame')
+  let queued = false
+  const frame = () => {
+    if (!map || queued) return
+    queued = true
+    requestAnimationFrame(() => {
+      queued = false
+      const inView = [...rows.keys()].filter((i) => {
+        const { top, bottom, height } = rows[i].el.getBoundingClientRect()
+        return height && bottom >= 0 && top <= innerHeight
+      })
+      box.hidden = !inView.length
+      box.style.top = `${inView[0] / rows.length * 100}%`
+      box.style.height = `${(inView.at(-1) - inView[0] + 1) / rows.length * 100}%`
     })
   }
-})()
+  if (map) {
+    map.hidden = false
+    const go = (event) => {
+      const { top, height } = area.getBoundingClientRect()
+      const at = Math.max(0, Math.floor((event.clientY - top) / height * rows.length))
+      const visible = rows.filter(({ el }, i) => el.offsetParent && i >= at)
+      visible[0]?.el.scrollIntoView({ block: 'start' })
+    }
+    area.addEventListener('pointerdown', (event) => { area.setPointerCapture(event.pointerId); go(event) })
+    area.addEventListener('pointermove', (event) => { if (area.hasPointerCapture(event.pointerId)) go(event) })
+    addEventListener('scroll', frame, { passive: true })
+    addEventListener('resize', frame)
+  }
+
+  // On a narrow screen the controls start folded under *Ansicht*; on a wide one they are always open.
+  const narrow = matchMedia('(max-width: 40rem)')
+  const fit = () => { $('[data-syn-view]').open = !narrow.matches }
+  fit()
+  narrow.addEventListener('change', fit)
+
+  // The row number is a link to its segment; clicking it copies that link, too.
+  synopsis.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-syn-link]')
+    if (!link) return
+    navigator.clipboard?.writeText(link.href).then(() => {
+      link.classList.add('copied')
+      setTimeout(() => link.classList.remove('copied'), 1200)
+    }, () => {})
+  })
+
+  // What was chosen is kept across poems; which witnesses are shown belongs to the poem.
+  const { get, set } = previewStore
+  const lists = [[cats, 'synCat', 'syn-cats', ' '], [steps, 'synIgnore', 'syn-steps', '|']]
+  for (const [boxes, key, name, by] of lists) {
+    const kept = get(name)?.split(by)
+    if (kept) for (const c of boxes) c.checked = kept.includes(c.dataset[key])
+  }
+  const save = () => {
+    for (const [boxes, key, name, by] of lists) set(name, boxes.filter((c) => c.checked).map((c) => c.dataset[key]).join(by))
+    if (model) set('syn-model', model.checked ? 'on' : 'off')
+  }
+  if (model) model.checked = get('syn-model') !== 'off'
+
+  // Every other control writes one attribute, and the stylesheet reacts.
+  const others = $$('[data-syn]', synopsis), name = (c) => `syn-${c.dataset.syn === 'colour' ? 'colouring' : c.dataset.syn}`
+  const apply = (c) => {
+    if (c.type === 'checkbox') synopsis.toggleAttribute(`data-${c.dataset.syn}`, c.checked)
+    else synopsis.dataset[c.dataset.syn] = c.value
+  }
+  for (const c of others) {
+    const value = get(name(c))
+    if (value && c.type === 'checkbox') c.checked = value === 'on'
+    // Against a column belongs to the poem: column 2 is another witness in the next.
+    else if (value && !/^w/.test(value) && [...c.options].some((o) => o.value === value)) c.value = value
+    apply(c)
+    c.addEventListener('change', () => { apply(c); set(name(c), c.type === 'checkbox' ? (c.checked ? 'on' : 'off') : c.value); refresh() })
+  }
+  const update = () => { refresh(); save() }
+  for (const c of [...cats, ...steps, ...columns, ...model ? [model] : []]) c.addEventListener('change', update)
+
+  // All, none, or as the page came: the boxes of the button's row, but for steps not in view.
+  for (const button of $$('[data-syn-preset]', synopsis)) button.addEventListener('click', () => {
+    const how = button.dataset.synPreset
+    for (const c of $$('input', button.closest('.syn-row'))) {
+      if (!c.closest('[data-off]')) c.checked = how === 'all' || (how === 'default' && c.defaultChecked)
+    }
+    update()
+  })
+  refresh()
+}

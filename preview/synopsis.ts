@@ -190,7 +190,7 @@ function synopsisControls(synopsis: Synopsis): string {
  */
 function readingRegister(groups: Group[]): string {
   if (!groups.length) return ''
-  const places = groups.reduce((n, group) => n + group.places.length, 0)
+  const places = groups.reduce((n, group) => n + group.count, 0)
   // Without the model's types its sets are open again: that fold must be there to take them.
   const machine = groups.some((g) => g.by === 'model')
   const sections = CATEGORIES.map((c) => [c, groups.filter((g) => g.category === c)] as const)
@@ -200,8 +200,8 @@ function readingRegister(groups: Group[]): string {
       form ? `<b>${esc(form)}</b>` : '<i>fehlt</i>').join(' <span class="sep">|</span> ')
     const where = group.places.slice(0, 12).map((n) =>
       `<a href="#seg-${n}">${n}</a>`).join(' ')
-    return `<li data-cat="${group.category}"${group.step ? ` data-step="${group.step}"` : ''}${group.by === 'model' ? ' data-by="model"' : ''} data-n="${group.places.length}">${forms}
-        <span class="count">×${group.places.length}</span>
+    return `<li data-cat="${group.category}"${group.step ? ` data-step="${group.step}"` : ''}${group.by === 'model' ? ' data-by="model"' : ''} data-n="${group.count}">${forms}
+        <span class="count">×${group.count}</span>
         <span class="places">${where}${group.places.length > 12 ? ' …' : ''}</span>
       </li>`
   }
@@ -346,8 +346,8 @@ function corpusRegister(synopses: Synopsis[]): string {
     for (const g of s.groups) {
       const key = `${g.category}${[...g.forms].sort().join('')}`
       const set = sets.get(key) ?? { forms: g.forms, category: g.category, places: 0, poems: [] }
-      set.places += g.places.length
-      set.poems.push([s.id, g.places[0]])
+      set.places += g.count
+      if (set.poems.at(-1)?.[0] !== s.id) set.poems.push([s.id, g.places[0]])
       sets.set(key, set)
     }
   }
@@ -394,21 +394,22 @@ function marked(text: string, entry?: Entry): string {
   return parts.map(({ text: part, differs }) => differs ? `<b>${esc(part)}</b>` : esc(part)).join('')
 }
 
+/** Sigla, each with its column, so that a hidden witness goes from the apparatus too. */
+const named = (sigla: string[], column: Map<string, number>) =>
+  sigla.map((s) => `<i data-w="${column.get(s)}">${esc(s)}</i>`).join(' ')
+
 /**
- * One place as a printed apparatus gives it: the lemma — the reading of the
- * earliest print in the row, since the document lists the witnesses in the
- * prints' order — then each reading that departs from it, with its sigla:
- * `vertrawe A ] vertraue B C; glaube nicht F42A`.
+ * One place as a printed apparatus gives it: the lemma — the first witness's in
+ * the document's order, the edition's own prints before the single ones — then
+ * each reading that departs from it, with its sigla: `vertrawe A ] vertraue B C;
+ * glaube nicht F42A`. Each carries the sign after it, which the script resets
+ * for the witnesses shown.
  */
-function lemmatised(e: Entry): string {
-  const forms = new Map<string, string[]>()
-  for (const [siglum, text] of Object.entries(e.readings)) {
-    forms.set(text.trim(), [...(forms.get(text.trim()) ?? []), siglum])
-  }
-  const reading = ([form, sigla]: [string, string[]], lemma = false) =>
-    `<span class="rdg${lemma ? ' lem' : ''}">${form ? esc(form) : '<em>fehlt</em>'} <i>${sigla.map(esc).join(' ')}</i></span>`
-  const [lemma, ...rest] = forms
-  return `${reading(lemma, true)} <span class="sep">]</span> ${rest.map((r) => reading(r)).join('<span class="sep">;</span> ')}`
+function lemmatised(e: Entry, column: Map<string, number>): string {
+  const readings = Object.entries(e.readings).map(([siglum, text]) => [siglum, text.trim()])
+  return [...new Set(readings.map(([, text]) => text))].map((form, i, forms) =>
+    `<span class="rdg${i ? '' : ' lem'}">${form ? esc(form) : '<em>fehlt</em>'} ${named(readings.filter(([, text]) => text === form).map(([siglum]) => siglum), column)}` +
+    `<span class="sep">${i === 0 ? ' ]' : i < forms.length - 1 ? ';' : ''}</span></span>`).join(' ')
 }
 
 /** The source line ids a row holds, all witnesses', for its number's title. */
@@ -473,21 +474,13 @@ export function synopsisPage(synopsis: Synopsis): string {
   const entries = new Map(segments.flatMap((s) => s.apparatus.map((e) => [e.group, e])))
   const column = new Map(witnesses.map((w, i) => [w.siglum, i + 1]))
 
-  // Rows in a row a witness has no text in: one band, labelled where it starts.
-  const run = (i: number, siglum: string) => {
-    let n = i
-    while (segments[n + 1]?.missing.includes(siglum) && segments[n + 1].unit === segments[i].unit) n++
-    return n - i + 1
-  }
-  const cell = (segment: Segment, witness: Witness, at: number): string => {
+  const cell = (segment: Segment, witness: Witness, at: number, next?: Segment): string => {
     const { siglum } = witness
     const w = ` data-w="${at}"`
-    const i = segments.indexOf(segment)
-    if (segment.missing.includes(siglum)) {
-      const cont = i > 0 && segments[i - 1].missing.includes(siglum) && segments[i - 1].unit === segment.unit
-      const more = i + 1 < segments.length && segments[i + 1].missing.includes(siglum) && segments[i + 1].unit === segment.unit
-      const n = cont ? 0 : run(i, siglum)
-      return `<td class="gap${cont ? ' cont' : ''}${more ? ' more' : ''}"${w} title="fehlt in ${esc(siglum)}">` +
+    // Rows on end without text are one band, labelled where it starts.
+    const n = segment.gaps[siglum]
+    if (n !== undefined) {
+      return `<td class="gap${n ? '' : ' cont'}${next?.gaps[siglum] === 0 ? ' more' : ''}"${w} title="fehlt in ${esc(siglum)}">` +
         `${n ? `<span class="gap-label">fehlt${n > 1 ? ` · ${n} Zeilen` : ''}</span>` : ''}</td>`
     }
     const copied = segment.copy[siglum]
@@ -513,29 +506,23 @@ export function synopsisPage(synopsis: Synopsis): string {
   /** A segment's places in a column of their own, beside its row: one compact line each. */
   const apparatus = (segment: Segment): string => {
     if (!segment.apparatus.length && !segment.line) return '<td class="app"></td>'
-    const at = (sigla: string[]) => sigla.map((s) => column.get(s)).join(' ')
     // A run of such rows is said once, at its first; the others still count.
-    const i = segments.indexOf(segment)
-    const cont = Boolean(segment.line) && i > 0 && segments[i - 1].line === segment.line && segments[i - 1].unit === segment.unit &&
-      segments[i - 1].missing.join() === segment.missing.join()
-    let n = 1
-    while (segment.line && !cont && segments[i + n]?.line === segment.line && segments[i + n].unit === segment.unit &&
-      segments[i + n].missing.join() === segment.missing.join()) n++
-    const line = segment.line ? `<li data-cat="${segment.line}" data-missing="${at(segment.missing)}" data-present="${at(Object.keys(segment.cells))}"${cont ? ' class="cont"' : ''}>
-            ${n > 1 ? `${n} ganze Zeilen (${segment.n}–${segment.n + n - 1})` : 'Ganze Zeile'}: fehlt in ${segment.missing.map(esc).join(' ')}
+    const { line: whole, lines: n, missing } = segment
+    const line = whole ? `<li data-cat="${whole}" data-apart="${linePairs(segment, column).join(' ')}"${n ? '' : ' class="cont"'}>
+            ${n > 1 ? `${n} ganze Zeilen (${segment.n}–${segment.n + n - 1})` : 'Ganze Zeile'}: fehlt in ${named(missing, column)}
           </li>` : ''
     const items = line + segment.apparatus.map((e) => `<li data-group="${esc(e.group)}" ${placeAttrs(e)} data-apart="${apartPairs(e, column).join(' ')}">
-            ${lemmatised(e)}${e.relation ? relationLabel(e.relation) : ''}
+            ${lemmatised(e, column)}${e.relation ? relationLabel(e.relation) : ''}
           </li>`).join('')
     return `<td class="app"><ul class="app-list">${items}</ul></td>`
   }
 
-  const row = (segment: Segment): string => {
+  const row = (segment: Segment, i: number, all: Segment[]): string => {
     const classes = [segment.head && 'is-head', !segment.differs && 'quiet'].filter(Boolean).join(' ')
     return `<tr id="seg-${segment.n}"${classes ? ` class="${classes}"` : ''}>
-        <td class="num"${marks(segment) ? ` title="${esc(marks(segment))}"` : ''}><a
+        <td class="num"${segment.missing.length ? ` data-only="${esc(Object.keys(segment.cells).join(', '))}"` : ''}${marks(segment) ? ` title="${esc(marks(segment))}"` : ''}><a
           href="#seg-${segment.n}" data-syn-link>${segment.n}</a>${rowMarks(segment)}</td>
-        ${witnesses.map((w, i) => cell(segment, w, i + 1)).join('')}
+        ${witnesses.map((w, at) => cell(segment, w, at + 1, all[i + 1])).join('')}
         ${apparatus(segment)}
       </tr>`
   }
@@ -551,8 +538,14 @@ export function synopsisPage(synopsis: Synopsis): string {
       </tbody>`).join('')
     : `<tbody>${segments.map(row).join('')}</tbody>`
 
-  // Stacked on a phone, each cell names its witness.
-  const sigla = `<style>${witnesses.map((w, i) => `.synopsis [data-w="${i + 1}"]{--siglum:${JSON.stringify(w.siglum)}}`).join('')}</style>`
+  // What the stylesheet cannot say for any number of witnesses: a column's name, for the phone's
+  // stacked cells; that it is hidden; and what the *gegen* colouring marks (`--on`), its head and its key.
+  const perColumn = `<style>${witnesses.map(({ siglum }, i) => {
+    const [w, against] = [`[data-w="${i + 1}"]`, `[data-colour="w${i + 1}"]`]
+    return `.synopsis ${w}{--siglum:${JSON.stringify(siglum)}}[data-hide~="${i + 1}"] ${w}{display:none}` +
+      `${against} tr:not(:has(>td.gap${w})) .var:not([data-alike~="${i + 1}"]),${against} thead ${w}{--on:1}` +
+      `${against} .syn-keys[data-for="w${i + 1}"]{display:contents}`
+  }).join('')}</style>`
   return corpusPage('', `${title === id ? id : `${id} · ${title}`} · Varianten`, `
     ${summaryLine(synopsis)}
     <div data-synopsis data-colour="type">
@@ -575,7 +568,7 @@ export function synopsisPage(synopsis: Synopsis): string {
       ${pairMatrix(witnesses, segments)}
     </div>
     ${sourceLine(synopsis)}`,
-    { styles: `<link rel="stylesheet" href="assets/synopsis.css">${PALETTE}${sigla}`,
+    { styles: `<link rel="stylesheet" href="assets/synopsis.css">${PALETTE}${perColumn}`,
       script: '<script src="assets/store.js"></script><script src="assets/synopsis.js"></script>' })
 }
 
