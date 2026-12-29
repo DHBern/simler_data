@@ -80,7 +80,7 @@ export interface Entry {
   /** The document's classification: a person's, or the rules' or a model's (`by`). */
   relation?: Relation
   category: Category
-  /** How far it is settled: what the *nach Stand* colouring shows. */
+  /** How far it is settled: what the underline shows. */
   state: 'significant' | 'confirmed' | 'proposed' | 'open'
   /** The cascade step that settles it; none for a model's type, an omission or an open place. */
   step?: Step
@@ -152,7 +152,6 @@ export interface Witness {
 
 /** Where the alignment came from, as the page reports it under the table. */
 export interface Provenance {
-  created: string
   updated: string
   algorithm: string
   /** The tool that aligned it, with its version (`meta.aligned_by`); '' for LERA's */
@@ -523,7 +522,7 @@ function readSegment(doc: any, raw: any, index: number, sigla: string[],
  * An alignment document, read as the synopsis pages show it; `measured` is what
  * `estimate.py` recorded per row id: the editor's doubts, the probable typos.
  */
-function readDocument(id: string, doc: any, { lines, stanzas }: Pick<Synopsis, 'lines' | 'stanzas'>, measured: Measured): Synopsis {
+function readDocument(id: string, doc: any, { lines, stanzas }: Pick<Synopsis, 'lines' | 'stanzas'>, measured: Measured, head = ''): Synopsis {
   const doubts = measured.doubts ?? {}
   const sigla: string[] = doc.witnesses.map((w: any) => w.siglum)
   const tokens = Object.fromEntries(doc.witnesses.map((w: any) => [w.siglum, w.tokens]))
@@ -543,7 +542,7 @@ function readDocument(id: string, doc: any, { lines, stanzas }: Pick<Synopsis, '
 
   return {
     id,
-    title: units[0]?.title || id,
+    title: units[0]?.title || head || id,
     witnesses: doc.witnesses.map((w: any) => ({ siglum: w.siglum, href: href(w.source) })),
     segments,
     units,
@@ -555,7 +554,6 @@ function readDocument(id: string, doc: any, { lines, stanzas }: Pick<Synopsis, '
     lines,
     stanzas,
     provenance: {
-      created: day(doc.meta?.created_at ?? ''),
       updated: day(doc.meta?.updated_at ?? ''),
       algorithm: by ? [by.algorithm, by.normalizer].filter(Boolean).join(', ') : doc.meta?.align_algorithm ?? '',
       tool: by ? `${by.tool === 'textalign' ? 'TextAlign' : by.tool} ${by.version ?? ''}`.trim() : '',
@@ -576,9 +574,10 @@ interface Measured {
 /**
  * Every alignment in `dir`, by poem id. A directory that is not there is not an
  * error: the preview is built from the TEI alone until someone aligns a poem.
- * Nor is a missing `estimate`: the rows are then simply not marked.
+ * Nor is a missing `estimate`: the rows are then simply not marked. `heads` titles the
+ * poems whose document marks no heading, which only LERA's exports do.
  */
-export async function loadSynopses(dir: string, imports = '', estimate = ''): Promise<Synopsis[]> {
+export async function loadSynopses(dir: string, imports = '', estimate = '', heads = new Map<string, string>()): Promise<Synopsis[]> {
   let names: string[]
   try {
     names = (await readdir(dir)).filter((name) => name.endsWith('.json'))
@@ -602,7 +601,7 @@ export async function loadSynopses(dir: string, imports = '', estimate = ''): Pr
     if (data.format !== 'alignment-json') {
       throw new Error(`${name} is not Alignment JSON; regenerate it: python alignment/pipeline.py`)
     }
-    synopses.push(readDocument(id, data, lines, measured[id] ?? {}))
+    synopses.push(readDocument(id, data, lines, measured[id] ?? {}, heads.get(id)))
   }
   return synopses
 }

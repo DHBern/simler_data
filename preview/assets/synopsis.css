@@ -136,8 +136,8 @@
 
 /* ── The reading options ──────────────────────────────────────────────────── */
 
-/* Three rows — what counts, how it is compared, how it is shown — each led by
-   a label in one column, and the legend of the colouring right under them. */
+/* What is shown, then how it is compared and coloured: rows led by a label in
+   one column, and the legend under them. */
 .syn-bar {
   display: grid;
   gap: 0.5rem;
@@ -214,6 +214,7 @@
 
 /* A row a link points at. */
 .synopsis tbody tr { scroll-margin-top: 4rem; }
+[data-units] .synopsis tbody tr { scroll-margin-top: 5.8rem; } /* and clear of the band */
 .synopsis tbody tr:target { background-color: rgb(var(--c-accent) / 0.12); }
 
 /* A band whose poem the filter has emptied has nothing left to head. */
@@ -297,9 +298,8 @@
 .tei-l { scroll-margin-top: 5rem; }
 .tei-l:target { background-color: rgb(var(--c-accent) / 0.16); }
 
-/* Coloured by how many witnesses part (the default), by type, by how far the
-   classification is settled, by kind of change, or against one witness. The
-   legend's swatches are `.var` too, so one rule colours both. */
+/* Coloured by type (the default), by how many witnesses part, by kind of
+   change, or against one witness. The legend's swatches are `.var` too, so one rule colours both. */
 [data-colour='change'] .var b { background-color: rgb(var(--c-accent) / 0.3); }
 [data-colour='change'] .var[data-change='om'] b { background-color: rgb(var(--c-gap) / 0.35); }
 [data-colour='change'] .var[data-change='om'] { background-color: rgb(var(--c-gap) / 0.08); }
@@ -315,7 +315,6 @@
 .syn-stack { display: flex; flex-direction: column; gap: 1px; width: 6rem; }
 .syn-strip { display: flex; align-items: center; gap: 0.3rem; }
 .syn-strip svg { display: block; flex: 1; min-width: 0; height: 3px; background: rgb(var(--c-muted) / 0.08); }
-.syn-glance .syn-stack { width: 13rem; gap: 2px; }
 .syn-glance .syn-strip svg { height: 9px; }
 .syn-strip b { width: 2.2rem; font: 600 0.6rem/9px var(--f-ui); color: rgb(var(--c-muted)); text-align: right; }
 .syn-strip .l0, .syn-map .l0 { fill: rgb(var(--c-muted) / 0.6); }
@@ -365,6 +364,8 @@
 }
 .syn-poems td { vertical-align: middle; }
 .syn-poems .file { white-space: nowrap; }
+/* A heading can run to a paragraph: two lines, the whole of it in its title. */
+.syn-poems td:first-child a { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 
 /* Witness against witness, shaded by how far apart. */
 .syn-pairs { margin-top: 1rem; font-family: var(--f-ui); font-size: 0.8rem; }

@@ -56,11 +56,14 @@ const ABOUT: Record<string, string> = {
 /** `heads`: a heading per poem, as the import found it (`alignment/import/index.csv`). */
 export function transmissionPage(docs: PreviewDoc[], synopses: Synopsis[], heads = new Map<string, string>()): string {
   const poems = transmission(docs)
-  const titles = new Map(synopses.map((s) => [s.id, s.title]))
-  const data = poems.map(({ id, at, sigla, pos }) => ({
-    id, at, sigla, pos, title: [heads.get(id), titles.get(id)].find((t) => t && t !== id) ?? '',
-    href: titles.has(id) ? synopsisHref(id) : at[LANES.find((l) => at[l])!], aligned: titles.has(id),
-  }))
+  // A poem aligned in parts (`n64.1`, `n64.2`) leads to the first of them.
+  const synopsis = new Map(poems.map(({ id }) => [id,
+    synopses.find((s) => s.id === id) ?? synopses.find((s) => /^n\d+/.exec(s.id)?.[0] === id)]))
+  const data = poems.map(({ id, at, sigla, pos }) => {
+    const s = synopsis.get(id)
+    return { id, at, sigla, pos, title: heads.get(id) || (s && s.title !== s.id ? s.title : ''),
+      href: s ? synopsisHref(s.id) : at[LANES.find((l) => at[l])!], aligned: Boolean(s) }
+  })
   const counts = LANES.map((l) => `${NAMES[l] ?? l} ${poems.filter((p) => p.at[l]).length}`).join(' · ')
   const groups = new Map<string, typeof data>()
   poems.forEach((p, i) => groups.set(p.key, [...groups.get(p.key) ?? [], data[i]]))

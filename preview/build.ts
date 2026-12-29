@@ -278,7 +278,9 @@ async function main() {
 
   if (records) await mkdir(join(out, 'records'), { recursive: true })
 
-  const synopses = await loadSynopses(ALIGNMENTS, LINES, ESTIMATE)
+  const [cols = [], ...poems] = parseCsv(await readFile(INDEX, 'utf8').catch(() => ''))
+  const heads = new Map(poems.map((row) => [row[cols.indexOf('id')], row[cols.indexOf('head')]]))
+  const synopses = await loadSynopses(ALIGNMENTS, LINES, ESTIMATE, heads)
   const aligned = synopses.map((synopsis) => synopsis.id)
 
   const docs: PreviewDoc[] = []
@@ -309,8 +311,6 @@ async function main() {
   await writeFile(join(out, 'source.html'), sourcePage(blob))
   await writeFile(join(out, 'search.html'), searchPage(docs))
   await writeFile(join(out, 'varianten.html'), synopsesPage(synopses))
-  const [cols = [], ...poems] = parseCsv(await readFile(INDEX, 'utf8').catch(() => ''))
-  const heads = new Map(poems.map((row) => [row[cols.indexOf('id')], row[cols.indexOf('head')]]))
   await writeFile(join(out, 'gedichte.html'), transmissionPage(docs, synopses, heads))
   for (const synopsis of synopses) {
     await writeFile(join(out, synopsisHref(synopsis.id)), synopsisPage(synopsis))

@@ -106,6 +106,17 @@ test('a poem is read once, with its title, witnesses and variants', async () => 
   assert.equal(synopsis.variants, 2) // one wording, one spelling
 })
 
+test('a poem whose document marks no heading is titled by the import, else by its id', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'heads-'))
+  const plain = alignment(SOURCES('A', 'B'), [{ cells: { A: ['a'], B: ['b'] } }])
+  for (const id of ['n25', 'n26']) await writeFile(join(dir, `${id}.json`), JSON.stringify(plain), 'utf8')
+  await writeFile(join(dir, 'n69.json'), JSON.stringify(EXPORT), 'utf8')
+  const synopses = await loadSynopses(dir, '', '', new Map([['n25', 'Abendgeſang.'], ['n69', 'LXXV.']]))
+  assert.deepEqual(synopses.map((s) => s.title), ['Abendgeſang.', 'n26', 'Liebgedicht'])
+  assert.match(synopsisPage(synopses[0]), /<title>n25 · Abendgeſang\. · Varianten/)
+  assert.match(synopsisPage(synopses[1]), /<title>n26 · Varianten/)
+})
+
 test('words that vary keep the id that pairs them across witnesses', async () => {
   const [synopsis] = await load()
   const cells = synopsis.segments[1].cells
@@ -542,6 +553,14 @@ test('additions and deletions follow the prints, by the default ones where they 
     { cells: { A: ['drei', ''], B: ['drei', ''], C: ['drei', ''], F42A: ['drei', 'alt'] } },
   ])
   assert.deepEqual(synopsis.segments.map((s) => s.apparatus[0].category), ['deleted', 'added', 'deleted'])
+})
+
+test('an early single print counts by its year, not as the latest', async () => {
+  const synopsis = await synopsisOf(SOURCES('A', 'B', 'C', 'E42A'), [
+    { cells: { A: ['eins', ''], B: ['eins', ''], C: ['eins', ''], E42A: ['eins', 'alt'] } },
+    { cells: { A: ['eins', 'neu'], B: ['eins', 'neu'], C: ['eins', 'neu'], E42A: ['eins', ''] } },
+  ])
+  assert.deepEqual(synopsis.segments.map((s) => s.apparatus[0].category), ['deleted', 'added'])
 })
 
 test('a witness without text in a row makes it a whole line more or less, and only the default prints start shown', async () => {

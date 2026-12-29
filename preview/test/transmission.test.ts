@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { createContext, runInContext } from 'node:vm'
 
+import type { Synopsis } from '../alignments'
 import type { PreviewDoc } from '../page'
 import { transmission, transmissionPage } from '../transmission'
 
@@ -43,6 +44,13 @@ test('the page carries the poems as data, the controls, and the combinations wit
   assert.match(page, /<a href="C_1663_Teil-1\.html#n7_1" title="n7 · Uber die Sonnenblum\. — C, EN58A">n7<\/a>/) // no synopsis: its first place
   const [, n7] = JSON.parse(/id="trm-data">(.*?)<\/script>/s.exec(page)![1])
   assert.deepEqual([n7.title, n7.pos, n7.aligned], ['Uber die Sonnenblum.', { C: 1 }, false])
+})
+
+test('a poem leads to its synopsis, one aligned in parts to the first of them', () => {
+  const synopses = [{ id: 'n2', title: 'n2' }, { id: 'n2.a', title: 'Teil' }, { id: 'n7.1', title: 'Erster Teil' }, { id: 'n7.2', title: 'n7.2' }]
+  const [n2, n7] = JSON.parse(/id="trm-data">(.*?)<\/script>/s.exec(transmissionPage(docs, synopses as Synopsis[]))![1])
+  assert.deepEqual([n2.href, n2.title, n2.aligned], ['varianten-n2.html', '', true])
+  assert.deepEqual([n7.href, n7.title, n7.aligned], ['varianten-n7.1.html', 'Erster Teil', true])
 })
 
 test('a poem that left its order is marked, with how far it moved; the others stay on their rows', () => {

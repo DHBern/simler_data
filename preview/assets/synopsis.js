@@ -1,7 +1,7 @@
 /**
  * The synopsis pages: what the reader can choose, and the keys; the overview's sort.
  *
- * A classic script, loaded only by `varianten-*.html`; `previewStore.js` comes first and
+ * A classic script, loaded only by `varianten-*.html`; `store.js` comes first and
  * holds the one thing this shares with `preview.js`.
  */
 (function () {
@@ -227,7 +227,15 @@
       counter.textContent = !total ? '' : '(' + (at ? at + ' von ' : '') + total + ')'
     }
 
+    // A bundle's bands span the columns shown: one more would take width from the text.
+    var bands = all('.synopsis tr.unit th')
+    var spanned = function () {
+      var n = 1 + shownColumns().length + (synopsis.hasAttribute('data-apparatus') ? 1 : 0)
+      bands.forEach(function (th) { th.colSpan = n })
+    }
+
     var changed = function () {
+      spanned()
       tally(0, differing().length)
       frame()
     }
@@ -244,7 +252,8 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.metaKey || event.ctrlKey || event.altKey) return
-      if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return
+      // A box keeps the focus once clicked, but takes no letters.
+      if (document.activeElement.matches('select, textarea, input:not([type="checkbox"])')) return
       if (event.key === 'n') step(1)
       else if (event.key === 'p') step(-1)
     })
@@ -300,6 +309,7 @@
       })
     })
     refresh()
+    spanned()
     tally(0, differing().length)
   }
 

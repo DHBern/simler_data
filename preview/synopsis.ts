@@ -13,7 +13,6 @@ export const synopsisHref = (id: string): string => `varianten-${encodeURICompon
 
 /** The categories as the reader sees them: a name, and what it holds. */
 const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c, [SETTINGS.categories[c].label, SETTINGS.categories[c].title]])) as Record<Category, [string, string]>
-/** What *sachlich* leaves out. */
 /**
  * A colour per category, from `categories.json` (Tableau 10, chosen by meaning):
  * the marks, the chips, the mix bars. `--hue` is an `r g b` triplet, as the tokens are.
@@ -38,7 +37,7 @@ const TYPE_LABELS: Record<string, string> = {
   lexical: 'Wortlaut', transposition: 'Umstellung', repetition: 'Wiederholung', uncertain: 'unsicher', other: 'sonstige',
 }
 
-/** The cascade's steps as *Vergleich ohne* offers them, in reading order: a name, and what it leaves out. */
+/** The cascade's steps as *Gleich trotz* offers them, in reading order: a name, and what it leaves out. */
 const STEP_LABELS: Record<Step, [string, string]> = {
   punctuation: ['Interpunktion', 'Virgel, Komma, Punkt …, auch gegen nichts'],
   case: ['Groß/klein', 'Wer / wer'],
@@ -542,7 +541,7 @@ export function synopsisPage(synopsis: Synopsis): string {
 
   // Stacked on a phone, each cell names its witness.
   const sigla = `<style>${witnesses.map((w, i) => `.synopsis [data-w="${i + 1}"]{--siglum:${JSON.stringify(w.siglum)}}`).join('')}</style>`
-  return corpusPage('', `${title} · Varianten`, `
+  return corpusPage('', `${title === id ? id : `${id} · ${title}`} · Varianten`, `
     ${summaryLine(synopsis)}
     <div data-synopsis data-colour="type">
       ${synopsisControls(synopsis)}
@@ -575,7 +574,7 @@ export function synopsesPage(synopses: Synopsis[]): string {
     // What the sort reads: every count, by its name.
     const keys = CATEGORIES.map((c) => ` data-${c}="${counts.get(c) ?? 0}"`).join('')
     return `<tr data-variants="${s.variants}" data-doubtful="${s.doubtful}" data-segments="${s.segments.length}"${keys}>
-          <td><a href="${esc(synopsisHref(s.id))}">${esc(s.title)}</a></td>
+          <td><a href="${esc(synopsisHref(s.id))}" title="${esc(s.title)}">${esc(s.title)}</a></td>
           <td class="file">${esc(s.id)}</td>
           <td>${basisTag(s.provenance)}${s.provenance.checked ? ' <b class="basis" data-basis="person">geprüft</b>' : ''}</td>
           <td>${s.witnesses.map((w) => esc(w.siglum)).join(', ')}</td>
