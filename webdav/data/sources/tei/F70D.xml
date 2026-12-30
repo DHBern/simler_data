@@ -7,8 +7,9 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title type="main">Ehren- und Wunsch-Gesang, als von ihr ehrsam Weisheit Herrn Burgermeister Johann Conrad Grebel, auch anderen ... Herren, geist- und weltlichen Standes loblicher Stadt Zürich das von Natur warme Bader-Bad im 1670. Heil-Jahr gebraucht ward</title>
-            <title type="sub">in bekannter Gesang-Weise: so wünsch ich ihr ein gute Nacht tc</title>
+            <title type="main">Ehren- und  Wunſch-geſang/</title>
+            <title type="sub">Als von Jhr Ehrsam Weißheit/ Herꝛn Burgermeiſter Johann Conrad Grebel/ Auch anderen anſehenlichen Herꝛen/, Geiſt- und Weltlichen Standes/ Loblicher Stadt Zu&#x364;rich/ Das von Natur warme Bader-bad/ im 1670. Heil-jahr gebraucht ward
+               Jn bekannter Geſang-weiſe: So wu&#x364;nſch ich jhr ein gute Nacht/ ꝛc</title> 
          </titleStmt>
          <publicationStmt>
             <p/>
@@ -60,6 +61,7 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- NW: Die Nummer des Gedichts konnte ich nicht finden? -->
    <text>
       <body>
          <div xml:id="F70D" type="poem">
@@ -88,10 +90,9 @@
             <lb/>
             Jn bekannter Geſang-weiſe:
             <lb/>
-            So wu&#x364;nſch ich jhr ein gute Nacht/ ꝛc.
-            <lb/>
+            So wu&#x364;nſch ich jhr ein gute Nacht/ ꝛc.<lb/>
+               <milestone unit="section" rendition="#hr"/><lb/>
             Gedruckt im Jahr 1670.</head>
-            <lb/>
             
             <pb facs="11026721"/>
             

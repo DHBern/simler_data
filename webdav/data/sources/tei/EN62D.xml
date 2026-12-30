@@ -8,7 +8,7 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title type="main">Hohe Ehrentitel der Dreyen Haubtständen</title>
+            <title type="main">Hohe Ehrentitel der Dreÿen Haubtſta&#x364;nden im Wahren Chriſtenthum.</title>
          </titleStmt>
          <publicationStmt>
             <p/>
@@ -47,7 +47,10 @@
             <head rendition="#c">Hohe Ehrentitel der Dreÿen Haubtſta&#x364;nden im Wahren Chriſtenthum.</head>
             <!-- TODO HiWi: drei Bildfelder, hier je ein div. Die Zeilen der ersten Bibelstelle (Psalm LXXXII, Prov. XXXIII) stehen im Export in falscher Reihenfolge; Einzuege unregelmaessig, nicht kodiert. -->
             <lb/>
-            
+            <milestone unit="section" rendition="#hr"/>
+            <figure/><lb/>
+            <milestone unit="section" rendition="#hr"/><lb/>
+            <cb type="start"/>
             <div>
             <head rendition="#c">Oberkeiten ſind Go&#x364;tter.</head>
             <lb/>
@@ -62,22 +65,23 @@
             </lg>
             <lb/>
             
-            <note place="foot" type="bibl" rendition="#aq">Pſalm LXXXII.6.7.
+               <note place="foot" type="bibl" rendition="#aq">Pſalm LXXXII.6.7.
             <lb/>
-            die ſind beÿde dem <hi rendition="#g">HERREN</hi> ein grewel.
-            <lb/>
-            Wer den gottloſen gerecht ſpricht, und den gerechten verdamt:
-            <lb/>
-            Prov XXXIII.8.
-            <lb/>
-            wie die menſchen, und wie einer auſs den tÿrannen fallen.
-            <lb/>
-            Kinder des Ho&#x364;chſten: Aber ihr werdet dennoch ſterben
-            <lb/>
-            Jch hab wol geſagt: Jhr ſeÿt go&#x364;tter, und ihr allſeÿt</note>
+               Jch hab wol geſagt: Jhr ſeÿt go&#x364;tter, und ihr allſeÿt
+               <lb/>
+               Kinder des Ho&#x364;chſten: Aber ihr werdet dennoch ſterben
+               <lb/>
+               wie die menſchen, und wie einer auſs den tÿrannen fallen.
+               <lb/>
+               Prov XXXIII.8.
+               <lb/>
+               Wer den gottloſen gerecht ſpricht, und den gerechten verdamt:
+               <lb/>
+               die ſind beÿde dem <hi rendition="#g">HERREN</hi> ein grewel.</note>
             <lb/>
             </div>
             
+            <cb/>
             <div>
             <head rendition="#c">Lehrer/ Engel.</head>
             <lb/>
@@ -110,6 +114,7 @@
             <lb/>
             </div>
             
+            <cb/>
             <div>
             <head rendition="#c">Die Gemein/ Glider Chriſti.</head>
             <lb/>
@@ -124,9 +129,9 @@
             </lg>
             <lb/>
             
-            <note place="foot" type="bibl"><hi rendition="#aq">1.Cor.III.16.17.18.19.
+            <note place="foot" type="bibl">1.Cor.III.16.17.18.19.
             <lb/>
-            Wüſſet ihr nicht, daſs ihr Gottes Tempel ſeÿt, und daß d</hi>er
+            Wüſſet ihr nicht, daſs ihr Gottes Tempel ſeÿt, und daß der
             <lb/>
             <hi rendition="#aq">Geiſt Gottes in eüch wohnet? So jemand den Tempel Gottes
             <lb/>
@@ -140,8 +145,10 @@
             <lb/>
             <hi rendition="#aq">tohrheit. etc.</hi></note>
             <lb/>
+               <cb type="end"/>
             
-            <p rendition="#aq">Ab der Burgerbibliothec verehr: A°. 1662 Johr.</p>
+            <closer rendition="#aq #right">Ab der Burgerbibliothec verehr: A°. 1662 Johr.
+            </closer>
             <lb/>
             </div>
             

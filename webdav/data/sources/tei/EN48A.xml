@@ -89,9 +89,11 @@
             <pb facs="17729194"/>
             <figure/>
             <cb type="start"/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Cantus.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Die dritte Zeit</l>
             <lb/>
             <l>Jn jedem Jahr/ Nicht minder zwar</l>
@@ -105,11 +107,14 @@
             <l>Die Sonn der Waag nicht weit.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Altus.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Die dritte Zeit</l>
             <lb/>
             <l>Jn jedem Jahr/ Nicht minder zwar</l>
@@ -123,11 +128,14 @@
             <l>Die Sonn der Waag nicht weit.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Tenor.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Die dritte Zeit</l>
             <lb/>
             <l>Jn jedem Jahr/ Nicht minder zwar</l>
@@ -141,11 +149,14 @@
             <l>Die Sonn der Waag nicht weit.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Baſis.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Die dritte Zeit</l>
             <lb/>
             <l>Jn jedem Jahr/ Nicht minder zwar</l>
@@ -159,6 +170,7 @@
             <l>Die Sonn der Waag nicht weit.</l>
             </lg>
             <lb/>
+            </div>
             <cb type="end"/>
             
             <milestone unit="section" rendition="#hr"/> 

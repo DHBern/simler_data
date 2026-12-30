@@ -92,9 +92,11 @@
             <lb/>
             
             <cb type="start"/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Cantus.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Der kürtzeſt tag vnd la&#x364;ngſte nacht</l>
             <lb/>
             <l>Den grawen Winter bringen:</l>
@@ -108,11 +110,14 @@
             <l>Sich ſchlieſſen allerdingen.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Altus.</head>
             <lb/>
+               <lg>
+                  <figure type="notatedMusic"/>
             <l>Der kürtzeſt tag vnd la&#x364;ngſte nacht</l>
             <lb/>
             <l>Den grawen Winter bringen:</l>
@@ -126,11 +131,14 @@
             <l>Sich ſchlieſſen allerdingen.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Tenor.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Der kürtzeſt tag vnd la&#x364;ngſte nacht</l>
             <lb/>
             <l>Den grawen Winter bringen:</l>
@@ -144,11 +152,14 @@
             <l>Sich ſchlieſſen allerdingen.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c">Baſis.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Der kürtzeſt tag vnd la&#x364;ngſte nacht</l>
             <lb/>
             <l>Den grawen Winter bringen:</l>
@@ -162,6 +173,7 @@
             <l>Sich ſchlieſſen allerdingen.</l>
             </lg>
             <lb/>
+            </div>
             <cb type="end"/>
             <milestone unit="section" rendition="#hr"/>
             

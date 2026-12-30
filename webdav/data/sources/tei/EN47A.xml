@@ -92,9 +92,11 @@
             <lb/>
             
             <cb type="start"/>
-            <lg>
+            <div>
             <head rendition="#aq #c #g #k">CANTUS.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Wiewol der zeiten ſcho&#x364;nſte Zeit</l>
             <lb/>
             <l>Vns abgenadet hat:/:</l>
@@ -112,11 +114,14 @@
             <l>Die Saaten/ fru&#x364;h vnd ſpaat.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c #g #k">TENOR.</head>
             <lb/>
+             <lg>
+                <figure type="notatedMusic"/>
             <l>Wiewol der zeiten ſcho&#x364;nſte Zeit</l>
             <lb/>
             <l>Vns abgenadet hat:/:</l>
@@ -134,11 +139,14 @@
             <l>Die Saaten/ fru&#x364;h vnd ſpaat.</l>
             </lg>
             <lb/>
+            </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c #g #k">ALTUS.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Wiewol der zeiten ſcho&#x364;nſte Zeit</l>
             <lb/>
             <l>Vns abgenadet hat<anchor xml:id="a1"/><unclear>: :</unclear><note type="annotation" targetEnd="a1"><p>Entweder fehlt in diesem Wiederholungszeichen die Virgel oder sie ist nicht mehr erkennbar.</p></note></l>
@@ -156,11 +164,14 @@
             <l>Die Saaten/ fru&#x364;h vnd ſpaat.</l>
             </lg>
             <lb/>
+           </div>
             
             <cb/>
-            <lg>
+            <div>
             <head rendition="#aq #c #g #k">BASIS.</head>
             <lb/>
+            <lg>
+               <figure type="notatedMusic"/>
             <l>Wiewol der zeiten ſcho&#x364;nſte Zeit</l>
             <lb/>
             <l>Vns abgenadet hat:/:</l>
@@ -178,6 +189,7 @@
             <l>Die Saaten/ fru&#x364;h vnd ſpaat.</l>
             </lg>
             <lb/>
+            </div>
             <cb type="end"/>
             
             <milestone unit="section" rendition="#hr"/> 
