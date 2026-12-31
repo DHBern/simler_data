@@ -162,7 +162,7 @@ def main():
     from textalign.llm import Progress
     use_utf8_stdio()  # early modern text, and `→`, on a Windows console
     if not endpoint():
-        sys.exit('Set GPUSTACK_URL and GPUSTACK_API_KEY, see alignment/workflow.md.')
+        sys.exit('Set GPUSTACK_URL and GPUSTACK_API_KEY, see alignment/README.md.')
 
     if args.models:
         import urllib.request

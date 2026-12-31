@@ -433,7 +433,7 @@ export function numberLines(html: string, poems: Set<string>): string {
 
 /* ── Alignment JSON ───────────────────────────────────────────────────────────
  *
- * The format both routes converge on (`alignment/decisions.md` §4). It records
+ * The format both routes converge on, TextAlign's or LERA's. It records
  * the alignment itself — witnesses with their tokens, segments with a column
  * per aligned place — and leaves the apparatus to be *derived*, which is what
  * lets an editor's own filters and regularisations decide what counts as a

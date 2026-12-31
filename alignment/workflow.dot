@@ -1,0 +1,84 @@
+// The alignment workflow as it stands (README.md). Render:
+//   dot -Tsvg alignment/workflow.dot -o alignment/workflow.svg
+// Machines align and propose, a person decides; everything up to the editor
+// re-runs whenever the TEI changes, and what a person corrected wins.
+digraph alignment_workflow {
+    rankdir=LR;
+    bgcolor="white";
+    fontname="Helvetica";
+    labelloc="t";
+    label=<<B><FONT POINT-SIZE="20">Aligning the Simler poems</FONT></B><BR/><BR/><FONT POINT-SIZE="11" COLOR="#555555">Machines align and propose, a person decides &#8212; and everything re-runs when the TEI changes.</FONT><BR/> >;
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.18,0.10", color="#9aa5b1", fillcolor="white"];
+    edge [fontname="Helvetica", fontsize=9, color="#5b6770", fontcolor="#5b6770", penwidth=1.5, arrowsize=0.8];
+    nodesep=0.35; ranksep=0.55; newrank=true;
+
+    // ---- 1. SOURCES ------------------------------------------------------
+    subgraph cluster_sources {
+        label=<<B>&#9312;&#160; SOURCES</B>>;
+        fontsize=13; style="rounded,filled"; color="#90a4ae"; fillcolor="#f4f6f7"; margin=14; penwidth=1.2;
+        tei [group=main, label=<<B>TEI transcriptions</B><BR/><FONT POINT-SIZE="9">A 1648 · B 1653 · C 1663 · D 1688<BR/>+ single prints  (WebDAV)</FONT>>,
+             shape=cylinder, fillcolor="#eceff1", color="#90a4ae"];
+    }
+
+    // ---- 2. ALIGN: automatic -------------------------------------------------
+    subgraph cluster_align {
+        label=<<B>&#9313;&#160; ALIGN</B><BR/><FONT POINT-SIZE="10">automatic: pipeline.py, one command</FONT>>;
+        fontsize=13; style="rounded,filled"; color="#2d6cdf"; fillcolor="#e9f1fd"; margin=14; penwidth=1.2;
+        import [group=main, label=<<B>import.xsl</B><BR/><FONT POINT-SIZE="9">clean text, one file<BR/>per poem and print</FONT>>, fillcolor="#d6e6fb", color="#2d6cdf"];
+        textalign [group=main, label=<<B>TextAlign</B><BR/><FONT POINT-SIZE="9">word alignment (Dekker)<BR/>spellings folded by rules</FONT>>, fillcolor="#d6e6fb", color="#2d6cdf"];
+        lera [label=<<B>LERA</B>&#160;&#160;<FONT POINT-SIZE="9">automatic too</FONT><BR/><FONT POINT-SIZE="9">but every row read by hand;<BR/>kept for divergent poems</FONT>>,
+              fillcolor="#f4f8fe", color="#2d6cdf", style="rounded,filled,dashed"];
+        documents [group=main, label=<<B>Alignment JSON</B><BR/><FONT POINT-SIZE="9">one document<BR/>per poem</FONT>>,
+                   shape=cylinder, fillcolor="#2d6cdf", color="#1f4fa8", fontcolor="white", penwidth=1.6];
+        import -> textalign [color="#2d6cdf"];
+        import -> lera [color="#2d6cdf", style=dashed];
+        textalign -> documents [color="#2d6cdf"];
+        lera -> documents [color="#2d6cdf", style=dashed];
+    }
+
+    // ---- 3. PROPOSE: a model ---------------------------------------------------
+    subgraph cluster_propose {
+        label=<<B>&#9314;&#160; PROPOSE</B><BR/><FONT POINT-SIZE="10">a model, its answers cached</FONT>>;
+        fontsize=13; labelloc="b"; style="rounded,filled"; color="#7e57c2"; fillcolor="#f3effa"; margin=14; penwidth=1.2;
+        classify [label=<<B>classify the variants</B><BR/><FONT POINT-SIZE="9">rules first, a model<BR/>for what they leave</FONT>>,
+                  fillcolor="#e4dbf5", color="#7e57c2"];
+        pair [group=main, label=<<B>pair the lines</B><BR/><FONT POINT-SIZE="9">in doubtful rows<BR/>right in 24 of 29</FONT>>, fillcolor="#e4dbf5", color="#7e57c2"];
+    }
+
+    // ---- 4. DECIDE: a person -------------------------------------------------
+    subgraph cluster_decide {
+        label=<<B>&#9315;&#160; DECIDE</B><BR/><FONT POINT-SIZE="10">a person, only where needed</FONT>>;
+        fontsize=13; labelloc="b"; style="rounded,filled"; color="#c9962a"; fillcolor="#fdf4e0"; margin=14; penwidth=1.2;
+        editor [group=main, label=<<B>Alignment editor</B>&#160;&#160;<FONT POINT-SIZE="9">online</FONT><BR/><FONT POINT-SIZE="9">accept or reject proposals,<BR/>fix the doubtful rows</FONT>>,
+                fillcolor="#f6c453", color="#c9962a", penwidth=1.8];
+        corrected [label=<<B>corrected/</B><BR/><FONT POINT-SIZE="9">a commit per save,<BR/>a pull request per person</FONT>>,
+                   shape=cylinder, fillcolor="#fbe7b5", color="#c9962a"];
+        editor -> corrected [color="#c9962a", penwidth=1.8, label=" save "];
+    }
+
+    // ---- 5. PUBLISH ----------------------------------------------------------
+    subgraph cluster_publish {
+        label=<<B>&#9316;&#160; PUBLISH</B><BR/><FONT POINT-SIZE="10">CI, on every change</FONT>>;
+        fontsize=13; style="rounded,filled"; color="#1aa06d"; fillcolor="#eef9f3"; margin=14; penwidth=1.2;
+        preview [label=<<B>Synopsis pages</B><BR/><FONT POINT-SIZE="9">doubtful rows marked,<BR/>each type with who gave it</FONT>>,
+                 fillcolor="#c8f0d8", color="#1aa06d", penwidth=1.8];
+    }
+
+    // ---- flow: the machine's line across the top, the person's loop beneath it --
+    tei -> import [color="#90a4ae", penwidth=1.8];
+    documents -> preview [color="#1aa06d", penwidth=1.8];
+    documents -> pair [color="#7e57c2"];
+    // Written the other way, and classify declared first, so that pair stands on top
+    classify -> pair [dir=back, color="#7e57c2", label=" then "];
+    pair -> editor [color="#7e57c2", label=" proposals "];
+    classify -> editor [color="#7e57c2"];
+    // What a person corrected wins over any machine on the next run
+    corrected -> documents [color="#c9962a", style=bold, label=<<FONT COLOR="#9a6f12"><I>wins on the next run</I></FONT>>];
+    edge [weight=8];
+    tei -> import -> textalign -> documents -> preview [style=invis];
+    // Columns: each step of the loop under the one it answers; the loop's titles
+    // sit at the bottom of its boxes, so the arrow back up crosses none
+    { rank=same; lera; textalign; editor; }
+    { rank=same; documents; pair; classify; }
+    { rank=same; import; corrected; }
+}

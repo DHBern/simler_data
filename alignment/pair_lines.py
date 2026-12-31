@@ -7,7 +7,7 @@ this project asks it; a person accepts or rejects in the editor (W, Shift+W).
     python alignment/pair_lines.py --evaluate       # against LERA's alignments of n1 and n69
 
 The work is `textalign.io.line_model`; this file adds what is the project's:
-the model `textalign.json` names (measured in `line-pairing.md`) and a cache
+the model `textalign.json` names and a cache
 (`line-pairings.cache.json`, committed), so no question is paid for twice and
 the pipeline can rerun at no cost.
 
@@ -60,7 +60,7 @@ def main():
     from textalign.llm import Progress
     use_utf8_stdio()  # early modern text, and `→`, on a Windows console
     if not endpoint():
-        sys.exit('Set GPUSTACK_URL and GPUSTACK_API_KEY, see alignment/workflow.md.')
+        sys.exit('Set GPUSTACK_URL and GPUSTACK_API_KEY, see alignment/README.md.')
 
     ask, cache = asker(online=True), load_cache()
     try:

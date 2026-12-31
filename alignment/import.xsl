@@ -8,7 +8,7 @@
   What LERA is given decides what its apparatus can be: page furniture aligned
   against verse is an apparatus entry that means nothing, and it cannot be
   filtered out afterwards. So the text is cleaned here - see mode "text" below
-  and import.md, section 3.
+  and README.md, "The witness files".
 
   Every line gets an xml:id prefixed with the siglum. LERA prints it in the
   segment watermark of its export, which is the only way from an alignment back
