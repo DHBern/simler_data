@@ -1,0 +1,45 @@
+{
+ "format": "alignment-project",
+ "format_version": "1.0",
+ "title": "Johann Wilhelm Simler, Teutsche Gedichte",
+ "witnesses": {
+  "E42A": {"date": 1642},
+  "F42A": {"date": 1642},
+  "A": {"date": 1648, "default": true},
+  "B": {"date": 1653, "default": true},
+  "E54C": {"date": 1654},
+  "N": {"date": 1658},
+  "C": {"date": 1663, "default": true},
+  "D": {"date": 1688}
+ },
+ "categories": {
+  "added": {"label": "Hinzufügung", "description": "Ein späterer Druck hat hier mehr Text: ein Wort oder eine ganze Zeile", "colour": "#4e79a7", "types": ["added"], "default": true},
+  "deleted": {"label": "Streichung", "description": "Ein späterer Druck hat hier weniger Text: ein Wort oder eine ganze Zeile", "colour": "#f28e2b", "types": ["deleted"], "default": true},
+  "word": {"label": "Wortvariante", "description": "Ein anderes Wort, eine andere Formulierung oder eine andere Wortfolge", "colour": "#e15759", "types": ["lexical", "transposition", "repetition"], "default": true},
+  "grammar": {"label": "Grammatikvariante", "description": "Dasselbe Wort in anderer Form: Kasus, Numerus, Tempus, eine andere Endung", "colour": "#b07aa1", "types": ["grammatical"], "default": true},
+  "punctuation": {"label": "Interpunktion", "description": "Nur die Zeichensetzung unterscheidet sich", "colour": "#bab0ac", "types": ["punctuation"]},
+  "orthography": {"label": "Orthographie", "description": "Ein Wort, anders geschrieben: u/v, i/j, ſ, Groß/klein, Diakritika, Doppelkonsonanten, ck/k, Getrenntschreibung", "colour": "#76b7b2", "types": ["orthographic", "spelling"]},
+  "unclear": {"label": "Unklar", "description": "Unsicher, falsch gepaart, ein Druck- oder Transkriptionsfehler, eine Nummer: von Hand zu klären", "colour": "#edc948", "types": ["uncertain", "other"], "default": true},
+  "open": {"label": "offen", "description": "Noch nicht klassifiziert", "colour": "#9a948b", "types": ["open"], "default": true}
+ },
+ "types": {
+  "punctuation": "the readings differ only in punctuation: the virgule (/), comma, colon, full stop, an apostrophe (ſein / ſein')",
+  "orthographic": "one word in another graphic form: u/v (vnd / und), i/j (iedoch / jedoch), long s, case, superscript e or a diacritic (aͤ / ä), word division and hyphenation (zuͦ erligen / zuͦerligen)",
+  "spelling": "one word spelt otherwise, same grammatical form: a doubled letter (auff / auf), ck/k, th/t, dt/t, tz/z, ß/s, y/i, aw/au and ew/eu (vertrawen / vertrauen), an h or a letter placed otherwise (ruͦh / rhu)",
+  "grammatical": "the same word in another form: case, number, tense, person, mood, gender, any other ending, in a name too (gelangen / gelanget, des / dem, rechten / rechter, Pilati / Pilatus); and an e or n added or dropped at the end of a word, where it could be an ending (weis / weise, Herꝛen / Herꝛn)",
+  "lexical": "a different word or wording, another formation of a word too (figur / gestalt, nimmermehr vertrawe / glaube nicht, Nachtigalchen / Nachtigallen)",
+  "transposition": "the same words in another order",
+  "repetition": "a word written twice",
+  "uncertain": "the place cannot be classified with confidence, or the alignment pairs readings that do not correspond",
+  "other": "a printing or transcription error (ſlimmet / ſtimmet), a number that differs, or none of these"
+ },
+ "keep_apart": [["das", "daß"], ["man", "mann"], ["war", "wahr"], ["wird", "wirt"], ["sein", "seyn"]],
+ "model": {
+  "name": "qwen3.8-27b",
+  "options": {"chat_template_kwargs": {"enable_thinking": false}},
+  "notes": [
+   "if the difference could change the word or its form, it is not orthographic or spelling",
+   "if a place differs in several ways, give the type that weighs most: lexical, then grammatical, then the others"
+  ]
+ }
+}

@@ -10,7 +10,7 @@
 
 import { readdir, readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
-import settings from '../alignment/categories.json'
+import project from '../alignment/textalign.json'
 
 /** A run of words that share a state: invariant, or one side of one variant. */
 export interface Reading {
@@ -21,20 +21,27 @@ export interface Reading {
 
 /**
  * What a place is, as the reader filters and colours it: its relation type,
- * folded as `alignment/categories.json` says, the one place to change that and
+ * folded as TextAlign's project file (`alignment/textalign.json`) says, the one place to change that and
  * what is shown first. An omission, typed or not, is an addition or a
  * deletion; another place nobody classified is open.
  */
-export const SETTINGS = settings
-export type Category = keyof typeof settings.categories
-export const CATEGORIES = Object.keys(settings.categories) as Category[]
-const CATEGORY: Record<string, Category> = settings.types as Record<string, Category>
+export type Category = keyof typeof project.categories
+export const CATEGORIES = Object.keys(project.categories) as Category[]
+const CATEGORY: Record<string, Category> = Object.fromEntries(CATEGORIES.flatMap((c) => project.categories[c].types.map((type) => [type, c])))
+const marked = <K extends string>(of: Record<K, object>) => (Object.keys(of) as K[]).filter((key) => (of[key] as { default?: boolean }).default)
+export const SETTINGS = {
+  categories: project.categories,
+  types: CATEGORY,
+  /** The prints and the categories a reader sees first */
+  witnesses: marked(project.witnesses) as string[],
+  shown: marked(project.categories) as string[],
+}
 
-/** Added or deleted, by which prints have the text: among the default prints where they part, else all; as `categories.py`. */
+/** Added or deleted, by which prints have the text: among the default prints where they part, else all; as TextAlign's `Project.direction`. */
 export function direction(has: Record<string, boolean>): Category {
-  const among = Object.entries(has).filter(([s]) => settings.witnesses.includes(s))
+  const among = Object.entries(has).filter(([s]) => SETTINGS.witnesses.includes(s))
   const scope = new Set(among.map(([, h]) => h)).size > 1 ? among : Object.entries(has)
-  const year = (s: string) => (settings.years as Record<string, number>)[s] ?? 9999
+  const year = (s: string) => (project.witnesses as Record<string, { date?: number }>)[s]?.date ?? 9999
   return scope.reduce((a, b) => (year(b[0]) < year(a[0]) ? b : a))[1] ? 'deleted' : 'added'
 }
 

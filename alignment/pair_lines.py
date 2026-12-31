@@ -7,13 +7,13 @@ this project asks it; a person accepts or rejects in the editor (W, Shift+W).
     python alignment/pair_lines.py --evaluate       # against LERA's alignments of n1 and n69
 
 The work is `textalign.io.line_model`; this file adds what is the project's:
-the model measured best (`line-pairing.md`) and a cache
+the model `textalign.json` names (measured in `line-pairing.md`) and a cache
 (`line-pairings.cache.json`, committed), so no question is paid for twice and
 the pipeline can rerun at no cost.
 
     GPUSTACK_URL      e.g. https://gpustack.unibe.ch/v1-openai
     GPUSTACK_API_KEY
-    GPUSTACK_LINE_MODEL  default qwen3.8-27b
+    GPUSTACK_LINE_MODEL  default: the model `textalign.json` names
 """
 
 import argparse
@@ -23,7 +23,8 @@ import sys
 from pathlib import Path
 
 from classify import endpoint, offline
-from pipeline import aligned, from_lera, load_textalign
+from pipeline import aligned, from_lera
+from project import PROJECT
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / 'line-pairings.cache.json'
@@ -32,9 +33,8 @@ CACHE = HERE / 'line-pairings.cache.json'
 def asker(online: bool):
     from textalign.io.line_model import LineAsker
     url, key = endpoint() or ('', '')
-    # Thinking off: a reasoning model left to think takes minutes per question.
-    ask = LineAsker(url, os.environ.get('GPUSTACK_LINE_MODEL', 'qwen3.8-27b'), key,
-                    options={'chat_template_kwargs': {'enable_thinking': False}})
+    ask = LineAsker(url, os.environ.get('GPUSTACK_LINE_MODEL', PROJECT.model['name']), key,
+                    options=PROJECT.model['options'])
     return ask if online else offline(ask)
 
 
@@ -55,7 +55,6 @@ def main():
     if not args.evaluate:
         parser.error('pairing lines is part of pipeline.py; here: --evaluate')
 
-    load_textalign()
     from textalign.converters import use_utf8_stdio
     from textalign.io.line_model import evaluate, pair_lines
     from textalign.llm import Progress

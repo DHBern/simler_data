@@ -602,7 +602,7 @@ test('every relation type of the format has a category, and every setting names 
   for (const type of ['spelling', 'orthographic', 'punctuation', 'grammatical', 'lexical', 'transposition', 'repetition', 'uncertain', 'other']) {
     assert.ok(type in SETTINGS.types, type)
   }
-  for (const c of [...Object.values(SETTINGS.types), ...SETTINGS.shown, ...SETTINGS.checkFirst]) assert.ok(c in SETTINGS.categories, c)
+  for (const c of [...Object.values(SETTINGS.types), ...SETTINGS.shown]) assert.ok(c in SETTINGS.categories, c)
 })
 
 async function stacked(rows: Row[], stanzas?: Record<string, string>, moved?: object[]) {

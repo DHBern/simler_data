@@ -8,14 +8,14 @@ The model that types the variant places the rules leave, as this project asks it
     python alignment/classify.py --models           # what the server offers
 
 The work is `textalign.io.variant_model`; this file only adds what is the
-project's: the relation types as `relation-types.md` defines them, few-shot
+project's: the relation types as `textalign.json` defines them, few-shot
 examples from what the HiWis have confirmed in `corrected/`, and a cache
 (`classifications.cache.json`, committed) so no question is paid for twice.
 `compare_pairs` then compares each place's readings two by two.
 
     GPUSTACK_URL      e.g. https://gpustack.unibe.ch/v1-openai
     GPUSTACK_API_KEY
-    GPUSTACK_MODEL    default qwen3.8-27b; --models lists the others
+    GPUSTACK_MODEL    default: the model `textalign.json` names; --models lists the others
 """
 
 import argparse
@@ -25,12 +25,10 @@ import os
 import sys
 from pathlib import Path
 
-from categories import SETTINGS
-from pipeline import load_textalign
+from project import PROJECT
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / 'classifications.cache.json'
-MODEL = 'qwen3.8-27b'
 
 
 def endpoint():
@@ -43,12 +41,6 @@ def offline(ask):
     """`ask` answering nothing, so only the cache does: its version, and so its cache keys, stay the same."""
     ask.chat = lambda *question: None
     return ask
-
-
-def definitions() -> str:
-    """The bullet list of `relation-types.md`, as the model is told it."""
-    return '\n'.join(line for line in (HERE / 'relation-types.md').read_text('utf-8').splitlines()
-                     if line.startswith('- '))
 
 
 def load(path: Path):
@@ -64,10 +56,8 @@ def asker(online: bool, examples: bool = True):
     from textalign.io.variant_model import OpenAIAsker, examples_from
     url, key = endpoint() or ('', '')
     shown = examples_from(load(p) for p in sorted((HERE / 'corrected').glob('*.json'))) if examples else []
-    # A reasoning model (Qwen3 …) left to think spends minutes and thousands of
-    # tokens on a one-word answer, and may run out before giving it.
-    ask = OpenAIAsker(url, os.environ.get('GPUSTACK_MODEL', '').strip() or MODEL, key, definitions(), shown,
-                      options={'chat_template_kwargs': {'enable_thinking': False}})
+    ask = OpenAIAsker(url, os.environ.get('GPUSTACK_MODEL', '').strip() or PROJECT.model['name'], key,
+                      PROJECT.definitions(), shown, options=PROJECT.model['options'])
     return ask if online else offline(ask)
 
 
@@ -103,7 +93,7 @@ def compare_pairs(doc) -> tuple:
             forms, relation = set(readings.values()), column.get('relation', {})
             ext = {k: v for k, v in column.pop('ext', {}).items() if k != 'simler'}
             if len(forms) > 2:
-                settled = [list(pair) for pair in settled_pairs(readings, SETTINGS['keepApart'])]
+                settled = [list(pair) for pair in settled_pairs(readings, PROJECT.data['keep_apart'])]
                 if any(step != relation.get('rule') for *_, step in settled):
                     ext['simler'] = {'settled': settled}
             if ext:
@@ -168,7 +158,6 @@ def main():
     if not (args.evaluate or args.models):
         parser.error('classifying is part of pipeline.py; here: --evaluate or --models')
 
-    load_textalign()
     from textalign.converters import use_utf8_stdio
     from textalign.llm import Progress
     use_utf8_stdio()  # early modern text, and `→`, on a Windows console

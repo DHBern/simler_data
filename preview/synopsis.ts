@@ -12,9 +12,9 @@ import { corpusPage, esc } from './page'
 export const synopsisHref = (id: string): string => `varianten-${encodeURIComponent(id)}.html`
 
 /** The categories as the reader sees them: a name, and what it holds. */
-const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c, [SETTINGS.categories[c].label, SETTINGS.categories[c].title]])) as Record<Category, [string, string]>
+const CATEGORY_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c, [SETTINGS.categories[c].label, SETTINGS.categories[c].description]])) as Record<Category, [string, string]>
 /**
- * A colour per category, from `categories.json` (Tableau 10, chosen by meaning):
+ * A colour per category, from `textalign.json` (Tableau 10, chosen by meaning):
  * the marks, the chips, the mix bars. `--hue` is an `r g b` triplet, as the tokens are.
  */
 const PALETTE = `<style>${CATEGORIES.map((c) => {
@@ -49,7 +49,7 @@ const STEP_LABELS: Record<Step, [string, string]> = {
   'spelling variants': ['Schreibvarianten', 'ck/k, th/t, dt/t, tz/z, ß/s, y/i, aw/au, d/t, bt/pt, Dehnungs-h, -eren/-ern'],
   'word division': ['Getrenntschreibung', 'Gottes ſohn / Gottesſohn'],
 }
-/** The category a step settles a place in: the type its rule gives, as `categories.json` files it. */
+/** The category a step settles a place in: the type its rule gives, as `textalign.json` files it. */
 const stepCategory = (s: Step) => (SETTINGS.types as Record<string, Category>)[s === 'punctuation' ? 'punctuation' : 'orthographic']
 
 /** How deep in the cascade a step stands, from 1: of several, the deepest settles them all. */
@@ -281,7 +281,7 @@ const STACK_BINS = 120
 const MAP_BINS = 400
 
 /** The categories as the strips paint them: what is checked first, and of that the first, on top. */
-const PAINTED = [...CATEGORIES].reverse().sort((a, b) => Number(SETTINGS.checkFirst.includes(a)) - Number(SETTINGS.checkFirst.includes(b)))
+const PAINTED = [...CATEGORIES].reverse().sort((a, b) => Number(SETTINGS.shown.includes(a)) - Number(SETTINGS.shown.includes(b)))
 
 /**
  * A poem's rows as one strip per print, on one axis: what a print lacks is a

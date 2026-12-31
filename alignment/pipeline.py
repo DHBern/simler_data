@@ -43,20 +43,13 @@ from pathlib import Path
 
 from lxml import etree
 
-from categories import SETTINGS
+from project import PROJECT
 
 HERE = Path(__file__).resolve().parent
 #: Where the witnesses' TEI is, as a witness's `source` names it (relative to the repository).
 TEI = 'webdav/data/sources/tei'
 NS = {'tei': 'http://www.tei-c.org/ns/1.0'}
 XML_ID = '{http://www.w3.org/XML/1998/namespace}id'
-
-
-def load_textalign(path: Path = Path(os.environ.get('TEXTALIGN', HERE.parent.parent / 'text-alignment'))):
-    """Put the text-alignment checkout on the path ($TEXTALIGN, or a sibling checkout)."""
-    if not (path / 'textalign').is_dir():
-        sys.exit(f"text-alignment not found at {path}\nSet TEXTALIGN to its checkout.")
-    sys.path.insert(0, str(path.resolve()))
 
 
 def witness(path: Path):
@@ -138,16 +131,13 @@ def document(poem: Path, algorithm: str, corrected: Path, lera: Path):
     for w in doc['witnesses']:
         if w['siglum'] in src:
             w.setdefault('source', src[w['siglum']])
-        if w['siglum'] in SETTINGS['years']:  # which print is the earlier: whether an omission is added or deleted
-            w['date'] = SETTINGS['years'][w['siglum']]
     if origin == 'corrected':  # the editor opens this one while that is the version saved last
         doc['meta']['based_on'] = blob_sha(mine)
     # Neither a correction nor an export is replaced when the TEI changes: say what it lacks.
     doc['meta'].pop('source_changes', None)
     if changes := compare_sources(doc, dict(witness(path) for path in sorted(poem.glob('*.xml')))):
         doc['meta']['source_changes'] = changes
-    doc['settings']['keep_apart'] = SETTINGS['keepApart']  # for the rules, here and in the editor
-    return doc, origin
+    return PROJECT.prepare(doc), origin
 
 
 def main():
@@ -169,7 +159,6 @@ def main():
         subprocess.run(['java', '-jar', 'saxon-he-12.9.jar', '-it', '-xsl:alignment/import.xsl', *params],
                        cwd=HERE.parent, check=True, stdout=subprocess.DEVNULL)
 
-    load_textalign()
     from textalign.converters import use_utf8_stdio
     from textalign.io.alignment_document import validate, write_alignment_document
     from textalign.io.line_model import pair_lines

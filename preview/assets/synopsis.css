@@ -306,7 +306,7 @@
 [data-colour='change'] .var[data-change='om'] b { background-color: rgb(var(--c-gap) / 0.35); }
 [data-colour='change'] .var[data-change='om'] { background-color: rgb(var(--c-gap) / 0.08); }
 
-/* A colour per category (`--hue`) comes with each page, from `categories.json`. */
+/* A colour per category (`--hue`) comes with each page, from `textalign.json`. */
 
 /* A poem's variants as one bar, a part per category. */
 .syn-mix { display: flex; gap: 1px; width: 6rem; height: 0.55rem; border-radius: 2px; overflow: hidden; }

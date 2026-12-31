@@ -14,6 +14,7 @@ on:
       - "preview/**"
       - "alignment/documents/**"
       - "alignment/estimate.json"
+      - "alignment/textalign.json"
       - "alignment/import/lines/**"
       - ".github/workflows/tei-preview.yml"
   workflow_dispatch:

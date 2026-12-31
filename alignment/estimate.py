@@ -13,7 +13,7 @@ What is left for a person to do, measured on the documents as the pipeline left 
 - **variant places**, by type and by who typed them: the rules, the model, a
   person, or nobody yet;
 - the model's **proposals** of how lines pair, and its confidence;
-- the **categories** of `categories.json`, by who typed them, whole lines more
+- the **categories** of `textalign.json`, by who typed them, whole lines more
   or less apart, and what is **to check** first, all prints and the default ones;
 - **moved lines**: a line unlike the others of its row, but like another print's
   line at least two rows away that its own print does not answer;
@@ -34,8 +34,7 @@ from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from categories import SETTINGS, category, direction
-from pipeline import load_textalign
+from project import PROJECT
 
 HERE = Path(__file__).resolve().parent
 #: Letters a transcriber of Fraktur confuses: `ſ` and `f`, `n` and `u`, `c` and `e` …
@@ -81,6 +80,7 @@ def measure(doc) -> dict:
     from textalign.io.alignment_document import derive_apparatus
     from textalign.io.alignment_quality import doubts, quality
     from textalign.io.variant_rules import SAME_WORD, rule_relation
+    first, prints = PROJECT.default_categories, PROJECT.default_witnesses
 
     out = {**quality(doc), 'proposals': sum(p.get('by') == 'model' for p in doc.get('proposals', [])),
            'doubts': {}, 'typos': [], 'work': Counter(), 'types': Counter(), 'confidence': Counter(),
@@ -94,11 +94,10 @@ def measure(doc) -> dict:
         out['work']['doubtful' if why else 'alone' if len(present) == 1 else 'fine'] += 1
         # A print with no text in the row: a whole line more or less.
         if present and len(present) < len(sigla):
-            line = direction({s: s in present for s in sigla})
+            line = PROJECT.direction(doc, {s: s if s in present else '' for s in sigla})
             out['lines'][line] += 1
-            first = line in SETTINGS['checkFirst']
-            out['to_check'] += first
-            out['to_check_default'] += first and sum(s in SETTINGS['witnesses'] for s in sigla) > 1
+            out['to_check'] += line in first
+            out['to_check_default'] += line in first and sum(s in prints for s in sigla) > 1
         for entry in derive_apparatus(doc, seg):
             relation = entry.get('relation')
             if relation:
@@ -109,14 +108,14 @@ def measure(doc) -> dict:
                 out['types']['open'] += 1
             # A person who typed the place has looked at it already.
             readings = {s: entry['readings'][s] for s in present}
-            cat = category(relation, readings)
+            cat = PROJECT.category(doc, relation, readings)
             out['categories'][f"{cat} {relation.get('by', 'person') if relation else 'none'}"] += 1
             if not relation or 'by' in relation:
-                out['to_check'] += cat in SETTINGS['checkFirst']
+                out['to_check'] += cat in first
                 # Within the default prints only where those part here, and more than a rule settles.
-                among = [r for s, r in readings.items() if s in SETTINGS['witnesses']]
-                out['to_check_default'] += (cat in SETTINGS['checkFirst'] and len(set(among)) > 1
-                                            and (rule_relation(among, SETTINGS['keepApart']) or {}).get('type') not in SAME_WORD)
+                among = [r for s, r in readings.items() if s in prints]
+                out['to_check_default'] += (cat in first and len(set(among)) > 1
+                                            and (rule_relation(among, PROJECT.data['keep_apart']) or {}).get('type') not in SAME_WORD)
             forms = sorted(set(readings.values()))
             if (not relation or 'by' in relation) and len(forms) == 2 and (letters := misreading(*forms)):
                 out['typos'].append({'segment': seg.get('id', str(i + 1)), 'readings': readings, 'letters': letters})
@@ -153,8 +152,8 @@ def write(documents: Path, out: Path) -> dict:
     print(f"{total['places']} variant places: {by['rule']} ({share(by['rule'])}) typed by rule, "
           f"{by['model']} ({share(by['model'])}) by the model, {by['person']} by a person, "
           f"{by['open']} open; {sum(n for t, n in types.items() if t.startswith('omission'))} of them omissions")
-    print(f"To check first ({', '.join(SETTINGS['checkFirst'])}): {total['to_check']} places and whole lines, "
-          f"{total['to_check_default']} of them among {', '.join(SETTINGS['witnesses'])}; "
+    print(f"To check first ({', '.join(PROJECT.default_categories)}): {total['to_check']} places and whole lines, "
+          f"{total['to_check_default']} of them among {', '.join(PROJECT.default_witnesses)}; "
           f"whole lines: {lines['added']} added, {lines['deleted']} deleted")
     print(f"{total['moved_found']} lines that seem moved")
     print(f"{total['typos_found']} probable typos in the TEI (one letter, a typical misreading)")
@@ -173,7 +172,6 @@ def main():
     parser.add_argument('--documents', type=Path, default=HERE / 'documents')
     parser.add_argument('--out', type=Path, default=HERE / 'estimate.json')
     args = parser.parse_args()
-    load_textalign()
     from textalign.converters import use_utf8_stdio
     use_utf8_stdio()
     write(args.documents, args.out)
