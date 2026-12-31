@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Scaffolding for lera-import.xsl, and meant to shrink.
+
+  `source` points at a poem whose div does not carry its xml:id yet, so that it
+  can still be aligned while the encoding is in progress. The div is found by
+  the beginning of its head, compared with long s, r rotunda, superscript
+  vowels, case and whitespace folded - so type the head plainly. Delete the
+  entry as soon as the TEI carries the id.
+
+  `witness` overrides the siglum, which is otherwise the file name up to the
+  first underscore.
+-->
+<extras>
+
+  <!-- The single print of the Gesang von lieb- und lobwürdiger Einigkeit is
+       cited as N in the project's earlier alignment test data. -->
+  <witness file="EN58A.xml" siglum="N"/>
+
+  <!-- n42, Gesang von lieb- und lobwürdiger Einigkeit: A, B and C carry the id -->
+  <source poem="n42" file="D_1688.xml" head-starts="Gesang von lieb"/>
+  <source poem="n42" file="EN58A.xml"
+          head-starts="Gesang von lieb"/>
+
+</extras>

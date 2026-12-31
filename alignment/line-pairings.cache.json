@@ -1,0 +1,4943 @@
+{
+"01f9a5caa14a39b8b49f899d324e506f23e068d5": {
+"confidence": 0.95,
+"rationale": "Headings A-D are variants of the same title; E42A is a distinct, longer title. Verse lines correspond semantically and structurally across all witnesses, with E42A showing significant rewording but maintaining the same poetic content and line breaks.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"E42A-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001",
+"E42A-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"D-l0002",
+"E42A-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003",
+"D-l0003",
+"E42A-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004",
+"D-l0004",
+"E42A-l0004"
+],
+[
+"A-l0005",
+"B-l0005",
+"C-l0005",
+"D-l0005",
+"E42A-l0005"
+]
+]
+},
+"02933969cda7b4cfa2af10b386ec349b35439f0e": {
+"confidence": 1.0,
+"rationale": "B-l0004 and B-l0005 form a single verse broken by a hyphen ('zu- / ſpaht'), which corresponds to the complete line C-l0004.",
+"rows": [
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"B-l0004",
+"B-l0005",
+"C-l0004"
+]
+]
+},
+"02c01be8a102c17b8232c9ad38f12a3bbe41bdb3": {
+"confidence": 1.0,
+"rationale": "Witness D is a fragment containing only the heading and the final line of the stanza present in C. The heading and the line 'Die gantze Schrifft bezeuget diß' are identical in both. The intermediate lines in C have no counterpart in D.",
+"rows": [
+[
+"C-l0001",
+"D-l0001"
+],
+[
+"C-l0002"
+],
+[
+"C-l0003"
+],
+[
+"C-l0004"
+],
+[
+"C-l0005"
+],
+[
+"C-l0006"
+],
+[
+"C-l0007"
+],
+[
+"C-l0008"
+],
+[
+"C-l0009"
+],
+[
+"C-l0010",
+"D-l0002"
+]
+]
+},
+"02ce206a30052a445e0d888994df522beda0ee96": {
+"confidence": 0.9,
+"rationale": "B-l0010 and C-l0007 correspond thematically (Nichts/zeitlich Gut vs Nichts/dikes Koht). B-l0011-12 (Etwas/Glaubenswerk) align with C-l0008 (Etwas/Kinder) as the second part of the couplet. B-l0009 is a fragment likely belonging to the previous line or a header, and B-l0013 is a standalone heading.",
+"rows": [
+[
+"B-l0010",
+"C-l0007"
+],
+[
+"B-l0011",
+"B-l0012",
+"C-l0008"
+],
+[
+"B-l0009"
+],
+[
+"B-l0013"
+]
+]
+},
+"03631536e27b282077ef526586f27d598bfd2b53": {
+"confidence": 1.0,
+"rationale": "Headings and the single verse line are identical in content across all witnesses, with only minor typographical variations (e.g., 'guͦt' vs 'gut', stanza number format).",
+"rows": [
+[
+"A-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"077a50d6f3355a71f396c3831782fa4d3d0d304c": {
+"confidence": 0.95,
+"rationale": "C-l0001 is a single line in C that corresponds to the three-line heading in D. C-l0010 and D-l0004 are identical text. The middle stanza in C has no corresponding lines in D.",
+"rows": [
+[
+"C-l0001",
+"D-l0001",
+"D-l0002",
+"D-l0003"
+],
+[
+"C-l0002",
+"C-l0003",
+"C-l0004",
+"C-l0005",
+"C-l0006",
+"C-l0007",
+"C-l0008",
+"C-l0009"
+],
+[
+"C-l0010",
+"D-l0004"
+]
+]
+},
+"0793ed98141ce32a975e65042116356f3d227f54": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical or orthographically variant versions of the same three consecutive verses.",
+"rows": [
+[
+"B-l0042",
+"C-l0042",
+"D-l0034"
+],
+[
+"B-l0043",
+"C-l0043",
+"D-l0035"
+],
+[
+"B-l0044",
+"C-l0044",
+"D-l0036"
+]
+]
+},
+"097a4f04667414bcacbc793357cc5fe726143b27": {
+"confidence": 0.95,
+"rationale": "Headings and the introductory list of tunes are aligned. The first verse of the poem is aligned across all witnesses. Witness N contains the full text of the poem (repeated thrice), while A, B, C, and D only provide the first line, so the remaining lines in N stand alone.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001",
+"N-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001",
+"D-l0002",
+"D-l0003"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"D-l0004",
+"N-l0001"
+],
+[
+"N-l0002"
+],
+[
+"N-l0003"
+],
+[
+"N-l0004"
+],
+[
+"N-l0005"
+],
+[
+"N-l0006"
+],
+[
+"N-l0007"
+],
+[
+"N-l0008"
+],
+[
+"N-l0009"
+],
+[
+"N-l0010"
+],
+[
+"N-l0011"
+],
+[
+"N-l0012"
+],
+[
+"N-l0013"
+],
+[
+"N-l0014"
+],
+[
+"N-l0015"
+],
+[
+"N-l0016"
+]
+]
+},
+"0abcf6908aee5078033c866373025821ee545737": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same five lines of the stanza, with minor spelling variations (Vneinigkeit vs Uneinigkeit) and slight wording differences in N (vom feind, verneuert) that do not change the line correspondence.",
+"rows": [
+[
+"A-l0026",
+"B-l0026",
+"C-l0026",
+"D-l0028",
+"N-l0039"
+],
+[
+"A-l0027",
+"B-l0027",
+"C-l0027",
+"D-l0029",
+"N-l0040"
+],
+[
+"A-l0028",
+"B-l0028",
+"C-l0028",
+"D-l0030",
+"N-l0041"
+],
+[
+"A-l0029",
+"B-l0029",
+"C-l0029",
+"D-l0031",
+"N-l0042"
+],
+[
+"A-l0030",
+"B-l0030",
+"C-l0030",
+"D-l0032",
+"N-l0043"
+]
+]
+},
+"0b6d1e2329dd336d95280f3066244aca1c6682c8": {
+"confidence": 0.95,
+"rationale": "Lines 2 and 4 are near-identical matches. Line 3 in B is a fragment/heading, while C has a full verse; they do not correspond semantically.",
+"rows": [
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003"
+],
+[
+"C-l0003"
+],
+[
+"B-l0004",
+"C-l0004"
+]
+]
+},
+"0d75ac1b5b0b42259416635460bb90b8dae56a67": {
+"confidence": 1.0,
+"rationale": "Only one witness provided, so each line stands alone in its own row.",
+"rows": [
+[
+"C-l0001"
+],
+[
+"C-l0002"
+]
+]
+},
+"0f230f02263bb81fba9cecded1197cd94f69a23c": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor word order or spelling variations.",
+"rows": [
+[
+"A-l0014",
+"B-l0014",
+"C-l0014",
+"D-l0014"
+],
+[
+"A-l0015",
+"B-l0015",
+"C-l0015",
+"D-l0015"
+],
+[
+"A-l0016",
+"B-l0016",
+"C-l0016",
+"D-l0016"
+]
+]
+},
+"0f63b24b7567a551af2fe74a2d161a0c61792113": {
+"confidence": 1.0,
+"rationale": "Headings match by title and number variation; verse lines correspond semantically and structurally.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"B-l0001",
+"C-l0001"
+],
+[
+"B-l0002",
+"C-l0002"
+]
+]
+},
+"0fcbda5afa530ba55001d5d0dcda8b0a64c85a99": {
+"confidence": 1.0,
+"rationale": "Lines are identical in content across witnesses, with only minor variations in stanza numbering or line numbers.",
+"rows": [
+[
+"A-l0008",
+"B-l0008",
+"C-l0008"
+],
+[
+"A-h003",
+"B-h003"
+],
+[
+"A-l0009",
+"B-l0009",
+"C-l0009"
+]
+]
+},
+"11f7fc7b87a2b7cb7eab57aee644ce053badc03d": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same four lines of the stanza with minor orthographic and lexical variations (e.g., 'hie' vs 'hier', 'Ehe' vs 'eh', stanza number in E42A).",
+"rows": [
+[
+"A-l0065",
+"B-l0065",
+"C-l0065",
+"D-l0065",
+"E42A-l0065"
+],
+[
+"A-l0066",
+"B-l0066",
+"C-l0066",
+"D-l0066",
+"E42A-l0066"
+],
+[
+"A-l0067",
+"B-l0067",
+"C-l0067",
+"D-l0067",
+"E42A-l0067"
+],
+[
+"A-l0068",
+"B-l0068",
+"C-l0068",
+"D-l0068",
+"E42A-l0068"
+]
+]
+},
+"126501956822b4b6fdf13d5f9cee9f75998c8178": {
+"confidence": 1.0,
+"rationale": "Headings and the introductory lines (Asteria/Sylvia) are identical or near-identical across all witnesses. The final line 'Mit David wir die Einigkeit erheben' is present in all five witnesses, with minor orthographic variations (e.g., 'einigkeit' vs 'Einigkeit', 'wir' vs 'wir' [sic in N? No, N says 'wir' too, wait, N says 'Mit David wir die Einigkeit erheben']). All correspond to the same verse.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h002"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0044"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"D-l0045",
+"N-l0017"
+]
+]
+},
+"132e761bad8353885c94ebfbd571fe3a4d097864": {
+"confidence": 1.0,
+"rationale": "All witnesses contain identical or orthographically variant lines corresponding to the same verses.",
+"rows": [
+[
+"A-l0042",
+"B-l0042",
+"C-l0042",
+"D-l0042",
+"E42A-l0042"
+],
+[
+"A-l0043",
+"B-l0043",
+"C-l0043",
+"D-l0043",
+"E42A-l0043"
+],
+[
+"A-l0044",
+"B-l0044",
+"C-l0044",
+"D-l0044",
+"E42A-l0044"
+]
+]
+},
+"13fac09145ac190ab3d895255e1b06088c2081bf": {
+"confidence": 1.0,
+"rationale": "All witnesses share identical text for lines 24 and 26. Line 25 differs only in the subject ('sein liebste' vs 'die Braute'), which is a common textual variant for the same verse position and meaning.",
+"rows": [
+[
+"A-l0024",
+"B-l0024",
+"C-l0024"
+],
+[
+"A-l0025",
+"B-l0025",
+"C-l0025"
+],
+[
+"A-l0026",
+"B-l0026",
+"C-l0026"
+]
+]
+},
+"15efbb3f0032deb2da2c5e94c4728f12c0d8c192": {
+"confidence": 1.0,
+"rationale": "Lines are identical in content with only minor orthographic variations (capitalization and spelling of 'gedaechtnus').",
+"rows": [
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"B-l0004",
+"C-l0004"
+]
+]
+},
+"16ff3a348ecabce19eecbe9e08e1888228c398b3": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same heading (with different numbering) and the identical first verse line.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"179d8ffe90ccee18b4385ef77640814f0e1aa0b2": {
+"confidence": 1.0,
+"rationale": "Lines correspond by identical or near-identical text ('lige wunde', 'mach [g]sunde', 'auf[f] dir raſte') despite minor spelling variations.",
+"rows": [
+[
+"A-l0058",
+"B-l0059",
+"C-l0058"
+],
+[
+"A-l0059",
+"B-l0060",
+"C-l0059"
+],
+[
+"A-l0060",
+"B-l0061",
+"C-l0060"
+]
+]
+},
+"191b7ea39228b006a034698cf1b455e448196f6b": {
+"confidence": 1.0,
+"rationale": "Lines correspond directly with minor spelling and word order variations.",
+"rows": [
+[
+"A-l0004",
+"B-l0004"
+],
+[
+"A-l0005",
+"B-l0005"
+],
+[
+"A-l0006",
+"B-l0006"
+]
+]
+},
+"1a8bdf09ed71e7a9ec2766bb75b60d9448d24bb6": {
+"confidence": 1.0,
+"rationale": "D-l0001 is a variant spelling of C-l0006 ('Wan' vs 'Wann'). The other lines in C have no corresponding lines in D.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+],
+[
+"C-l0003"
+],
+[
+"C-l0004"
+],
+[
+"C-l0005"
+],
+[
+"C-l0006",
+"D-l0001"
+]
+]
+},
+"1bb93e527d6db4a0b15274b498a64904fd77f8a0": {
+"confidence": 0.95,
+"rationale": "Heading and final line match semantically and textually; other lines are unique to witness C.",
+"rows": [
+[
+"C-h001",
+"D-l0001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+],
+[
+"C-l0003"
+],
+[
+"C-l0004"
+],
+[
+"C-l0005"
+],
+[
+"C-l0006"
+],
+[
+"C-l0007",
+"D-l0002"
+]
+]
+},
+"1c30b43e595a80d4a2129f8b033d63288aab2816": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same four verses with minor orthographic or minor lexical variations (e.g., 'ewig' vs 'ewig-wehrend', 'obgemeldt' vs 'ob gemaͤldt'). The semantic content and line breaks align perfectly across all editions.",
+"rows": [
+[
+"A-l0022",
+"B-l0022",
+"C-l0022",
+"Es.a.A-l0022"
+],
+[
+"A-l0023",
+"B-l0023",
+"C-l0023",
+"Es.a.A-l0023"
+],
+[
+"A-l0024",
+"B-l0024",
+"C-l0024",
+"Es.a.A-l0024"
+],
+[
+"A-l0025",
+"B-l0025",
+"C-l0025",
+"Es.a.A-l0025"
+]
+]
+},
+"1e2c3eb1a8c4076dbce10d51bfb7513a7ed141ac": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; lines listed in order.",
+"rows": [
+[
+"D-l0046"
+],
+[
+"D-l0047"
+],
+[
+"D-l0048"
+],
+[
+"D-l0049"
+],
+[
+"D-l0050"
+]
+]
+},
+"1e832f2852a5133ba660c90c6355764a949420a7": {
+"confidence": 0.3,
+"rationale": "The provided fragments are disjoint. D-l0013 ends a thought about 'Einigkeit' which N-l0012/13 begins or continues, but the text in N ('Mit David...') does not match D-l0013 ('die lieblich' Einigkeit') as a direct continuation or variant. D-l0014 and D-l0015 are a couplet in D with no corresponding lines in N. The alignment is highly uncertain due to missing context and non-matching text.",
+"rows": [
+[
+"D-l0013",
+"N-l0012",
+"N-l0013"
+],
+[
+"D-l0014"
+],
+[
+"D-l0015"
+]
+]
+},
+"1faa3a8d409295f0c63f8dd1b20fe4a220adc50d": {
+"confidence": 1.0,
+"rationale": "The lines are identical in content and order across all three witnesses, with only minor orthographic variations (e.g., 'beſuͦchet' vs 'beſuchet', 'fürauß' vs 'fuͤr auß').",
+"rows": [
+[
+"A-l0041",
+"B-l0042",
+"D-l0041"
+],
+[
+"A-l0042",
+"B-l0043",
+"D-l0042"
+],
+[
+"A-l0043",
+"B-l0044",
+"D-l0043"
+]
+]
+},
+"20320a39ba956a44ac5bec276da443e0a7f0f123": {
+"confidence": 1.0,
+"rationale": "Lines correspond directly with minor textual variations (thut vs wird).",
+"rows": [
+[
+"C-l0115",
+"D-l0107"
+],
+[
+"C-l0116",
+"D-l0108"
+],
+[
+"C-l0117",
+"D-l0109"
+]
+]
+},
+"20391250e4d06be82d7514cef75f71e26aed1643": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic or lexical variations (e.g., 'warauß' vs 'worauß', 'Turturtaub' vs 'Turteldaub'). The content and structure align perfectly line by line.",
+"rows": [
+[
+"A-l0044",
+"B-l0044",
+"C-l0044",
+"F42A-l0044"
+],
+[
+"A-l0045",
+"B-l0045",
+"C-l0045",
+"F42A-l0045"
+],
+[
+"A-l0046",
+"B-l0046",
+"C-l0046",
+"F42A-l0046"
+]
+]
+},
+"2089d4b536098540cad7461106fcb582bb59f072": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same stanza heading and two corresponding verse lines with minor orthographic and grammatical variations.",
+"rows": [
+[
+"A-h024",
+"B-h024",
+"D-h024"
+],
+[
+"A-l0091",
+"B-l0091",
+"D-l0091"
+],
+[
+"A-l0092",
+"B-l0092",
+"D-l0092"
+]
+]
+},
+"23af4eeccce1b3158b1779e7a76d9c8bcf2567b1": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same two verses with minor orthographic or stylistic variations (e.g., 'jederzeit' vs 'ihr lebens-zeit', 'Auff' vs 'und klagt auf'). The content and meter align perfectly across all four editions.",
+"rows": [
+[
+"A-l0048",
+"B-l0048",
+"C-l0048",
+"F42A-l0048"
+],
+[
+"A-l0049",
+"B-l0049",
+"C-l0049",
+"F42A-l0049"
+]
+]
+},
+"2420eb412b311b39975fb324256a4d47d3778087": {
+"confidence": 1.0,
+"rationale": "The lines are identical in text and content.",
+"rows": [
+[
+"C-l0009",
+"D-l0001"
+]
+]
+},
+"2460ac3b4584e576f07a601ae423aa8530d6f46c": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same heading and the first two lines of Psalm 42 with minor orthographic variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"D-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"D-l0002"
+]
+]
+},
+"28444e0a92bca5b6fe0a7161b52f60c724ac86c8": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical or near-identical across all three witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"2bec27b7edd55576750032abe8cfaad14355d49b": {
+"confidence": 1.0,
+"rationale": "The lines are nearly identical with only minor orthographic variations (e.g., 'weis' vs 'weiſe', 'beſchaffne' vs 'beſchaffne'). They correspond directly in content and order.",
+"rows": [
+[
+"B-l0001",
+"C-l0001"
+],
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003",
+"C-l0003"
+]
+]
+},
+"2d161f15d47736baee036c755eb58c14a84b7e31": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same verse 'Deß wolt meine ſeel verſchmachten', with D splitting the word 'verschmachten' across two lines.",
+"rows": [
+[
+"A-l0034",
+"B-l0034",
+"C-l0034",
+"D-l0034",
+"D-l0035"
+]
+]
+},
+"2d35c9c92c4b539da043cca3dc001a143fa532d3": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain the identical three lines of text, differing only in line numbering.",
+"rows": [
+[
+"B-l0010",
+"C-l0010",
+"D-l0011"
+],
+[
+"B-l0011",
+"C-l0011",
+"D-l0012"
+],
+[
+"B-l0012",
+"C-l0012",
+"D-l0013"
+]
+]
+},
+"2ea3d048ec5be4d10288db261833a31b7eb0c099": {
+"confidence": 0.95,
+"rationale": "C-l0012 and D-l0006 are identical. C-l0019 and D-l0007 are identical. The other lines in C have no corresponding lines in D.",
+"rows": [
+[
+"C-l0012",
+"D-l0006"
+],
+[
+"C-l0013"
+],
+[
+"C-l0014"
+],
+[
+"C-l0015"
+],
+[
+"C-l0016"
+],
+[
+"C-l0017"
+],
+[
+"C-l0018"
+],
+[
+"C-l0019",
+"D-l0007"
+]
+]
+},
+"2eeab60434ffcccb2db38a24385539f9c5f7db4f": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical text for these three lines, with only minor typographical variations in ligatures (e.g., guͦtes vs gutes) which do not affect the verse content.",
+"rows": [
+[
+"B-l0010",
+"C-l0010",
+"D-l0010"
+],
+[
+"B-l0011",
+"C-l0011",
+"D-l0011"
+],
+[
+"B-l0012",
+"C-l0012",
+"D-l0012"
+]
+]
+},
+"2ef93653071b0cae30607678f5effb2d471bd994": {
+"confidence": 0.95,
+"rationale": "B-h001 and C-l0001 are the same opening line (with C combining the split lines of B). B-l0001 and B-l0002 form a single verse in witness B that is missing in C.",
+"rows": [
+[
+"B-h001",
+"C-l0001"
+],
+[
+"B-l0001",
+"B-l0002"
+]
+]
+},
+"2f3d305041b6c18f36466cfe7ce701fe5d1558a9": {
+"confidence": 1.0,
+"rationale": "Headings match. B-l0002 and C-l0001 are identical Latin texts. B-l0001 is the Greek source text for the same passage, present only in B.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"B-l0001"
+],
+[
+"B-l0002",
+"C-l0001"
+]
+]
+},
+"3164b686e69a0b8f07288e5d94aaacd25f911791": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same heading (with minor spelling variations) and the identical first verse line.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"3248a8e93becc9a3a4330f7a33119b79e88011d8": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; lines listed in order.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+]
+]
+},
+"32d5df240b97cadf7f4fd7e2ccf52e6c0f8625e9": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same heading and the first two lines of Psalm 42 with minor orthographic variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"D-l0002"
+]
+]
+},
+"3423823a1800dd6c44028dfaadc4091549634361": {
+"confidence": 1.0,
+"rationale": "Lines are aligned by identical or near-identical text content. The heading LXII. is present in A and B but absent in C, so it forms a separate row. The verse 'Fragst du...' is present in all three, with minor variations in numbering and spelling (liget vs ist), but clearly corresponds.",
+"rows": [
+[
+"A-l0012",
+"B-l0012",
+"C-l0012"
+],
+[
+"A-h004",
+"B-h004"
+],
+[
+"A-l0013",
+"B-l0013",
+"C-l0013"
+]
+]
+},
+"35475c1ee9b584ba7ef89409b912426ec09d161b": {
+"confidence": 1.0,
+"rationale": "Lines 1-3 are identical or near-identical across all witnesses. N-l0058 is a unique colophon/dedication line in witness N.",
+"rows": [
+[
+"B-l0041",
+"C-l0041",
+"D-l0084",
+"N-l0055"
+],
+[
+"B-l0042",
+"C-l0042",
+"D-l0085",
+"N-l0056"
+],
+[
+"B-l0043",
+"C-l0043",
+"D-l0086",
+"N-l0057"
+],
+[
+"N-l0058"
+]
+]
+},
+"37a17f7a622111d017093593367aa52ef21c49a4": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same heading (with different numbering) and the identical first verse line with minor orthographic variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"37ad453960911d607bceaacd1da680fa70c3ac08": {
+"confidence": 0.95,
+"rationale": "Lines are aligned by semantic content. B, C, and D are nearly identical. N has a different word order and wording (e.g., 'O Höchster' vs 'So stimt dan an', 'gib daß sich arme nehren' vs 'die hungerwelt zunehren') but clearly corresponds to the same verses in the other witnesses.",
+"rows": [
+[
+"B-l0037",
+"C-l0037",
+"D-l0080",
+"N-l0051"
+],
+[
+"B-l0038",
+"C-l0038",
+"D-l0081",
+"N-l0053"
+],
+[
+"B-l0039",
+"C-l0039",
+"D-l0082",
+"N-l0052"
+],
+[
+"B-l0040",
+"C-l0040",
+"D-l0083",
+"N-l0054"
+]
+]
+},
+"37e08bfd58db6dd2a07cdc56c21c36726b6e9128": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same ten lines of the poem with minor orthographic or stylistic variations; E42A includes a stanza number in line 17 which aligns with the corresponding line in other witnesses.",
+"rows": [
+[
+"A-l0010",
+"B-l0010",
+"C-l0010",
+"D-l0010",
+"E42A-l0010"
+],
+[
+"A-l0011",
+"B-l0011",
+"C-l0011",
+"D-l0011",
+"E42A-l0011"
+],
+[
+"A-l0012",
+"B-l0012",
+"C-l0012",
+"D-l0012",
+"E42A-l0012"
+],
+[
+"A-l0013",
+"B-l0013",
+"C-l0013",
+"D-l0013",
+"E42A-l0013"
+],
+[
+"A-l0014",
+"B-l0014",
+"C-l0014",
+"D-l0014",
+"E42A-l0014"
+],
+[
+"A-l0015",
+"B-l0015",
+"C-l0015",
+"D-l0015",
+"E42A-l0015"
+],
+[
+"A-l0016",
+"B-l0016",
+"C-l0016",
+"D-l0016",
+"E42A-l0016"
+],
+[
+"A-l0017",
+"B-l0017",
+"C-l0017",
+"D-l0017",
+"E42A-l0017"
+],
+[
+"A-l0018",
+"B-l0018",
+"C-l0018",
+"D-l0018",
+"E42A-l0018"
+],
+[
+"A-l0019",
+"B-l0019",
+"C-l0019",
+"D-l0019",
+"E42A-l0019"
+]
+]
+},
+"38d48177fac8967a7d07d6791317d3f92aef4284": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line correspond across all three witnesses despite minor spelling and wording variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"D-l0001"
+]
+]
+},
+"39b17be4a7a27c55030e6b53650f5b9e5971979e": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor spelling variations (schertzen/ſchertzen).",
+"rows": [
+[
+"A-l0034",
+"B-l0035",
+"C-l0034",
+"D-l0034"
+],
+[
+"A-l0035",
+"B-l0036",
+"C-l0035",
+"D-l0035"
+],
+[
+"A-l0036",
+"B-l0037",
+"C-l0036",
+"D-l0036"
+]
+]
+},
+"39f8241c823435059b5bc5d83e0834ebd24a339e": {
+"confidence": 1.0,
+"rationale": "Only one witness provided, so each line stands alone in its own row.",
+"rows": [
+[
+"C-l0004"
+],
+[
+"C-l0005"
+],
+[
+"C-l0006"
+]
+]
+},
+"3c3d35e7391ed88072357520a0af942699a3c36b": {
+"confidence": 1.0,
+"rationale": "Lines correspond exactly with minor orthographic variations (spacing and umlauts).",
+"rows": [
+[
+"B-l0046",
+"C-l0046"
+],
+[
+"B-l0047",
+"C-l0047"
+],
+[
+"B-l0048",
+"C-l0048"
+]
+]
+},
+"3cc319840d74392a1c54bb714274f5a1f8cfd352": {
+"confidence": 1.0,
+"rationale": "Lines correspond by content; A-l0058 differs slightly in wording ('kein bleibend ort' vs 'nirgend ruh') but matches the other lines in context and structure.",
+"rows": [
+[
+"A-l0057",
+"B-l0057",
+"D-l0057"
+],
+[
+"A-l0058",
+"B-l0058",
+"D-l0058"
+],
+[
+"A-l0059",
+"B-l0059",
+"D-l0059"
+]
+]
+},
+"3f5aab019c10bb350c9a5bc3de337777885d3275": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same stanza with minor orthographic and lexical variations (e.g., 'jeder' vs 'man', 'dünnen' vs 'hohen'), corresponding line-by-line.",
+"rows": [
+[
+"A-l0019",
+"B-l0019",
+"C-l0019",
+"F42A-l0019"
+],
+[
+"A-l0020",
+"B-l0020",
+"C-l0020",
+"F42A-l0020"
+],
+[
+"A-l0021",
+"B-l0021",
+"C-l0021",
+"F42A-l0021"
+],
+[
+"A-l0022",
+"B-l0022",
+"C-l0022",
+"F42A-l0022"
+],
+[
+"A-l0023",
+"B-l0023",
+"C-l0023",
+"F42A-l0023"
+],
+[
+"A-l0024",
+"B-l0024",
+"C-l0024",
+"F42A-l0024"
+],
+[
+"A-l0025",
+"B-l0025",
+"C-l0025",
+"F42A-l0025"
+]
+]
+},
+"4239dcd1d8ad39451c61e63363ba43bf0743fa58": {
+"confidence": 0.95,
+"rationale": "B-l0008 and B-l0009 form a single verse in witness B that is split across two lines due to hyphenation ('ver- treibt'). Witness C contains this same verse as a single line C-l0008. Therefore, B-l0008 and C-l0008 are aligned. B-l0009 is the second half of the split line in B and has no separate corresponding line in C, so it stands alone in the alignment structure relative to C's single line, or rather, the row for the second part of the verse in B is empty in C. However, standard alignment usually groups the split lines of one witness against the single line of the other. Let's refine: The verse is 'und die vil stärkern thier von seinem Näst vertreibt.' In B, it is 'und die vil stärkern thier von seinem Näst ver-' (l0008) and 'treibt.' (l0009). In C, it is 'und die vil stärkern thier von seinem Näst vertreibt.' (l0008). Thus, B-l0008 and B-l0009 correspond to C-l0008. The prompt asks to put lines that correspond into one row. So the row should contain B-l0008, B-l0009, and C-l0008? Or is it one row per verse? 'Put the lines that correspond into one row'. Yes, all lines forming the same verse go in one row. So Row 2 is [B-l0008, B-l0009, C-l0008]. Row 1 is [B-l0007, C-l0007].",
+"rows": [
+[
+"B-l0007",
+"C-l0007"
+],
+[
+"B-l0008",
+"C-l0008"
+],
+[
+"B-l0009"
+]
+]
+},
+"42c9d8b255a7bbde3b99a43047484b9277b2f269": {
+"confidence": 1.0,
+"rationale": "The texts are parallel prose paragraphs from different editions. A-l0006 and A-l0007 correspond to the first and second halves of the combined paragraph found in B-l0006 and C-l0006, respectively, based on content matching (confession of interest vs. musical arrangement details).",
+"rows": [
+[
+"A-l0005",
+"B-l0005",
+"C-l0005"
+],
+[
+"A-l0006",
+"B-l0006",
+"C-l0006"
+],
+[
+"A-l0007",
+"B-l0007",
+"C-l0007"
+],
+[
+"A-l0008",
+"B-l0008",
+"C-l0008"
+]
+]
+},
+"456f23158c570bc1ec092300e5295abe370323f6": {
+"confidence": 0.95,
+"rationale": "F42A is a condensed version; its first two lines correspond to A/B/C lines 1-2, and its final line corresponds to A/B/C line 7. The middle stanza (lines 3-6) is absent in F42A.",
+"rows": [
+[
+"A-l0071",
+"B-l0071",
+"C-l0071",
+"F42A-l0071"
+],
+[
+"A-l0072",
+"B-l0072",
+"C-l0072",
+"F42A-l0072"
+],
+[
+"A-l0073",
+"B-l0073",
+"C-l0073"
+],
+[
+"A-l0074",
+"B-l0074",
+"C-l0074"
+],
+[
+"A-l0075",
+"B-l0075",
+"C-l0075"
+],
+[
+"A-l0076",
+"B-l0076",
+"C-l0076"
+],
+[
+"A-l0077",
+"B-l0077",
+"C-l0077",
+"F42A-l0073"
+]
+]
+},
+"45e9389b7d1899a32f24d41647d13c43a06b95c5": {
+"confidence": 0.95,
+"rationale": "B-l0318 and B-l0319 form a single verse in B that corresponds to the single line C-l0288. B-l0320 is a fragment 'Be-' which aligns with the start of the heading 'Beſchließlicher Wunſch' in C-h002. The remaining lines in C have no corresponding lines in the provided excerpt of B.",
+"rows": [
+[
+"B-l0318",
+"B-l0319",
+"C-l0288"
+],
+[
+"B-l0320",
+"C-h002"
+],
+[
+"C-l0289"
+],
+[
+"C-l0290"
+],
+[
+"C-l0291"
+],
+[
+"C-l0292"
+],
+[
+"C-l0293"
+],
+[
+"C-l0294"
+],
+[
+"C-l0295"
+],
+[
+"C-l0296"
+]
+]
+},
+"4618f2407a7ce582993cb61988e01386773a2c0f": {
+"confidence": 1.0,
+"rationale": "B and C are identical in text and order. D contains only the final line which matches the last line of B and C. The stanza number in B stands alone as D and C do not provide a corresponding number in the provided snippet.",
+"rows": [
+[
+"B-l0005",
+"C-l0005"
+],
+[
+"B-l0006",
+"C-l0006"
+],
+[
+"B-l0007",
+"C-l0007"
+],
+[
+"B-l0008",
+"C-l0008"
+],
+[
+"B-l0009",
+"C-l0009"
+],
+[
+"B-h002"
+],
+[
+"B-l0010",
+"C-l0010",
+"D-l0002"
+]
+]
+},
+"468beb41e7cc9888bb6881729426fbdd7ce4cb07": {
+"confidence": 1.0,
+"rationale": "Lines correspond by identical content with minor spelling variations (schertzen/sonder schertzen).",
+"rows": [
+[
+"A-l0034",
+"B-l0035",
+"C-l0034"
+],
+[
+"A-l0035",
+"B-l0036",
+"C-l0035"
+],
+[
+"A-l0036",
+"B-l0037",
+"C-l0036"
+]
+]
+},
+"48fdff3d7ef3f7f258ff48cbe2e2e23c195577d5": {
+"confidence": 1.0,
+"rationale": "Witnesses A and B are nearly identical with minor spelling variations (e.g., 'wann' vs 'wan', 'geſinnet gleich' vs 'geleichen sinns'). Witness D contains only the final line, which matches the last line of A and B.",
+"rows": [
+[
+"A-h001",
+"B-h001"
+],
+[
+"A-l0001",
+"B-l0001"
+],
+[
+"A-l0002",
+"B-l0002"
+],
+[
+"A-l0003",
+"B-l0003"
+],
+[
+"A-l0004",
+"B-l0004"
+],
+[
+"A-l0005",
+"B-l0005"
+],
+[
+"A-l0006",
+"B-l0006",
+"D-l0001"
+]
+]
+},
+"4a4d63c06cb7712b83bdc43e1ddb2469a8468977": {
+"confidence": 0.95,
+"rationale": "The witnesses share the same stanza structure and rhyme scheme. While the specific locations (Baden vs. Urdorf) and some phrasing differ, the lines correspond positionally and functionally within the poem's narrative flow (intro, location, source, effect, purpose, conclusion).",
+"rows": [
+[
+"B-l0001",
+"C-l0001"
+],
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"B-l0004",
+"C-l0004"
+],
+[
+"B-l0005",
+"C-l0005"
+],
+[
+"B-l0006",
+"C-l0006"
+],
+[
+"B-l0007",
+"C-l0007"
+],
+[
+"B-l0008",
+"C-l0008"
+],
+[
+"B-l0009",
+"C-l0009"
+]
+]
+},
+"4b7b32e7bfca25f68251c6fdefe5da8d578b9f39": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same three verses with minor orthographic and syntactic variations.",
+"rows": [
+[
+"A-l0064",
+"B-l0064",
+"C-l0064",
+"F42A-l0064"
+],
+[
+"A-l0065",
+"B-l0065",
+"C-l0065",
+"F42A-l0065"
+],
+[
+"A-l0066",
+"B-l0066",
+"C-l0066",
+"F42A-l0066"
+]
+]
+},
+"4ee1399b4b2d35f05bb9cf2a53e26cb527212e09": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three concluding lines with minor orthographic and lexical variations (e.g., 'erdencken' vs 'erdenken', 'Friden' vs 'frid'). The semantic content and structure align perfectly line-by-line.",
+"rows": [
+[
+"A-l0121",
+"B-l0121",
+"C-l0121",
+"F42A-l0113"
+],
+[
+"A-l0122",
+"B-l0122",
+"C-l0122",
+"F42A-l0114"
+],
+[
+"A-l0123",
+"B-l0123",
+"C-l0123",
+"F42A-l0115"
+]
+]
+},
+"4ee884eacccf0d6d884b68a7b9fefcefad0252bc": {
+"confidence": 0.95,
+"rationale": "Lines 6-8 correspond semantically and structurally across witnesses, despite minor textual variations in B. Line 9 is a unique heading in B.",
+"rows": [
+[
+"B-l0006",
+"C-l0006",
+"D-l0006"
+],
+[
+"B-l0007",
+"C-l0007",
+"D-l0007"
+],
+[
+"B-l0008",
+"C-l0008",
+"D-l0008"
+],
+[
+"B-l0009"
+]
+]
+},
+"4fbdf3d0e94815f2e9b8149cc25c5dda10686afb": {
+"confidence": 0.98,
+"rationale": "All witnesses share the same three verses with minor orthographic or lexical variations (e.g., 'anderweg' vs 'ander art', 'Ehrenfest' vs 'Ehrenfaest'). The semantic content and structure align perfectly line-by-line.",
+"rows": [
+[
+"A-l0006",
+"B-l0006",
+"C-l0006",
+"D-l0006",
+"E42A-l0006"
+],
+[
+"A-l0007",
+"B-l0007",
+"C-l0007",
+"D-l0007",
+"E42A-l0007"
+],
+[
+"A-l0008",
+"B-l0008",
+"C-l0008",
+"D-l0008",
+"E42A-l0008"
+]
+]
+},
+"528e918809286604f2012e0a10172f35fce41c68": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical text for both lines, differing only in punctuation and capitalization.",
+"rows": [
+[
+"A-l0090",
+"B-l0090",
+"C-l0090"
+],
+[
+"A-l0091",
+"B-l0091",
+"C-l0091"
+]
+]
+},
+"52d4f7593c3166f5c53c17e2952ff669e7dd92e2": {
+"confidence": 1.0,
+"rationale": "All witnesses contain identical text for the heading and the two verse lines, with only minor spacing variations in witness D.",
+"rows": [
+[
+"A-h005",
+"B-h005",
+"D-h005"
+],
+[
+"A-l0017",
+"B-l0017",
+"D-l0017"
+],
+[
+"A-l0018",
+"B-l0018",
+"D-l0018"
+]
+]
+},
+"53ccd9beac952c3c0b1d7d9198af059d28b68b11": {
+"confidence": 1.0,
+"rationale": "B-l0002 and C-l0002 are identical. C-l0003 and C-l0004 have no corresponding lines in witness B.",
+"rows": [
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"C-l0003"
+],
+[
+"C-l0004"
+]
+]
+},
+"5571e95f63ddd35adfd4d8aa9816d383206cc4ad": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same six verses with only minor orthographic or lexical variations (e.g., 'dann' vs 'dan', 'Schoͤpfer' vs 'hoͤchſte Herꝛ').",
+"rows": [
+[
+"A-l0055",
+"B-l0055",
+"C-l0055",
+"F42A-l0055"
+],
+[
+"A-l0056",
+"B-l0056",
+"C-l0056",
+"F42A-l0056"
+],
+[
+"A-l0057",
+"B-l0057",
+"C-l0057",
+"F42A-l0057"
+],
+[
+"A-l0058",
+"B-l0058",
+"C-l0058",
+"F42A-l0058"
+],
+[
+"A-l0059",
+"B-l0059",
+"C-l0059",
+"F42A-l0059"
+],
+[
+"A-l0060",
+"B-l0060",
+"C-l0060",
+"F42A-l0060"
+]
+]
+},
+"55f014770a5b135abf705e956ae8bcd6325f2f7c": {
+"confidence": 1.0,
+"rationale": "B splits the single line found in C into two lines; headings correspond by stanza number.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"B-l0001",
+"B-l0002",
+"C-l0001"
+]
+]
+},
+"567f520b731bfd9744823e8921d0fe063c4ba7a0": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain the same four lines with only minor orthographic or lexical variations (e.g., 'bezeugen' vs 'alß zeugen', 'weyßheit' vs 'vorſicht'). The content and order align perfectly.",
+"rows": [
+[
+"A-l0073",
+"B-l0073",
+"D-l0073"
+],
+[
+"A-l0074",
+"B-l0074",
+"D-l0074"
+],
+[
+"A-l0075",
+"B-l0075",
+"D-l0075"
+],
+[
+"A-l0076",
+"B-l0076",
+"D-l0076"
+]
+]
+},
+"568f259ad8618cd8c7d461c3ea46640fe8c82288": {
+"confidence": 1.0,
+"rationale": "C-l0077 and D-l0077 are identical verse lines. D-l0078 is a colophon/imprint line unique to witness D.",
+"rows": [
+[
+"C-l0077",
+"D-l0077"
+],
+[
+"D-l0078"
+]
+]
+},
+"5787524d0282b8cc7243c6f11b14979fae381bd0": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical or minor respellings across all three witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"57f689caa67aada4eb37b4a9d4b5ce8083b1f1ee": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical or near-identical across all witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"5854b1a36a366e301eafd2b8f855b8bdb17b6f70": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical or orthographically variant lines corresponding to the same verses.",
+"rows": [
+[
+"A-l0015",
+"B-l0015",
+"C-l0015"
+],
+[
+"A-l0016",
+"B-l0016",
+"C-l0016"
+],
+[
+"A-l0017",
+"B-l0017",
+"C-l0017"
+]
+]
+},
+"5b09b561da9889509818d193cf096f3fb2df6aef": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same four verses of the poem 'Christenkampf' with minor orthographic and lexical variations (e.g., 'hellen' vs 'höllen', 'widerstreben' vs 'wider streben'). The headings correspond to the same poem title and number (though C uses a different number, the title matches). The line content aligns perfectly across all four witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"Es.a.A-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"Es.a.A-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"Es.a.A-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003",
+"Es.a.A-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004",
+"Es.a.A-l0004"
+]
+]
+},
+"5d0b0eda4cd7ce2fed1fe220cc761ea815997d0a": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same stanza heading and two corresponding verse lines with minor orthographic and grammatical variations.",
+"rows": [
+[
+"A-h024",
+"B-h024",
+"C-h024",
+"D-h024"
+],
+[
+"A-l0091",
+"B-l0091",
+"C-l0091",
+"D-l0091"
+],
+[
+"A-l0092",
+"B-l0092",
+"C-l0092",
+"D-l0092"
+]
+]
+},
+"5f73c7e45efefa4e66ca14a6e43ff6bdbb356406": {
+"confidence": 1.0,
+"rationale": "All witnesses share identical stanza numbers and verse lines with only minor orthographic variations (e.g., hyphenation, umlauts).",
+"rows": [
+[
+"A-h006",
+"B-h006",
+"D-h006"
+],
+[
+"A-l0021",
+"B-l0021",
+"D-l0021"
+],
+[
+"A-l0022",
+"B-l0022",
+"D-l0022"
+]
+]
+},
+"5fce3bde670a6df140bca64833ba2a83698f83f3": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are semantically identical across all three witnesses, with only minor orthographic variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"D-l0001"
+]
+]
+},
+"60401af979de558244171584562a31380f97af43": {
+"confidence": 0.95,
+"rationale": "B-h063 is the stanza number corresponding to the start of C-l0249. B-l0249 and the first part of C-l0249 are the same verse, but C combines the number and the first line. B-l0250 and C-l0250 are the second line of the stanza with minor spelling variations (hoͤchſtem vs zu hoͤchſtem, gewerren vs gewerꝛen). Note: C-l0249 contains both the number and the first line, so it is paired with the number in B, leaving B-l0249 to stand alone or be paired with the text part of C-l0249. However, the instruction says 'A witness may have no line in a row... or two or more consecutive lines'. Here C-l0249 is a single line ID containing two logical units (number + verse 1). B has them separate. It is best to align the number B-h063 with C-l0249 (as it contains the number) and B-l0249 with... wait. If C-l0249 is one ID, I cannot split it. I must pair B-h063 with C-l0249? No, that leaves B-l0249 unpaired with the text of C-l0249. Let's look closer. C-l0249 is '63. Der HERR...'. B-h063 is 'LXIII.'. B-l0249 is 'Der HERR...'. These are the same content. The prompt says 'Put the lines that correspond into one row'. If I put B-h063 and C-l0249 in a row, I am pairing a number with a number+line. If I put B-l0249 and C-l0249 in a row, I am pairing a line with a number+line. Usually, headers are aligned with headers. But C-l0249 is a single line ID. I will align B-h063 with C-l0249 because it contains the stanza marker, and B-l0249 will be in a row by itself? No, that breaks the 'same verse' rule. Let's reconsider. Maybe C-l0249 corresponds to B-l0249? And B-h063 stands alone? Or B-h063 corresponds to the '63.' part of C-l0249? Since I can't split C-l0249, I have to choose the best fit. The text 'Der HERR...' is the main content. The number is secondary. However, B-h063 is *only* a number. C-l0249 is *mostly* text. It is more likely that B-l0249 corresponds to C-l0249 (the text part) and B-h063 stands alone or corresponds to the number part. But I can't split. Let's look at the next line. B-l0250 and C-l0250 are clearly the second line. So the structure is: Row 1: Number/Start. Row 2: Line 1. Row 3: Line 2. In B: h063, l0249, l0250. In C: l0249 (num+line1), l0250 (line2). If I pair B-h063 with C-l0249, I am pairing a number with a line. If I pair B-l0249 with C-l0249, I am pairing a line with a line+number. The latter is semantically closer for the verse text. But B-h063 is left alone. Is that allowed? 'A witness may have no line in a row'. Yes. So Row 1: [B-h063] (standalone header). Row 2: [B-l0249, C-l0249] (Verse 1, C has extra number). Row 3: [B-l0250, C-l0250] (Verse 2). This seems the most logical interpretation of 'correspond'. The number in C is an artifact of the line break/formatting. The core content of C-l0249 is the verse. The core content of B-l0249 is the verse. They match. B-h063 is a header. It has no direct counterpart in C as a separate line, so it stands alone.",
+"rows": [
+[
+"B-h063",
+"C-l0249"
+],
+[
+"B-l0249"
+],
+[
+"B-l0250",
+"C-l0250"
+]
+]
+},
+"6216fe3a752ed48369dafc067580b3f44150bb56": {
+"confidence": 1.0,
+"rationale": "C-l0024 and E54C-l0024 are identical verse lines. C-l0025 is a colophon/heading unique to witness C.",
+"rows": [
+[
+"C-l0024",
+"E54C-l0024"
+],
+[
+"C-l0025"
+]
+]
+},
+"621d0394b36705465d8e3e60e83979da2ef7be45": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with only minor orthographic or lexical variations (e.g., 'unserm' vs 'eignem', 'nnd' typo).",
+"rows": [
+[
+"A-l0081",
+"B-l0081",
+"C-l0081",
+"D-l0081"
+],
+[
+"A-l0082",
+"B-l0082",
+"C-l0082",
+"D-l0082"
+],
+[
+"A-l0083",
+"B-l0083",
+"C-l0083",
+"D-l0083"
+]
+]
+},
+"63128e168373c87a049569a41f751a8f34e93264": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three lines with minor orthographic variations (e.g., zuͦvermehren vs zuvermehren, sich vermehren). The content matches perfectly line by line.",
+"rows": [
+[
+"B-l0041",
+"C-l0041",
+"D-l0043",
+"N-l0054"
+],
+[
+"B-l0042",
+"C-l0042",
+"D-l0044",
+"N-l0055"
+],
+[
+"B-l0043",
+"C-l0043",
+"D-l0045",
+"N-l0056"
+]
+]
+},
+"637f615d93a473fa866d085aa6b0f080bbe88bbb": {
+"confidence": 1.0,
+"rationale": "Headings are grouped by identical text (A/B) and variant text (C/D). The first verse line is identical in meaning and structure across all four witnesses, with only minor orthographic differences (ein vs ein').",
+"rows": [
+[
+"A-h001",
+"B-h001"
+],
+[
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"66c3bd7ea257f4e57b63487d3dffbbcb1dfc854a": {
+"confidence": 0.95,
+"rationale": "B splits the first verse into two lines due to hyphenation of 'HERREN', while C keeps it as one line with stanza number. The second verse corresponds directly.",
+"rows": [
+[
+"B-l0277",
+"B-l0278",
+"C-l0249"
+],
+[
+"B-l0279",
+"C-l0250"
+]
+]
+},
+"678232fdf35c45cf4254ea4cffe4b7d46f50bda5": {
+"confidence": 0.98,
+"rationale": "Witness A is a shorter variant lacking the four lines of prayer found in B, C, and D. The final line in A corresponds to the final line in the other witnesses, despite the verb change (Gib vs Schaff) and minor spelling differences.",
+"rows": [
+[
+"A-l0021",
+"B-l0021",
+"C-l0021",
+"D-l0022"
+],
+[
+"B-l0022",
+"C-l0022",
+"D-l0023"
+],
+[
+"B-l0023",
+"C-l0023",
+"D-l0024"
+],
+[
+"B-l0024",
+"C-l0024",
+"D-l0025"
+],
+[
+"B-l0025",
+"C-l0025",
+"D-l0026"
+],
+[
+"A-l0022",
+"B-l0026",
+"C-l0026",
+"D-l0027"
+]
+]
+},
+"6acac825407926effcf8eab3e936404f2b8c4747": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same heading and the first two lines of the poem; D only contains the heading.",
+"rows": [
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003"
+]
+]
+},
+"6b82afb13ed0109b3d0daaffaf591b3a36dd4c59": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; lines listed in order.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+]
+]
+},
+"6ea5d36dafdf359fe8045b9e4981731b50324a16": {
+"confidence": 1.0,
+"rationale": "Lines correspond semantically and structurally, with minor spelling and preposition variations.",
+"rows": [
+[
+"B-l0249",
+"C-l0249"
+],
+[
+"B-l0250",
+"C-l0250"
+]
+]
+},
+"6fc7c4ad24a7ef2a2208fab5804b5a6eaf77b5a7": {
+"confidence": 1.0,
+"rationale": "Witnesses A, B, and C contain identical text for the first four lines. Witness D contains a completely different stanza (comparing life to a bubble) that does not correspond to the text in A, B, or C, so its lines stand alone.",
+"rows": [
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004"
+],
+[
+"A-l0005",
+"B-l0005",
+"C-l0005"
+],
+[
+"D-l0004"
+],
+[
+"D-l0005"
+],
+[
+"D-l0006"
+],
+[
+"D-l0007"
+]
+]
+},
+"6fff1751c8207338342dbaae576346af8fc613f1": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical in content across all three witnesses, with only minor typographical variations in the heading number and apostrophe usage.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"708e971e53d7dfa14e9b3106cddfd3f35798aa10": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same four verses with minor orthographic or lexical variations (e.g., 'Reech' vs 'Reeche', 'freylich' vs 'freilich', 'Salomon' added in F42A).",
+"rows": [
+[
+"A-l0040",
+"B-l0040",
+"C-l0040",
+"F42A-l0040"
+],
+[
+"A-l0041",
+"B-l0041",
+"C-l0041",
+"F42A-l0041"
+],
+[
+"A-l0042",
+"B-l0042",
+"C-l0042",
+"F42A-l0042"
+],
+[
+"A-l0043",
+"B-l0043",
+"C-l0043",
+"F42A-l0043"
+]
+]
+},
+"71663d15d13529390ef020771f3182b2cee3af20": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same five verses with only minor orthographic or minor rewording variations (e.g., 'wilt' vs 'wilst', 'S. Paulus' vs 'St. Paulus', 'zuͦgleich' vs 'zugleich'). The stanza number '4.' in E42A-l0025 is part of the line content in that witness and aligns with the start of the verse in others.",
+"rows": [
+[
+"A-l0023",
+"B-l0023",
+"C-l0023",
+"D-l0023",
+"E42A-l0023"
+],
+[
+"A-l0024",
+"B-l0024",
+"C-l0024",
+"D-l0024",
+"E42A-l0024"
+],
+[
+"A-l0025",
+"B-l0025",
+"C-l0025",
+"D-l0025",
+"E42A-l0025"
+],
+[
+"A-l0026",
+"B-l0026",
+"C-l0026",
+"D-l0026",
+"E42A-l0026"
+],
+[
+"A-l0027",
+"B-l0027",
+"C-l0027",
+"D-l0027",
+"E42A-l0027"
+]
+]
+},
+"746fd19fe1af39d085cab74b6834a80ffda53046": {
+"confidence": 1.0,
+"rationale": "Headings match by title and stanza number; verse lines are identical.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"74c5caeed952c3138678e9e3767283127b32f40f": {
+"confidence": 1.0,
+"rationale": "Witnesses A, B, and C have identical text. Witness D splits the same verses into two lines each due to line breaks/hyphenation.",
+"rows": [
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001",
+"D-l0002"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"D-l0003",
+"D-l0004"
+]
+]
+},
+"79c27d51bf72856cb1e0f9c282c891fbfcc359db": {
+"confidence": 0.98,
+"rationale": "A lacks the four lines present in B, C, and D between the first and last lines. The final line in A matches the final line in the other witnesses, while the intermediate lines are unique to B, C, and D.",
+"rows": [
+[
+"A-l0021",
+"B-l0021",
+"C-l0021",
+"D-l0021"
+],
+[
+"B-l0022",
+"C-l0022",
+"D-l0022"
+],
+[
+"B-l0023",
+"C-l0023",
+"D-l0023"
+],
+[
+"B-l0024",
+"C-l0024",
+"D-l0024"
+],
+[
+"B-l0025",
+"C-l0025",
+"D-l0025"
+],
+[
+"A-l0022",
+"B-l0026",
+"C-l0026",
+"D-l0026"
+]
+]
+},
+"7a095145fe3f0bfbfb14dc7ae2be5aae415c2588": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical verse lines with only minor orthographic variations (e.g., zuͦgleiche vs zu gleiche, ewer vs euer/eure) and a stanza number in C.",
+"rows": [
+[
+"A-l0036",
+"B-l0036",
+"C-l0036"
+],
+[
+"A-l0037",
+"B-l0037",
+"C-l0037"
+],
+[
+"A-l0038",
+"B-l0038",
+"C-l0038"
+]
+]
+},
+"7ab30304ffdb49327fb6ae17003cdebda9c0f629": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same two verses with minor spelling variations ('ohne' vs 'sonder') and a stanza number in C.",
+"rows": [
+[
+"A-l0128",
+"B-l0128",
+"C-l0128",
+"D-l0128"
+],
+[
+"A-l0129",
+"B-l0129",
+"C-l0129",
+"D-l0129"
+]
+]
+},
+"7b34e4cd27b9ff943d1a0b34b1f5e1d79c6367e4": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical text for the heading and the first three lines of the poem, with only minor typographical variations in the heading (spacing of 'hertzhafftem'). The lines correspond perfectly in content and order.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003"
+]
+]
+},
+"7bd7385c3ca50fb0b64b348503aca8b0482198f3": {
+"confidence": 1.0,
+"rationale": "Lines A, B, and C are identical. F42A contains a reworded version of the same content, splitting the concepts of 'Hanna's beginning' and 'Susanna's beauty/Hester's chastity' into two lines that correspond to the two lines in the other witnesses.",
+"rows": [
+[
+"A-l0118",
+"B-l0118",
+"C-l0118",
+"F42A-l0110"
+],
+[
+"A-l0119",
+"B-l0119",
+"C-l0119",
+"F42A-l0111"
+]
+]
+},
+"7d2e836e38ca52a2fedb359afba9d947ae56f244": {
+"confidence": 0.95,
+"rationale": "B-l0288 and C-l0288 are identical. B-l0289 is a fragment 'Be-' which aligns with the start of the heading 'Beſchließlicher Wunſch' in C-h002. The remaining lines in C form a new stanza not present in the provided fragment of B.",
+"rows": [
+[
+"B-l0288",
+"C-l0288"
+],
+[
+"B-l0289",
+"C-h002"
+],
+[
+"C-l0289"
+],
+[
+"C-l0290"
+],
+[
+"C-l0291"
+],
+[
+"C-l0292"
+],
+[
+"C-l0293"
+],
+[
+"C-l0294"
+],
+[
+"C-l0295"
+],
+[
+"C-l0296"
+]
+]
+},
+"7dba8ef45101f11de9f5ea7f8aa542eae5282395": {
+"confidence": 1.0,
+"rationale": "The lines are identical in content across all three witnesses, with only minor typographical variations in spacing and umlauts.",
+"rows": [
+[
+"B-l0238",
+"C-l0237",
+"D-l0237"
+],
+[
+"B-l0239",
+"C-l0238",
+"D-l0238"
+],
+[
+"B-l0240",
+"C-l0239",
+"D-l0239"
+]
+]
+},
+"8034d2be5a7288e90945e2cd41f1fd6921c073eb": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic and lexical variations (e.g., 'jederzeit' vs 'iiederzeit', 'ewre' vs 'eure', 'zuͦ' vs 'zu'). The content and order align perfectly across all four editions.",
+"rows": [
+[
+"A-l0015",
+"B-l0015",
+"C-l0015",
+"Es.a.A-l0015"
+],
+[
+"A-l0016",
+"B-l0016",
+"C-l0016",
+"Es.a.A-l0016"
+],
+[
+"A-l0017",
+"B-l0017",
+"C-l0017",
+"Es.a.A-l0017"
+]
+]
+},
+"82839c60631bbe4411aa9b7156f1268fab1d8c69": {
+"confidence": 1.0,
+"rationale": "The lines are identical in content and order, with only minor orthographic variations (e.g., 'Sant' vs 'Sãt').",
+"rows": [
+[
+"C-l0026",
+"D-l0020"
+],
+[
+"C-l0027",
+"D-l0021"
+],
+[
+"C-l0028",
+"D-l0022"
+]
+]
+},
+"86536138fb414a0a1ad8b2f5b332838bc6bbb195": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain the same three verses with only minor orthographic or lexical variations (e.g., 'unserm' vs 'eignem', 'nnd' typo).",
+"rows": [
+[
+"A-l0081",
+"B-l0081",
+"D-l0081"
+],
+[
+"A-l0082",
+"B-l0082",
+"D-l0082"
+],
+[
+"A-l0083",
+"B-l0083",
+"D-l0083"
+]
+]
+},
+"88007c0e66369108922ae49b8d84021a983a1d28": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical headings and the first two lines of the poem, with only minor orthographic variations (e.g., 'weis' vs 'weise', spacing). The lines correspond directly in content and order.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+]
+]
+},
+"8d686bcbb2abba7abb449ab6e742df304a47ac12": {
+"confidence": 1.0,
+"rationale": "The lines are identical in content and order, with only minor typographical variations in the abbreviation of 'HERREN'.",
+"rows": [
+[
+"C-l0040",
+"D-l0040"
+],
+[
+"C-l0041",
+"D-l0041"
+],
+[
+"C-l0042",
+"D-l0042"
+]
+]
+},
+"8d989da91d7b8f265517fc6068a208499fe9f889": {
+"confidence": 0.95,
+"rationale": "D-l0001 matches the text of C-l0007 exactly. The other lines in C have no corresponding lines in D.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+],
+[
+"C-l0003"
+],
+[
+"C-l0004"
+],
+[
+"C-l0005"
+],
+[
+"C-l0006"
+],
+[
+"C-l0007",
+"D-l0001"
+]
+]
+},
+"8e730e4fa330af91e5d1639fae0dfdf21488eac3": {
+"confidence": 0.98,
+"rationale": "Headings match. D-l0001 is a table of contents line unique to D. N-l0001 is a unique introductory couplet in N. The final two lines are identical in content and structure across both witnesses.",
+"rows": [
+[
+"D-h001",
+"N-h001"
+],
+[
+"D-l0001"
+],
+[
+"N-l0001"
+],
+[
+"D-l0002",
+"N-l0002"
+],
+[
+"D-l0003",
+"N-l0003"
+]
+]
+},
+"8ec1b7d226e6cd6fee4364d0adb66f77199fc67e": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic and syntactic variations.",
+"rows": [
+[
+"A-l0030",
+"B-l0030",
+"C-l0030",
+"F42A-l0030"
+],
+[
+"A-l0031",
+"B-l0031",
+"C-l0031",
+"F42A-l0031"
+],
+[
+"A-l0032",
+"B-l0032",
+"C-l0032",
+"F42A-l0032"
+]
+]
+},
+"9008f24d694bcfe7a6a30c3ef7382fa5852da8bf": {
+"confidence": 0.95,
+"rationale": "Lines are paired by semantic and structural correspondence in the first stanza; B-h002 is a stanza number with no counterpart in C.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"B-l0001",
+"C-l0001"
+],
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"B-l0004",
+"C-l0004"
+],
+[
+"B-l0005",
+"C-l0005"
+],
+[
+"B-l0006",
+"C-l0006"
+],
+[
+"B-l0007",
+"C-l0007"
+],
+[
+"B-l0008",
+"C-l0008"
+],
+[
+"B-h002"
+]
+]
+},
+"905fd9c171d94655b9cacb8822aad16e481a2897": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same text for both lines, with only minor punctuation or capitalization differences in the first line.",
+"rows": [
+[
+"B-l0041",
+"C-l0041",
+"D-l0041"
+],
+[
+"B-l0042",
+"C-l0042",
+"D-l0042"
+]
+]
+},
+"939b9058b82575058ce6c48e447f18d1711ad10e": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic and syntactic variations.",
+"rows": [
+[
+"A-l0029",
+"B-l0029",
+"C-l0029",
+"D-l0029",
+"E42A-l0029"
+],
+[
+"A-l0030",
+"B-l0030",
+"C-l0030",
+"D-l0030",
+"E42A-l0030"
+],
+[
+"A-l0031",
+"B-l0031",
+"C-l0031",
+"D-l0031",
+"E42A-l0031"
+]
+]
+},
+"946e6a25b25d24e1dc6c374f6793bd8aae943216": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same sequence of verses with minor orthographic and lexical variations.",
+"rows": [
+[
+"A-l0107",
+"B-l0107",
+"C-l0107",
+"F42A-l0099"
+],
+[
+"A-l0108",
+"B-l0108",
+"C-l0108",
+"F42A-l0100"
+],
+[
+"A-l0109",
+"B-l0109",
+"C-l0109",
+"F42A-l0101"
+],
+[
+"A-l0110",
+"B-l0110",
+"C-l0110",
+"F42A-l0102"
+],
+[
+"A-l0111",
+"B-l0111",
+"C-l0111",
+"F42A-l0103"
+],
+[
+"A-l0112",
+"B-l0112",
+"C-l0112",
+"F42A-l0104"
+],
+[
+"A-l0113",
+"B-l0113",
+"C-l0113",
+"F42A-l0105"
+]
+]
+},
+"96f391105c4f80c9124bb3042d01bda17a4de53e": {
+"confidence": 0.95,
+"rationale": "D-l0004-0006 align with N-l0004-0006 as they form the same verse unit. D-l0007 is the final line of that verse in D, but N splits the verse differently or has a different line break, leaving D-l0007 unpaired with a specific N line in the immediate sequence provided (N-l0006 ends the phrase 'kleider fleußt' in N, while D-l0007 is 'und auf die kleider fleußt' which corresponds to the end of N-l0006). Wait, looking closer: D-l0004-0007 is one stanza/verse block. N-l0004-0006 is the same text but broken into 3 lines. D-l0004='sie riecht...', N-l0004='sie riecht... den man'. D-l0005='den man auf Aron...', N-l0005='auf Aron... in'. D-l0006='und der vom haubt...', N-l0006='barte... fleußt'. D-l0007='und auf die kleider fleußt'. The text in D-l0004-0007 is 'sie riecht nach balſams arte/ den man auf Aron geußt/ und der vom haubt in barte/ und auf die kleider fleußt.' The text in N-l0004-0006 is 'sie riecht nach balſams arte/ den man auf Aron geußt/ und der vom haubt in barte/ und auf die kleider fleußt.' It seems N-l0004-0006 contains the exact same content as D-l0004-0007, just with different line breaks. Specifically, D-l0004 matches N-l0004. D-l0005 matches N-l0005. D-l0006 matches N-l0006. D-l0007 is the remainder of the verse in D, but N-l0006 already contains 'und auf die kleider fleußt'. Let's re-read carefully. D-l0006: 'und der vom haubt in barte/'. D-l0007: 'und auf die kleider fleußt.' N-l0005: 'auf Aron geußt/ und der vom haubt in'. N-l0006: 'barte/ und auf die kleider fleußt.' So D-l0004 ~ N-l0004. D-l0005 ~ N-l0005. D-l0006 ~ N-l0006 (partially). D-l0007 is the second half of N-l0006? No, N-l0006 is a single line id. The prompt says 'A witness may have... two or more consecutive lines (a verse broken over two lines...)'. This implies I should group lines that form the same verse. However, the output format is a list of lists of line IDs. If D has 4 lines for a verse and N has 3 lines for the same verse, how do I align them? Usually, this task asks for line-by-line correspondence. If the line breaks differ, I align the lines that share the most content. D-l0004 and N-l0004 share 'sie riecht nach balſams arte'. D-l0005 and N-l0005 share 'den man auf Aron geußt'. D-l0006 and N-l0006 share 'und der vom haubt in barte'. D-l0007 'und auf die kleider fleußt' is contained in N-l0006. Since N-l0006 is already paired with D-l0006, and I must use every ID exactly once, D-l0007 has no corresponding line in N (N lacks that specific line break). Similarly, N-l0007-0011 are new text not in D. D-l0008-0012 are new text not in N. So D-l0007 stands alone. N-l0007-0011 stand alone (or grouped if they form a verse, but they are distinct lines). The prompt asks to put lines that correspond into one row. If they don't correspond, they stand alone. D-l0007 does not correspond to a unique line in N, so it stands alone. N-l0007-0011 do not correspond to D, so they stand alone. D-l0008-0012 do not correspond to N, so they stand alone.",
+"rows": [
+[
+"D-l0004",
+"N-l0004"
+],
+[
+"D-l0005",
+"N-l0005"
+],
+[
+"D-l0006",
+"N-l0006"
+],
+[
+"D-l0007"
+],
+[
+"D-l0008"
+],
+[
+"D-l0009"
+],
+[
+"D-l0010"
+],
+[
+"D-l0011"
+],
+[
+"D-l0012"
+],
+[
+"N-l0007"
+],
+[
+"N-l0008"
+],
+[
+"N-l0009"
+],
+[
+"N-l0010"
+],
+[
+"N-l0011"
+]
+]
+},
+"9827ce4b4945dd93f5d1388292950fcae3c3529e": {
+"confidence": 1.0,
+"rationale": "Lines B-l0002 to B-l0004 are identical to C-l0002 to C-l0004 in content and order. C-l0005 is a unique heading/annotation in witness C with no counterpart in B.",
+"rows": [
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"B-l0004",
+"C-l0004"
+],
+[
+"C-l0005"
+]
+]
+},
+"9a4c2e1073207fccec6f09bffffe5ae3afe48ea5": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical or orthographically variant lines corresponding to the same three verses.",
+"rows": [
+[
+"B-l0046",
+"C-l0046",
+"D-l0046"
+],
+[
+"B-l0047",
+"C-l0047",
+"D-l0047"
+],
+[
+"B-l0048",
+"C-l0048",
+"D-l0048"
+]
+]
+},
+"9b50a45eda5a1bd68e82eadacf45de197870017f": {
+"confidence": 1.0,
+"rationale": "All witnesses contain identical text for the stanza number and the two verse lines, with only minor spacing variations in D.",
+"rows": [
+[
+"A-h005",
+"B-h005",
+"C-h005",
+"D-h005"
+],
+[
+"A-l0017",
+"B-l0017",
+"C-l0017",
+"D-l0017"
+],
+[
+"A-l0018",
+"B-l0018",
+"C-l0018",
+"D-l0018"
+]
+]
+},
+"9c669c1c2104519327d1dfb9e3c34ceeb9ad560c": {
+"confidence": 1.0,
+"rationale": "Lines correspond by identical or near-identical text ('lige wunde', 'mach [g]sunde', 'auf dir raſte') despite minor spelling variations and line number offsets.",
+"rows": [
+[
+"A-l0058",
+"B-l0059",
+"C-l0058",
+"D-l0058"
+],
+[
+"A-l0059",
+"B-l0060",
+"C-l0059",
+"D-l0059"
+],
+[
+"A-l0060",
+"B-l0061",
+"C-l0060",
+"D-l0060"
+]
+]
+},
+"9c72c4529a5cbe1a60e5e396533a2727f1f2ec02": {
+"confidence": 1.0,
+"rationale": "The lines are identical in content and order, with only minor typographical variations in spacing.",
+"rows": [
+[
+"A-l0019",
+"B-l0019"
+],
+[
+"A-l0020",
+"B-l0020"
+],
+[
+"A-l0021",
+"B-l0021"
+]
+]
+},
+"9f842c0b326f01004ba485a09b903fe4e5e0a61e": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same two lines of text with minor orthographic variations (e.g., 'fluͦch' vs 'fluch', 'hingnommen' vs 'hingenommen') and word order differences in the first line, but the semantic content and line breaks align perfectly.",
+"rows": [
+[
+"A-l0072",
+"B-l0072",
+"C-l0072",
+"D-l0072"
+],
+[
+"A-l0073",
+"B-l0073",
+"C-l0073",
+"D-l0073"
+]
+]
+},
+"a03dd48592caab43dc2361a981f981694eb66fc5": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same four lines of the poem with minor orthographic and lexical variations (e.g., 'gebliben' vs 'gewesen', 'tohr' vs 'tor'). The semantic content and structure align perfectly line-by-line.",
+"rows": [
+[
+"A-l0101",
+"B-l0101",
+"C-l0101",
+"F42A-l0093"
+],
+[
+"A-l0102",
+"B-l0102",
+"C-l0102",
+"F42A-l0094"
+],
+[
+"A-l0103",
+"B-l0103",
+"C-l0103",
+"F42A-l0095"
+],
+[
+"A-l0104",
+"B-l0104",
+"C-l0104",
+"F42A-l0096"
+]
+]
+},
+"a070f6c2b642bd17c830f92433bd54f55c8d820f": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical verse lines with only minor orthographic variations (e.g., bluͦm vs bluhm, thraͤnen vs threnen/trehnen, himmelsſahl vs himmels-ſal).",
+"rows": [
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004"
+]
+]
+},
+"a0de5d9ac52b7749a6eca56581957cc1497baebf": {
+"confidence": 1.0,
+"rationale": "All witnesses share the identical first line. The second lines are variations of the same verse, differing only by the addition of 'Seel' in witness C.",
+"rows": [
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"D-l0002"
+]
+]
+},
+"a242479922d9fdfc0678326fb3343008831acb01": {
+"confidence": 1.0,
+"rationale": "B splits the second verse into two lines (hyphenation) while C keeps it on one line; the stanza number in C aligns with the start of the next verse in B.",
+"rows": [
+[
+"B-l0144",
+"C-l0131"
+],
+[
+"B-l0145",
+"B-l0146",
+"C-l0132"
+],
+[
+"B-l0147",
+"C-l0133"
+]
+]
+},
+"a2e94c73a5fc2c6d2cf5945a39cda02eb5a35cc4": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same verse structure and content, with only minor spelling or word choice variations (magnetenkrafft vs gheime krafft) in the second line.",
+"rows": [
+[
+"A-l0008",
+"B-l0008",
+"C-l0008",
+"D-l0008"
+],
+[
+"A-l0009",
+"B-l0009",
+"C-l0009",
+"D-l0009"
+],
+[
+"A-l0010",
+"B-l0010",
+"C-l0010",
+"D-l0010"
+]
+]
+},
+"a4a37922415cf52374e20e8de98a380220bf20e9": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same three lines with minor orthographic and word-order variations.",
+"rows": [
+[
+"A-l0014",
+"B-l0014",
+"C-l0014",
+"D-l0014"
+],
+[
+"A-l0015",
+"B-l0015",
+"C-l0015",
+"D-l0015"
+],
+[
+"A-l0016",
+"B-l0016",
+"C-l0016",
+"D-l0016"
+]
+]
+},
+"a53da8c2c68d0b0e9d58f5f1d82a92f0279de002": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same six verses with minor orthographic and lexical variations (e.g., 'ehlich Liebe hafft' vs 'liebe sich befindt' in line 4, 'wil noch mehr' vs 'heißt' in line 5).",
+"rows": [
+[
+"A-l0089",
+"B-l0089",
+"C-l0089",
+"F42A-l0081"
+],
+[
+"A-l0090",
+"B-l0090",
+"C-l0090",
+"F42A-l0082"
+],
+[
+"A-l0091",
+"B-l0091",
+"C-l0091",
+"F42A-l0083"
+],
+[
+"A-l0092",
+"B-l0092",
+"C-l0092",
+"F42A-l0084"
+],
+[
+"A-l0093",
+"B-l0093",
+"C-l0093",
+"F42A-l0085"
+],
+[
+"A-l0094",
+"B-l0094",
+"C-l0094",
+"F42A-l0086"
+]
+]
+},
+"a73ec63d0a0cbce423d314fb969dc841850a9bae": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same five verses with minor orthographic or stylistic variations.",
+"rows": [
+[
+"A-l0013",
+"B-l0013",
+"C-l0013",
+"F42A-l0013"
+],
+[
+"A-l0014",
+"B-l0014",
+"C-l0014",
+"F42A-l0014"
+],
+[
+"A-l0015",
+"B-l0015",
+"C-l0015",
+"F42A-l0015"
+],
+[
+"A-l0016",
+"B-l0016",
+"C-l0016",
+"F42A-l0016"
+],
+[
+"A-l0017",
+"B-l0017",
+"C-l0017",
+"F42A-l0017"
+]
+]
+},
+"aa9b41cbfd309fe32c15c465be86dbc017d7bc22": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain the same three verses with only minor orthographic or lexical variations (e.g., 'seind' vs 'seyt', 'feind' vs 'streit', 'spilt' vs 'spillt').",
+"rows": [
+[
+"A-l0027",
+"B-l0027",
+"C-l0027"
+],
+[
+"A-l0028",
+"B-l0028",
+"C-l0028"
+],
+[
+"A-l0029",
+"B-l0029",
+"C-l0029"
+]
+]
+},
+"ac10bcbeaffcc1b4282f297c5993f1c096394690": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; each line stands alone in its respective row.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+]
+]
+},
+"ac595ead70dbf4abdd6a443012a4fb627b20bcca": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same stanza number and two identical verse lines with only minor orthographic variations (e.g., 'teihl' vs 'theil', 'fuͤr' vs 'für').",
+"rows": [
+[
+"A-h006",
+"B-h006",
+"C-h006",
+"D-h006"
+],
+[
+"A-l0021",
+"B-l0021",
+"C-l0021",
+"D-l0021"
+],
+[
+"A-l0022",
+"B-l0022",
+"C-l0022",
+"D-l0022"
+]
+]
+},
+"ac66fef01b96bc7283aba7fd6b11fccdbe28435b": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic and lexical variations (seind/seyt, feind/streit, spilt/spillt).",
+"rows": [
+[
+"A-l0027",
+"B-l0027",
+"C-l0027",
+"D-l0018"
+],
+[
+"A-l0028",
+"B-l0028",
+"C-l0028",
+"D-l0019"
+],
+[
+"A-l0029",
+"B-l0029",
+"C-l0029",
+"D-l0020"
+]
+]
+},
+"adcaa1f3cac7f32f22acf16cd8f4a20de614bc00": {
+"confidence": 1.0,
+"rationale": "The verse 'Es liget einer hier begraben' is identical in all three witnesses, with only minor variations in numbering and punctuation. The heading in B stands alone as it has no corresponding heading in A or C.",
+"rows": [
+[
+"B-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"ae14f2f99a8ee5f6211d13fb376d0ae663811cc1": {
+"confidence": 1.0,
+"rationale": "Lines correspond by identical text with minor spelling/variant differences (well/weil, euers/euers).",
+"rows": [
+[
+"C-l0027",
+"D-l0021"
+],
+[
+"C-l0028",
+"D-l0022"
+]
+]
+},
+"b01dea7dfd30c30606ea9d0ecdaa19e8f4d05f69": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical or nearly identical text for each of the three lines, with only minor typographical differences in dashes and spelling (Wann vs Wan).",
+"rows": [
+[
+"A-l0081",
+"B-l0081",
+"C-l0081"
+],
+[
+"A-l0082",
+"B-l0082",
+"C-l0082"
+],
+[
+"A-l0083",
+"B-l0083",
+"C-l0083"
+]
+]
+},
+"b076cb22a06b668f21c932680f783075ff0d730c": {
+"confidence": 0.95,
+"rationale": "Lines A-l0022, B-l0022, and C-l0020 are identical in content. A-h007 and B-h007 are identical headings. C-l0021 contains the heading '157.' (variant of LXV) and the start of the next verse 'Wie Cleopatra...', which corresponds to the start of A-l0023 and B-l0023. However, A-l0023 and B-l0023 contain the full line 'Wie Cleopatra einſt (im werke zuͦ erweiſen', while C-l0021 only has the start. Given the instruction to pair lines that say the same thing, and C-l0021 is a heading+start, it is best aligned with the heading witnesses A-h007/B-h007 as the 'heading' row, but the text 'Wie Cleopatra...' in C-l0021 matches the text in A-l0023/B-l0023. Let's re-evaluate. \n\nRow 1: 'und selig...' -> A-l0022, B-l0022, C-l0020. \nRow 2: Heading 'LXV. Klinggedicht.' -> A-h007, B-h007. C-l0021 starts with '157.' which is the heading. So C-l0021 belongs in the heading row? But C-l0021 also contains the text 'Wie Cleopatra...'. A-l0023 and B-l0023 contain 'Wie Cleopatra...'. \nIf I put C-l0021 in the heading row, it has extra text. If I put it in the verse row, it lacks the heading part. \nUsually, if a line contains both a heading and the first verse, it's tricky. \nLet's look at the structure. \nA: Heading, Verse 1, Verse 2. \nB: Heading, Verse 1, Verse 2. \nC: Verse 1, Heading+Verse 2. \n\nRow 1: A-l0022, B-l0022, C-l0020. (Match) \nRow 2: A-h007, B-h007. (Heading) \nRow 3: A-l0023, B-l0023, C-l0021? \nC-l0021 is '157. Wie Cleopatra...'. A-l0023 is 'Wie Cleopatra...'. They share the text 'Wie Cleopatra...'. The '157.' is a heading element. \nIf I group A-h007, B-h007, and C-l0021, I am grouping a pure heading with a mixed line. \nIf I group A-l0023, B-l0023, and C-l0021, I am grouping the verse text. The '157.' in C is an artifact of the heading being on the same line. \nGiven 'Pair lines because they say the same thing', the core content of C-l0021 is the verse 'Wie Cleopatra...'. The '157.' is a label. \nHowever, A-h007 and B-h007 are *only* headings. \nIt is more likely that C-l0021 corresponds to the *start* of the next stanza/section, which includes the heading. \nLet's look at the IDs. A-l0023 and B-l0023 are the lines *after* the heading. \nC-l0021 is the line *after* C-l0020. \nSo C-l0021 is the counterpart to A-l0023 and B-l0023 in terms of position and content (the verse). The fact that it has a number prefix is a formatting difference. \nSo: \nRow 1: A-l0022, B-l0022, C-l0020 \nRow 2: A-h007, B-h007 (C has no separate heading line, it's embedded in C-l0021) \nRow 3: A-l0023, B-l0023, C-l0021 \n\nWait, if C-l0021 is in Row 3, where does the heading '157.' go? It stays with C-l0021. \nDoes A-h007/B-h007 stand alone? Yes, 'A heading ... stands alone'. \nSo Row 2 is [A-h007, B-h007]. \nRow 3 is [A-l0023, B-l0023, C-l0021]. \nThis seems the most logical alignment of the *verse* content. The heading in C is attached to the verse line. The headings in A and B are separate lines. \n\nLet's double check. \nA-l0022: und selig... \nB-l0022: und selig... \nC-l0020: und selig... \n-> Row 1. \n\nA-h007: LXV. Klinggedicht. \nB-h007: LXV. Klinggedicht. \nC-l0021: 157. Wie Cleopatra... \n\nIf I put C-l0021 in Row 2, it doesn't match A-h007/B-h007 well because of the extra text. \nIf I put C-l0021 in Row 3, it matches A-l0023/B-l0023 well because of the shared text 'Wie Cleopatra...'. \nSo Row 2: [A-h007, B-h007] \nRow 3: [A-l0023, B-l0023, C-l0021] \n\nThis uses all IDs exactly once. \nA-l0022, A-h007, A-l0023 \nB-l0022, B-h007, B-l0023 \nC-l0020, C-l0021 \n\nAll used. \nConfidence high.",
+"rows": [
+[
+"A-l0022",
+"B-l0022",
+"C-l0020"
+],
+[
+"A-h007",
+"B-h007",
+"C-l0021"
+],
+[
+"A-l0023",
+"B-l0023"
+]
+]
+},
+"b200867f997269c951b9724bc77c97b7e5f28805": {
+"confidence": 0.98,
+"rationale": "All witnesses contain the same three verses with minor orthographic and lexical variations (e.g., 'muß' vs 'müß', 'lebenssatt' vs 'lebenssat', 'So wünscht' vs 'Diß ist').",
+"rows": [
+[
+"A-l0126",
+"B-l0126",
+"C-l0126",
+"F42A-l0118"
+],
+[
+"A-l0127",
+"B-l0127",
+"C-l0127",
+"F42A-l0119"
+],
+[
+"A-l0128",
+"B-l0128",
+"C-l0128",
+"F42A-l0120"
+]
+]
+},
+"b223f61a4f77bfea0c71b254e71513c30cb6a496": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same four verses with minor orthographic or lexical variations (e.g., Lucas vs Matthæo, seine vs desse).",
+"rows": [
+[
+"A-l0009",
+"B-l0009",
+"C-l0009",
+"Es.a.A-l0009"
+],
+[
+"A-l0010",
+"B-l0010",
+"C-l0010",
+"Es.a.A-l0010"
+],
+[
+"A-l0011",
+"B-l0011",
+"C-l0011",
+"Es.a.A-l0011"
+],
+[
+"A-l0012",
+"B-l0012",
+"C-l0012",
+"Es.a.A-l0012"
+]
+]
+},
+"b22b2a74332e784bcc21a85605309fb3f2699ed5": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same four consecutive lines with only minor orthographic variations (e.g., 'Lande' vs 'lande'). Witness A lacks the subsequent lines.",
+"rows": [
+[
+"A-l0031",
+"B-l0031",
+"C-l0031",
+"D-l0074",
+"N-l0045"
+],
+[
+"B-l0032",
+"C-l0032",
+"D-l0075",
+"N-l0046"
+],
+[
+"B-l0033",
+"C-l0033",
+"D-l0076",
+"N-l0047"
+],
+[
+"B-l0034",
+"C-l0034",
+"D-l0077",
+"N-l0048"
+]
+]
+},
+"b42b05491e9c9b51c1b90780d6d999eccfe4dcd0": {
+"confidence": 0.95,
+"rationale": "Lines are aligned by textual content. C-l0017 matches A/B-l0019 (stanza LXIV start) despite different numbering. C lacks the stanza LXIII block present in A and B.",
+"rows": [
+[
+"A-l0016",
+"B-l0016",
+"C-l0016"
+],
+[
+"A-h005",
+"B-h005"
+],
+[
+"A-l0017",
+"B-l0017"
+],
+[
+"A-l0018",
+"B-l0018"
+],
+[
+"A-h006",
+"B-h006"
+],
+[
+"A-l0019",
+"B-l0019",
+"C-l0017"
+]
+]
+},
+"b6de4ca584971ebe07170b3e4f8efbb240c3a782": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; each line stands alone in its respective row.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+]
+]
+},
+"b89dd89039f68eef26aebac9baebeed1d75bd2f3": {
+"confidence": 0.98,
+"rationale": "All witnesses contain the same 7 lines of the poem with minor orthographic or lexical variations. F42A rewords lines 1-4 significantly but maintains the same semantic content and meter, aligning clearly with the other witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"F42A-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"F42A-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002",
+"F42A-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003",
+"F42A-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004",
+"F42A-l0004"
+],
+[
+"A-l0005",
+"B-l0005",
+"C-l0005",
+"F42A-l0005"
+],
+[
+"A-l0006",
+"B-l0006",
+"C-l0006",
+"F42A-l0006"
+],
+[
+"A-l0007",
+"B-l0007",
+"C-l0007",
+"F42A-l0007"
+]
+]
+},
+"ba92c8c945f171a6601d80bc76c873fe43f6e6a5": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same title heading and the identical opening verse line, with D containing additional context within the same line.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"bbf9d3d5c452205226dc5fe7fb017af893d24752": {
+"confidence": 1.0,
+"rationale": "C-h001 is a title unique to C. C-l0001 and D-l0001 both list the same melodies/psalms. C-l0002 is the first line of the poem, with no counterpart in D.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001",
+"D-l0001"
+],
+[
+"C-l0002"
+]
+]
+},
+"bc015056084f1ca71f6ab51ed2ef8ff77c83beba": {
+"confidence": 1.0,
+"rationale": "All witnesses contain identical or orthographically variant lines corresponding to the same verses.",
+"rows": [
+[
+"A-l0035",
+"B-l0035",
+"C-l0035",
+"D-l0035"
+],
+[
+"A-l0036",
+"B-l0036",
+"C-l0036",
+"D-l0036"
+],
+[
+"A-l0037",
+"B-l0037",
+"C-l0037",
+"D-l0037"
+]
+]
+},
+"bde431cb506d8f0100eb06bbef3934b41b5ed178": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same title heading (with minor orthographic and punctuation variations) and the same musical direction line.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"bed0c3ebcf1b5dd756564c38c97a0373ab741293": {
+"confidence": 1.0,
+"rationale": "Lines 24 and 25 are identical across all witnesses. Lines 26-28 appear only in witness C and are unique verses not present in A or B.",
+"rows": [
+[
+"A-l0024",
+"B-l0024",
+"C-l0024"
+],
+[
+"A-l0025",
+"B-l0025",
+"C-l0025"
+],
+[
+"C-l0026"
+],
+[
+"C-l0027"
+],
+[
+"C-l0028"
+]
+]
+},
+"c1011a412ec3ccf7547fbee49175f7aa08c2d7b2": {
+"confidence": 1.0,
+"rationale": "All witnesses share identical or near-identical text for these three lines, with only minor orthographic variations (e.g., 'bleibend ort' vs 'finde nirgend ruh' in line 2, but the structure and context align perfectly as corresponding verses).",
+"rows": [
+[
+"A-l0057",
+"B-l0057",
+"C-l0057",
+"D-l0057"
+],
+[
+"A-l0058",
+"B-l0058",
+"C-l0058",
+"D-l0058"
+],
+[
+"A-l0059",
+"B-l0059",
+"C-l0059",
+"D-l0059"
+]
+]
+},
+"c1d07fa2bfe3d788e0b25d8f04845ffb7a95160c": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical or minor respellings across all three witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"D-l0001"
+]
+]
+},
+"c216d7bfdf0d6c3b1788821d46277eeb9fdca610": {
+"confidence": 1.0,
+"rationale": "All four witnesses contain the same three lines of text with minor orthographic variations (e.g., 'beſuͦchet' vs 'beſuchet', 'fürauß' vs 'fuͤr auß'). The lines align perfectly by content.",
+"rows": [
+[
+"A-l0041",
+"B-l0042",
+"C-l0041",
+"D-l0041"
+],
+[
+"A-l0042",
+"B-l0043",
+"C-l0042",
+"D-l0042"
+],
+[
+"A-l0043",
+"B-l0044",
+"C-l0043",
+"D-l0043"
+]
+]
+},
+"c33fed922ff58aa04456ad5b955a99680bffb20e": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same stanza number and identical verse lines with minor orthographic variations.",
+"rows": [
+[
+"B-h037",
+"C-h037",
+"D-h037"
+],
+[
+"B-l0071",
+"C-l0071",
+"D-l0071"
+],
+[
+"B-l0072",
+"C-l0072",
+"D-l0072"
+]
+]
+},
+"c548b0fd6a05811a65d7b5d6f47abf1b6d1f7461": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical text for these lines.",
+"rows": [
+[
+"A-l0020",
+"B-l0020",
+"C-l0020"
+],
+[
+"A-l0021",
+"B-l0021",
+"C-l0021"
+],
+[
+"A-l0022",
+"B-l0022",
+"C-l0022"
+]
+]
+},
+"c67fccc90f29255e80d7d25aae9f929a23ca0021": {
+"confidence": 1.0,
+"rationale": "Lines B-l0002/C-l0002 and B-l0003/C-l0003 are identical in content (Latin verse). C-l0004 is a signature line present only in witness C.",
+"rows": [
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"C-l0004"
+]
+]
+},
+"c767b68a2a584ae88bf434fcaff72048dc1774de": {
+"confidence": 1.0,
+"rationale": "Only one witness provided, so each line stands alone in its own row.",
+"rows": [
+[
+"C-l0005"
+],
+[
+"C-l0006"
+],
+[
+"C-l0007"
+],
+[
+"C-l0008"
+]
+]
+},
+"c894abbe3b7663b980cdc13c12ad50966df22803": {
+"confidence": 1.0,
+"rationale": "Lines are identical or near-identical across witnesses A, B, and C. Witness D contains only the final line, which matches the content of the third line in the other witnesses.",
+"rows": [
+[
+"A-l0010",
+"B-l0010",
+"C-l0010"
+],
+[
+"A-l0011",
+"B-l0011",
+"C-l0011"
+],
+[
+"A-l0012",
+"B-l0012",
+"C-l0012",
+"D-l0001"
+]
+]
+},
+"cb0f39c22ae78e299ee786b4467e2e76794e0f3d": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same title heading and the same musical direction line, with only minor orthographic variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"cb645aa437f457219489a3fa88bc9d6eda762baa": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical or near-identical across all three witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"D-l0001"
+]
+]
+},
+"cc11bb1ce00269574f8c78dde5f69d6427762d32": {
+"confidence": 1.0,
+"rationale": "All witnesses share identical text for the provided lines; D contains only the final line which matches the others.",
+"rows": [
+[
+"A-l0005",
+"B-l0005",
+"C-l0005"
+],
+[
+"A-l0006",
+"B-l0006",
+"C-l0006"
+],
+[
+"A-l0007",
+"B-l0007",
+"C-l0007"
+],
+[
+"A-l0008",
+"B-l0008",
+"C-l0008",
+"D-l0002"
+]
+]
+},
+"cd4831deb825867948afe11f412b9f443e993236": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical text for the heading and the first six lines, with only minor typographical or spelling variations (e.g., 'weis' vs 'weise', 'herpſtes' vs 'herbſtes') that do not affect the correspondence of the verses.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+],
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004"
+],
+[
+"A-l0005",
+"B-l0005",
+"C-l0005"
+],
+[
+"A-l0006",
+"B-l0006",
+"C-l0006"
+]
+]
+},
+"cd7d8aebed9ce06cc9f2f4dc1ca9f8e8c6409fa4": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain the same three paragraphs of the preface with only minor orthographic and lexical variations.",
+"rows": [
+[
+"A-l0002",
+"B-l0002",
+"C-l0002"
+],
+[
+"A-l0003",
+"B-l0003",
+"C-l0003"
+],
+[
+"A-l0004",
+"B-l0004",
+"C-l0004"
+]
+]
+},
+"ced86d19086eef80ebccb6333de3d96eea1c0e34": {
+"confidence": 1.0,
+"rationale": "Headings match exactly. Verse lines are identical in meaning and structure, with only minor orthographic variations (loſer/loſen, leüht/leuhten, gantz/gantz, entſchütten/entſchuͤtten).",
+"rows": [
+[
+"A-h016",
+"B-h016",
+"D-h016"
+],
+[
+"A-l0060",
+"B-l0060",
+"D-l0060"
+]
+]
+},
+"cf73daf2ffe1e243f7efee0ad3a577be58e3f7c9": {
+"confidence": 0.95,
+"rationale": "B-l0128 and C-l0128 are identical. B-h033 is the stanza number 'XXXIII' which corresponds to the number '33' in C-l0129. B-l0129 contains the text of the verse that follows the number in C-l0129, so it stands alone in this alignment as C has combined the number and the first line of the verse into one ID.",
+"rows": [
+[
+"B-l0128",
+"C-l0128"
+],
+[
+"B-h033",
+"C-l0129"
+],
+[
+"B-l0129"
+]
+]
+},
+"cfe2b73237ca0bbb13cef9a8662a4dabcdd0f47c": {
+"confidence": 1.0,
+"rationale": "Lines 176 are identical verse lines across all witnesses. Lines 177 are identical headings indicating the end of the section, present in A, B, and D but absent in C.",
+"rows": [
+[
+"A-l0176",
+"B-l0176",
+"C-l0176",
+"D-l0176"
+],
+[
+"A-l0177",
+"B-l0177",
+"D-l0177"
+]
+]
+},
+"d012fd8acda04b1ed024fb782eab1d35c0c85362": {
+"confidence": 1.0,
+"rationale": "The lines are identical in content and order, with only minor typographical variations (e.g., 'suͤn-' vs 'sünden', 'Axt' vs 'Art') typical of different printings of the same text.",
+"rows": [
+[
+"B-l0061",
+"C-l0061"
+],
+[
+"B-l0062",
+"C-l0062"
+],
+[
+"B-l0063",
+"C-l0063"
+]
+]
+},
+"d2e009ce94cd4bce187d16cc5cdf30695924ed07": {
+"confidence": 1.0,
+"rationale": "All witnesses share identical text for the first and third lines. The second line differs only in the subject ('sein liebste' vs 'die Braute'), which is a common textual variant for the same verse position and meaning.",
+"rows": [
+[
+"A-l0024",
+"B-l0024",
+"C-l0024",
+"D-l0017"
+],
+[
+"A-l0025",
+"B-l0025",
+"C-l0025",
+"D-l0018"
+],
+[
+"A-l0026",
+"B-l0026",
+"C-l0026",
+"D-l0019"
+]
+]
+},
+"d38a7389cbb107733649a5e252f56ff0e4d74396": {
+"confidence": 1.0,
+"rationale": "Lines are aligned by identical or near-identical text content. B-h007 is a stanza number with no counterpart in C or D.",
+"rows": [
+[
+"B-h007"
+],
+[
+"B-l0042",
+"C-l0042",
+"D-l0034"
+],
+[
+"B-l0043",
+"C-l0043",
+"D-l0035"
+]
+]
+},
+"d4a73d6897fb461ab2ac9d9160bf32a08b1e91f2": {
+"confidence": 1.0,
+"rationale": "Lines 6-8 are identical across A, B, and C. D contains the stanza number '2.' and the text of line 8. The stanza number is aligned alone as it is a heading/number.",
+"rows": [
+[
+"A-l0006",
+"B-l0006",
+"C-l0006"
+],
+[
+"A-l0007",
+"B-l0007",
+"C-l0007"
+],
+[
+"A-l0008",
+"B-l0008",
+"C-l0008",
+"D-l0010"
+],
+[
+"D-h003"
+]
+]
+},
+"d4ddeeabaf44aa1b96bd73a83013e43a4b0d0847": {
+"confidence": 0.98,
+"rationale": "All witnesses share the same semantic content and metrical structure for both lines, with only minor orthographic or lexical variations (e.g., 'menſch' vs 'Menſch', 'euerm' vs 'ewerm', 'gewar' vs 'gewar'). E42A has a slightly different opening ('Gezieret/ daß geſchwind') but clearly corresponds to the same verse unit as the others.",
+"rows": [
+[
+"A-l0059",
+"B-l0059",
+"C-l0059",
+"D-l0059",
+"E42A-l0059"
+],
+[
+"A-l0060",
+"B-l0060",
+"C-l0060",
+"D-l0060",
+"E42A-l0060"
+]
+]
+},
+"d65ba631cb71b86995d12d29d34c7bdebaa98136": {
+"confidence": 1.0,
+"rationale": "Lines correspond semantically and structurally, with minor spelling and word choice variations.",
+"rows": [
+[
+"B-l0001",
+"C-l0001"
+],
+[
+"B-l0002",
+"C-l0002"
+]
+]
+},
+"d6732ba865f6a11c52cedeb07596b5f8381e27cb": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same four consecutive verses with minor orthographic variations.",
+"rows": [
+[
+"A-l0031",
+"B-l0031",
+"C-l0031",
+"D-l0033",
+"N-l0044"
+],
+[
+"B-l0032",
+"C-l0032",
+"D-l0034",
+"N-l0045"
+],
+[
+"B-l0033",
+"C-l0033",
+"D-l0035",
+"N-l0046"
+],
+[
+"B-l0034",
+"C-l0034",
+"D-l0036",
+"N-l0047"
+]
+]
+},
+"d76af8fecab86160b78272298ebd838555e1e288": {
+"confidence": 1.0,
+"rationale": "Headings and the first verse line are identical in content across all three witnesses, with only minor orthographic variations.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"d8eea13871ed791903331d03a5bf65f1557ffc42": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; each line stands alone in its respective row.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+]
+]
+},
+"da4435387b96456763655483210a227eacf0882b": {
+"confidence": 1.0,
+"rationale": "Headings A and B are identical stanza numbers; C is a distinct title heading. The verse lines are identical across all three witnesses.",
+"rows": [
+[
+"A-h001",
+"B-h001"
+],
+[
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"db07ed1bc7dbb4d22a17478486fb0cdde72b9bc9": {
+"confidence": 1.0,
+"rationale": "Headings are grouped by identical text (A/B vs C/D). The first verse line is identical in meaning and structure across all four witnesses, with only minor orthographic variations (zuͦ vs zu, ſeye vs ieder).",
+"rows": [
+[
+"A-h001",
+"B-h001"
+],
+[
+"C-h001",
+"D-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+]
+]
+},
+"dc5e05d59ebb59f8f8a570bfdcd4aa08d979edad": {
+"confidence": 0.95,
+"rationale": "Lines 12 and 14 are identical across all witnesses. Line 13 in A ('der hinüber fahrt geſchwind') is a variant of lines 13 in B/C and 15 in D ('und entfleuget vogelſchwind'), both describing the speed of the wind.",
+"rows": [
+[
+"A-l0012",
+"B-l0012",
+"C-l0012",
+"D-l0014"
+],
+[
+"A-l0013",
+"B-l0013",
+"C-l0013",
+"D-l0015"
+],
+[
+"A-l0014",
+"B-l0014",
+"C-l0014"
+]
+]
+},
+"dd1678480f4ef3e73c00b3f0610413b0bcda76de": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same stanza number and identical verse content with minor orthographic variations.",
+"rows": [
+[
+"B-h004",
+"C-h004",
+"D-h004"
+],
+[
+"B-l0007",
+"C-l0007",
+"D-l0007"
+],
+[
+"B-l0008",
+"C-l0008",
+"D-l0008"
+]
+]
+},
+"df286e3bdc4592383aa3387b504ce2d401508ddf": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic and capitalization variations.",
+"rows": [
+[
+"A-l0061",
+"B-l0061",
+"C-l0061",
+"F42A-l0061"
+],
+[
+"A-l0062",
+"B-l0062",
+"C-l0062",
+"F42A-l0062"
+],
+[
+"A-l0063",
+"B-l0063",
+"C-l0063",
+"F42A-l0063"
+]
+]
+},
+"e08c8f2761f7067858a3578cce675896b3ab5e42": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical or near-identical lines with only minor orthographic variations (e.g., 'wann' vs 'wan', 'ſey' vs 'ſey'). The content and order match perfectly.",
+"rows": [
+[
+"A-l0066",
+"B-l0066",
+"C-l0066"
+],
+[
+"A-l0067",
+"B-l0067",
+"C-l0067"
+],
+[
+"A-l0068",
+"B-l0068",
+"C-l0068"
+]
+]
+},
+"e1ebe83b4f6df2b5cf87e33f50fc3a94c9a07cd1": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; lines are kept in order and stand alone.",
+"rows": [
+[
+"C-h001"
+],
+[
+"C-l0001"
+],
+[
+"C-l0002"
+]
+]
+},
+"e23b50c930eeb61f0eb39c018d2abb927d0cd144": {
+"confidence": 1.0,
+"rationale": "Only one witness provided; all lines preserved in order.",
+"rows": [
+[
+"A-h003"
+],
+[
+"A-l0010"
+],
+[
+"A-l0011"
+]
+]
+},
+"e288eb32f63e2ae29d8d4110cea88243304c315c": {
+"confidence": 0.95,
+"rationale": "Lines are aligned by semantic content and shared phrases ('mit allen in gemein', 'dank- und freudenlieder', 'Frid', 'hungerwelt/nehren'), despite significant reordering and rewording in witness N.",
+"rows": [
+[
+"B-l0037",
+"C-l0037",
+"D-l0039",
+"N-l0050"
+],
+[
+"B-l0038",
+"C-l0038",
+"D-l0040",
+"N-l0052"
+],
+[
+"B-l0039",
+"C-l0039",
+"D-l0041",
+"N-l0051"
+],
+[
+"B-l0040",
+"C-l0040",
+"D-l0042",
+"N-l0053"
+]
+]
+},
+"e3cf91f67bea84a4ea719cb2c9d87f13bf34d8bb": {
+"confidence": 0.95,
+"rationale": "B-l0005 and C-l0005 contain the same opening verse (with stanza number in C). B-l0006 is a continuation/fragment of the repeated text in B. B-l0007 and C-l0006 contain the identical closing verse.",
+"rows": [
+[
+"B-l0005",
+"C-l0005"
+],
+[
+"B-l0006"
+],
+[
+"B-l0007",
+"C-l0006"
+]
+]
+},
+"e3d0cb3f7dce9ad2c654a55dca01ca87148f3e34": {
+"confidence": 0.95,
+"rationale": "B-h001 is a heading/summary of the first verse line found in B, C, and D. The second line is identical in meaning across all witnesses.",
+"rows": [
+[
+"B-h001",
+"B-l0001",
+"C-l0001",
+"D-l0001"
+],
+[
+"B-l0002",
+"C-l0002",
+"D-l0002"
+]
+]
+},
+"e3d7454275a71d61f126ab5ed1d3488f697f2f72": {
+"confidence": 0.95,
+"rationale": "C-l0039 matches D-l0034 exactly. C-l0040 corresponds to the repeated and fragmented text in D-l0035 and D-l0036, which appear to be a printing error or duplication of the same verse line.",
+"rows": [
+[
+"C-l0039",
+"D-l0034"
+],
+[
+"C-l0040",
+"D-l0035",
+"D-l0036"
+]
+]
+},
+"e820b2d921197a66deca34bb93b64739a5c49b54": {
+"confidence": 1.0,
+"rationale": "Only one witness provided, so each line stands alone in its own row.",
+"rows": [
+[
+"C-l0029"
+],
+[
+"C-l0030"
+],
+[
+"C-l0031"
+]
+]
+},
+"e8499ada6e4a9dcfa3e4fe4359b259b31c5c46bf": {
+"confidence": 1.0,
+"rationale": "All witnesses present the same five verses with minor orthographic and lexical variations (e.g., 'dann' vs 'dan', 'ohne' vs 'sonder', 'wüſſen' vs 'wiſſen'). The content and order align perfectly across all four texts.",
+"rows": [
+[
+"A-l0033",
+"B-l0033",
+"C-l0033",
+"F42A-l0033"
+],
+[
+"A-l0034",
+"B-l0034",
+"C-l0034",
+"F42A-l0034"
+],
+[
+"A-l0035",
+"B-l0035",
+"C-l0035",
+"F42A-l0035"
+],
+[
+"A-l0036",
+"B-l0036",
+"C-l0036",
+"F42A-l0036"
+],
+[
+"A-l0037",
+"B-l0037",
+"C-l0037",
+"F42A-l0037"
+]
+]
+},
+"e8cade34475ecf96ed2803eb1082aa0d338ea33c": {
+"confidence": 0.95,
+"rationale": "B and C are parallel witnesses of the same poem with slight textual variations (e.g., 'verbeßertes' vs 'verendertes', 'Baderlied' vs 'Badergesang'). D contains only the final line of the first stanza, which matches the end of B and C.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"B-l0001",
+"C-l0001"
+],
+[
+"B-l0002",
+"C-l0002"
+],
+[
+"B-l0003",
+"C-l0003"
+],
+[
+"B-l0004",
+"C-l0004"
+],
+[
+"B-l0005",
+"C-l0005"
+],
+[
+"B-l0006",
+"C-l0006"
+],
+[
+"B-l0007",
+"C-l0007"
+],
+[
+"B-l0008",
+"C-l0008"
+],
+[
+"B-l0009",
+"C-l0009",
+"D-l0001"
+]
+]
+},
+"eb35af1ba49aaad0c2c2be93dff91f24932a4756": {
+"confidence": 1.0,
+"rationale": "The headings correspond to the stanza number '2.' and the verse lines are identical in both witnesses.",
+"rows": [
+[
+"B-h001",
+"C-h001"
+],
+[
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"ed5903c277080ef01e934d83a50ae635b23fcf0a": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with only minor orthographic or minor lexical variations (e.g., 'dienſten' vs 'Dienſte dein', 'halt' vs 'sey'). The semantic content and structure align perfectly line by line.",
+"rows": [
+[
+"A-l0054",
+"B-l0054",
+"C-l0054",
+"D-l0054",
+"E42A-l0054"
+],
+[
+"A-l0055",
+"B-l0055",
+"C-l0055",
+"D-l0055",
+"E42A-l0055"
+],
+[
+"A-l0056",
+"B-l0056",
+"C-l0056",
+"D-l0056",
+"E42A-l0056"
+]
+]
+},
+"eda92c993a057e1a761ddee29f7a5134a44dfe30": {
+"confidence": 0.95,
+"rationale": "Lines correspond semantically and structurally across all witnesses, with F42A showing significant rewording but maintaining the same verse sequence and meaning.",
+"rows": [
+[
+"A-l0096",
+"B-l0096",
+"C-l0096",
+"F42A-l0088"
+],
+[
+"A-l0097",
+"B-l0097",
+"C-l0097",
+"F42A-l0089"
+],
+[
+"A-l0098",
+"B-l0098",
+"C-l0098",
+"F42A-l0090"
+],
+[
+"A-l0099",
+"B-l0099",
+"C-l0099",
+"F42A-l0091"
+],
+[
+"A-l0100",
+"B-l0100",
+"C-l0100",
+"F42A-l0092"
+]
+]
+},
+"ee8283b84f5ce148ae4b0a557e135f11c8af129e": {
+"confidence": 1.0,
+"rationale": "All witnesses share the same opening line and closing line. The middle line varies in wording ('hinüber fahrt' vs 'entfleuget vogel') but serves the same metrical and semantic function in the stanza structure.",
+"rows": [
+[
+"A-l0012",
+"B-l0012",
+"C-l0012",
+"D-l0006"
+],
+[
+"A-l0013",
+"B-l0013",
+"C-l0013",
+"D-l0007"
+],
+[
+"A-l0014",
+"B-l0014",
+"C-l0014",
+"D-l0008"
+]
+]
+},
+"f09f58d027575ea4e9bb9b1ca9fd9b3167d5b2c1": {
+"confidence": 1.0,
+"rationale": "C-l0020 contains the full text of D-l0016 and D-l0017 combined; C-l0021 matches D-l0018.",
+"rows": [
+[
+"C-l0020",
+"D-l0016",
+"D-l0017"
+],
+[
+"C-l0021",
+"D-l0018"
+]
+]
+},
+"f1c2c866a596b37af5bfbf18780da9dfa2549c79": {
+"confidence": 0.95,
+"rationale": "A, B, and C are nearly identical witnesses. F42A is a condensed variant that omits the introductory lines (A-l0079/80) and the specific travel details (A-l0082/84), but retains the core narrative beats about Abraham and Isaac, aligning with the corresponding lines in the other witnesses.",
+"rows": [
+[
+"A-l0078",
+"B-l0078",
+"C-l0078",
+"F42A-l0074"
+],
+[
+"A-l0079",
+"B-l0079",
+"C-l0079"
+],
+[
+"A-l0080",
+"B-l0080",
+"C-l0080"
+],
+[
+"A-l0081",
+"B-l0081",
+"C-l0081",
+"F42A-l0075"
+],
+[
+"A-l0082",
+"B-l0082",
+"C-l0082"
+],
+[
+"A-l0083",
+"B-l0083",
+"C-l0083",
+"F42A-l0076"
+],
+[
+"A-l0084",
+"B-l0084",
+"C-l0084"
+],
+[
+"A-l0085",
+"B-l0085",
+"C-l0085",
+"F42A-l0077"
+],
+[
+"A-l0086",
+"B-l0086",
+"C-l0086",
+"F42A-l0078"
+]
+]
+},
+"f37a058fd050eb063f3cf1aa7d58616745ae7e4e": {
+"confidence": 0.95,
+"rationale": "The headings in all three witnesses correspond to the same poem title and number (LXVIII/160). Witness A splits the title and the source note ('Fast aus dem Franzoesischen') into a heading and a separate line, while B and C combine them into a single heading line. Therefore, A-l0001 has no direct counterpart in B or C as a separate line, but belongs to the header block.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001"
+]
+]
+},
+"f4a5d5f2e4f4985b4c1e0eb99385dbfad666f2bb": {
+"confidence": 1.0,
+"rationale": "A-l0001 and B-l0001 are identical verse lines. B-h001 is a heading specific to witness B and stands alone.",
+"rows": [
+[
+"B-h001"
+],
+[
+"A-l0001",
+"B-l0001"
+]
+]
+},
+"f640220dcaa8a72d8375dde0180c94a1981e5a21": {
+"confidence": 1.0,
+"rationale": "Only one witness provided, so each line stands alone in its own row.",
+"rows": [
+[
+"C-l0006"
+],
+[
+"C-l0007"
+],
+[
+"C-l0008"
+]
+]
+},
+"f7d6ba399ab5e5605811db2f8947671104ea4245": {
+"confidence": 1.0,
+"rationale": "All witnesses contain identical verse lines with only minor orthographic or punctuation variations (e.g., 'zuͦgleiche' vs 'zu gleiche', 'ewer' vs 'euer', 'welchs' vs 'welch's'). The stanza number '7' in C-l0038 is a marginalia/heading element attached to the line but the verse text matches the others.",
+"rows": [
+[
+"A-l0036",
+"B-l0036",
+"C-l0036",
+"D-l0036"
+],
+[
+"A-l0037",
+"B-l0037",
+"C-l0037",
+"D-l0037"
+],
+[
+"A-l0038",
+"B-l0038",
+"C-l0038",
+"D-l0038"
+]
+]
+},
+"f7e4492706137216c25088574dedd4c56b53e73e": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same five lines with minor orthographic or lexical variations (e.g., 'Vneinigkeit' vs 'Uneinigkeit', 'feldstarke' vs 'vom feind', 'noch lang' vs 'verneuert'). The lines correspond semantically and structurally across all editions.",
+"rows": [
+[
+"A-l0026",
+"B-l0026",
+"C-l0026",
+"D-l0069",
+"N-l0040"
+],
+[
+"A-l0027",
+"B-l0027",
+"C-l0027",
+"D-l0070",
+"N-l0041"
+],
+[
+"A-l0028",
+"B-l0028",
+"C-l0028",
+"D-l0071",
+"N-l0042"
+],
+[
+"A-l0029",
+"B-l0029",
+"C-l0029",
+"D-l0072",
+"N-l0043"
+],
+[
+"A-l0030",
+"B-l0030",
+"C-l0030",
+"D-l0073",
+"N-l0044"
+]
+]
+},
+"fc83d8a6d55fd3b7483cab1ecc2debc493fca4ac": {
+"confidence": 0.95,
+"rationale": "B-l0061 and B-l0062 form a single verse split by a hyphen ('ver- schwinden'), which corresponds to the complete line C-l0057. B-l0060 is a fragment or heading preceding the verse.",
+"rows": [
+[
+"B-l0060"
+],
+[
+"B-l0061",
+"B-l0062",
+"C-l0057"
+]
+]
+},
+"fcc793a1427df9064144e4788a45b6025e85b62a": {
+"confidence": 1.0,
+"rationale": "All witnesses contain the same three verses with minor orthographic and lexical variations (e.g., 'jedoch' vs 'iedoch', 'feindes' vs 'fewrig'). The content and structure align perfectly line by line.",
+"rows": [
+[
+"A-l0018",
+"B-l0018",
+"C-l0018",
+"Es.a.A-l0018"
+],
+[
+"A-l0019",
+"B-l0019",
+"C-l0019",
+"Es.a.A-l0019"
+],
+[
+"A-l0020",
+"B-l0020",
+"C-l0020",
+"Es.a.A-l0020"
+]
+]
+},
+"fdfb8dd11c712006ec1c83be04e79623e8113272": {
+"confidence": 1.0,
+"rationale": "All three witnesses contain identical text for these lines, with only minor punctuation variations in D.",
+"rows": [
+[
+"B-l0040",
+"C-l0040",
+"D-l0040"
+],
+[
+"B-l0041",
+"C-l0041",
+"D-l0041"
+],
+[
+"B-l0042",
+"C-l0042",
+"D-l0042"
+]
+]
+},
+"fe08e924d82350ea9689c32fa51132268145df6e": {
+"confidence": 1.0,
+"rationale": "The verse lines are identical in content across all three witnesses, differing only in minor typographical variations (e.g., 'Nîl' vs 'NIl'). The headings are stanza numbers/titles that correspond to the start of the same stanza in each edition.",
+"rows": [
+[
+"A-h001",
+"B-h001",
+"C-h001"
+],
+[
+"A-l0001",
+"B-l0001",
+"C-l0001"
+]
+]
+},
+"ff2f845e621dd0fb5b2182858a474bf2a1d671ff": {
+"confidence": 0.98,
+"rationale": "All witnesses share the same semantic content and meter, with F42A showing significant rewording but clear correspondence to the other three.",
+"rows": [
+[
+"A-l0010",
+"B-l0010",
+"C-l0010",
+"F42A-l0010"
+],
+[
+"A-l0011",
+"B-l0011",
+"C-l0011",
+"F42A-l0011"
+],
+[
+"A-l0012",
+"B-l0012",
+"C-l0012",
+"F42A-l0012"
+]
+]
+},
+"ff7a9aa1270409f83eb1936d2ad9813e8aaf0a57": {
+"confidence": 1.0,
+"rationale": "The lines are nearly identical with only minor orthographic variations (e.g., 'sünd' vs 'suͤnd', 'freüd' vs 'freuͤd') and punctuation differences.",
+"rows": [
+[
+"C-l0029",
+"D-l0023"
+],
+[
+"C-l0030",
+"D-l0024"
+],
+[
+"C-l0031",
+"D-l0025"
+]
+]
+}
+}
