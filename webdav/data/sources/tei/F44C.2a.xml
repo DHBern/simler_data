@@ -60,38 +60,38 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- NW: Die (von CF vorgeschlagenen?) Halbverse gehen (wie auch in B) nicht. Habe mal behelfsmässig "#et2" gemacht.-->
    <text>
       <body>
          <div xml:id="n76" type="poem">
             <pb facs="3855448"/>
-            <milestone unit="section" rendition="#hr"/>
-            <head rendition="#c"><hi rendition="#aq"><num>II.</num></hi>
-            <lb/>
-            Geſpra&#x364;ch
-            <lb/>
-            Eines Manns vnd Weibs:
-            <lb/>
-            Von
-            <lb/>
-            Heutiger Ehe-verlobnuß.</head>
-            <lb/>
-            
-            <!-- TODO HiWi: Dialog in Vierzeilern, deren Verse zwischen den Sprechern geteilt sind (Halbverse, @part); Einzuege nicht kodiert. Die Randnoten stehen im Export am Seitenende, nicht bei ihrem Vers: "Ex mala muliere fructus boni" und "Beſihe den Anhang" bei V. 9-12, "Sobolis procreatio" bei V. 15-17, die zehn lateinischen Stichworte der Seite 2 bei den Versen dort, "Purgatorij post mortem excluſio" bei V. 58-61, "Anagr." bei V. 72, "Vide Encomium mulieris probæ C.G." bei V. 76-78. -->
+            <milestone unit="section" rendition="#hr"/><lb/>
             <lg type="poem">
+               <lg n="1">
+               <head rendition="#c"><hi rendition="#aq"><num>II.</num></hi>
+                  <lb/>
+                  Geſpra&#x364;ch
+                  <lb/>
+                  Eines Manns vnd Weibs:
+                  <lb/>
+                  Von
+                  <lb/>
+                  Heutiger Ehe-verlobnuß.</head>
+               <lb/>
             <note rendition="#c" type="speaker">Mann.</note>
             <lb/>
-            <l>Ey! Ey was ho&#x364;r ich doch vom Herꝛen Bra&#x364;utigam?</l>
+            <l rendition="#et">Ey! Ey was ho&#x364;r ich doch vom Herꝛen Bra&#x364;utigam?</l>
             <lb/>
             <l>Man ſagt/ Er hab' erwehlt zu&#x366; lieben was wir haſſen/</l>
             <lb/>
             <l>Vnd weſſen wegen vil jhr Vatterland verlaſſen/</l>
             <lb/>
-            <l>Da mancher vber Meer vnd niemal widerkam.</l>
+            <l rendition="#et">Da mancher vber Meer vnd niemal widerkam.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Weib.</note>
             <lb/>
-            <l>Ey nein/ es wird nicht ſeyn!</l>
+            <l rendition="#et">Ey nein/ es wird nicht ſeyn!</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Mann.</note>
@@ -102,26 +102,35 @@
             <lb/>
             <l>Mit einer die von eüch <hi rendition="#b">Hartma&#x364;nnin</hi> wird geheiſſen:</l>
             <lb/>
-            <l>Jſt ſie nun <hi rendition="#b">Hart</hi> dem <hi rendition="#b">Mann!</hi> mag er ſie lieben nicht.</l>
+            <l rendition="#et">Jſt ſie nun <hi rendition="#b">Hart</hi> dem <hi rendition="#b">Mann!</hi> mag er ſie lieben nicht.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Weib.</note>
             <lb/>
-            <l>Sie ſey vnd heiſſe gleich <hi rendition="#b">Hartma&#x364;nnin</hi> oder lind/</l>
+            <l rendition="#et">Sie ſey vnd heiſſe gleich <hi rendition="#b">Hartma&#x364;nnin</hi> oder lind/</l>
             <lb/>
             <l>Sol er ſie lieben doch: weil Gottes Wort jhn lehret</l>
             <lb/>
             <l>Daß auch ein <hi rendition="#b">hartes</hi> Weib vom Herꝛen werd' beſchehret/</l>
             <lb/>
-            <l>Wie Job vnd Simſon deß genu&#x366;gſam Zeügen ſind.</l>
+            <l rendition="#et">Wie Job vnd Simſon deß genu&#x366;gſam Zeügen ſind.</l>
             <lb/>
-            <l>Z<choice><sic>n mit hochgestelltem "o"</sic><corr>u&#x366;</corr></choice> deme weißt er auch/ daß groſſe nutzbarkeit</l>
+            <l rendition="#et">Z<choice><sic>n mit hochgestelltem "o"</sic><corr>u&#x366;</corr></choice> deme weißt er auch/ daß groſſe nutzbarkeit</l>
+               <note place="right" type="marginalia" rendition="#aq"><hi rendition="#i">Ex mala mu-<lb
+                  break="no"/>liere fructus</hi>
+                  <lb/>
+                  <hi rendition="#i">boni.</hi></note>
             <lb/>
             <l>Von einem <hi rendition="#b">harten</hi> Weib ein frommer Mann bekrieget/</l>
+               <note place="right" type="marginalia">Beſihe den An-<lb
+                  break="no"/>hang des Hauß-<lb
+                     break="no"/>frids am 298.
+                  <lb/>
+                  blat.</note>
             <lb/>
             <l>Wann anderſt vns hierinn ein Bu&#x364;chlein nicht betrieget/</l>
             <lb/>
-            <l>Worinn dergleichen wir geleſen vor der zeit.</l>
+            <l rendition="#et">Worinn dergleichen wir geleſen vor der zeit.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Mann.</note>
@@ -131,13 +140,16 @@
             
             <note rendition="#c" type="speaker">Weib.</note>
             <lb/>
-            <l>Nicht wenig/ vnd nicht klein:</l>
+            <l rendition="#et2">Nicht wenig/ vnd nicht klein:</l>
             <lb/>
             <l>Dann wie ein freundtlich Weib: ſo auch ein <hi rendition="#b">Harts</hi> nicht minder</l>
+               <note place="right" type="marginalia" rendition="#aq #i">Sobolis pro-<lb
+                  break="no"/>creatio.</note>
             <lb/>
             <l>Dem jungen/ friſchen Mann gibt angena&#x364;me Kinder/</l>
             <lb/>
-            <l>Die ſeine Leid-vergeß vnd Alters-ſtützen ſeyn.</l>
+            <l rendition="#et">Die ſeine Leid-vergeß vnd Alters-ſtützen ſeyn.</l>
+               </lg>
             <lb/>
             
             <fw place="bottom" type="sig">A ij</fw>
@@ -145,192 +157,193 @@
             <fw place="bottom" type="catch">So</fw>
             <lb/>
             
-            <note place="right" type="marginalia" rendition="#aq"><hi rendition="#i">Ex mala mu-<lb
-            break="no"/>liere fructus</hi>
             <lb/>
-            <hi rendition="#i">boni.</hi></note>
+            <pb facs="3855449"/>            
             <lb/>
-            <note place="right" type="marginalia">Beſihe den An-<lb
-            break="no"/>hang des Hauß-<lb
-            break="no"/>frids am 298.
-            <lb/>
-            blat.</note>
-            <lb/>
-            <note place="right" type="marginalia" rendition="#aq #i">Sobolis pro-<lb
-            break="no"/>creatio.</note>
-            <lb/>
-            <pb facs="3855449"/>
-            <note place="right" type="marginalia" rendition="#aq"><hi rendition="#i">Luxus evita-<lb
-            break="no"/>tio.</hi>
-            <lb/>
-            <hi rendition="#i">Sanitatis ac-<lb
-            break="no"/>quiſitio.</hi>
-            <lb/>
-            <hi rendition="#i">Vitiorum ex-<lb
-            break="no"/>tirpatio.</hi>
-            <lb/>
-            <hi rendition="#i">Patientiæ me-<lb
-            break="no"/>ditatio.</hi>
-            <lb/>
-            <hi rendition="#i">Ardens pre-<lb
-            break="no"/>catio.</hi>
-            <lb/>
-            <hi rendition="#i">Caniciei acce-<lb
-            break="no"/>leratio.</hi>
-            <lb/>
-            <hi rendition="#i">Ordinis cele-<lb
-            break="no"/>bratio, &amp;</hi>
-            <lb/>
-            <hi rendition="#i">continuatio.</hi>
-            <lb/>
-            <hi rendition="#i">Delictorum</hi>
-            <lb/>
-            <hi rendition="#i">commiſſorum</hi>
-            <lb/>
-            <hi rendition="#i">recordatio.</hi>
-            <lb/>
-            <hi rendition="#i">Promptißima</hi>
-            <lb/>
-            <hi rendition="#i">ad mortem</hi>
-            <lb/>
-            <hi rendition="#i">preparatio.</hi></note>
-            <lb/>
-            
-            <l>So haltet offt den Mann ein <hi rendition="#b">hart-</hi> vnd bo&#x364;ſes Weib</l>
+ 
+            <lg n="2">
+               <note place="right" type="marginalia" rendition="#aq #i">Luxus evita-<lb
+                  break="no"/>tio.</note>
+            <l rendition="#et">So haltet offt den Mann ein <hi rendition="#b">hart-</hi> vnd bo&#x364;ſes Weib</l>
             <lb/>
             <l>Von naſſer Gſellſchafft ab/ vnd jhn hingegen lehret</l>
             <lb/>
             <l>Die rechte ſparſamkeit: vil laſter ſie erwehret/</l>
             <lb/>
-            <l>Vnd machet daß das Gelt in ſeinem Beütel bleib.</l>
+               <l rendition="#et">Vnd machet daß das Gelt in ſeinem Beütel bleib.</l>
+               </lg>
             <lb/>
-            <l>Wann auch jhr <hi rendition="#b">harter</hi> Zahn jhn hat gebiſſen wund/</l>
+               <lg n="3">
+                  <note place="right" type="marginalia" rendition="#aq #i">Sanitatis ac-<lb
+                     break="no"/>quiſitio.</note>
+                  <l rendition="#et">Wann auch jhr <hi rendition="#b">harter</hi> Zahn jhn hat gebiſſen wund/</l>
             <lb/>
             <l>So daß er in dem Hauß mu&#x366;ß ob der Arbeit bleiben/</l>
             <lb/>
             <l>Vnd eſſen Brot im ſchweiß/ worauff ſie jhm thu&#x366;t reiben</l>
             <lb/>
-            <l>Scharpff-beiſſig Mundes-Saltz: ſo wird er fein geſund.</l>
+                  <l rendition="#et">Scharpff-beiſſig Mundes-Saltz: ſo wird er fein geſund.</l>
+                  </lg>
             <lb/>
-            <l>Vnd weil ein junger Mann ſich gleichet einem Rind</l>
+               <lg n="4">
+                  <note place="right" type="marginalia" rendition="#aq #i">Vitiorum ex-<lb
+                        break="no"/>tirpatio.</note>
+                  <l rendition="#et">Vnd weil ein junger Mann ſich gleichet einem Rind</l>
             <lb/>
             <l>Das leichtlich ſeinen Halß abſtürtzet vngebunden/</l>
             <lb/>
             <l>So hat man jederzeit gar nutzlich ſeyn befunden</l>
             <lb/>
-            <l>Daß er mit ſolchem Weib werd' angeſeilt geſchwind.</l>
+                  <l rendition="#et">Daß er mit ſolchem Weib werd' angeſeilt geſchwind.</l>
+                  </lg>
             <lb/>
-            <l>Auch lehrt ein <hi rendition="#b">hartes</hi> Weib den Mann gedultig ſeyn</l>
+               <lg n="5">
+                  <note place="right" type="marginalia" rendition="#aq #i">Patientiæ me-<lb
+                        break="no"/>ditatio.</note>
+                  <l rendition="#et">Auch lehrt ein <hi rendition="#b">hartes</hi> Weib den Mann gedultig ſeyn</l>
             <lb/>
             <l>Jn vnglück auſſerhalb/ vnd was jhm joch begegnet:</l>
             <lb/>
             <l>Weil mit Xantippen ſie zu&#x366; Hauſe jhn beregnet/</l>
             <lb/>
-            <l>Vnd jhn/ wie Socratem/ zum Creütz gewehnet fein.</l>
+                  <l rendition="#et">Vnd jhn/ wie Socratem/ zum Creütz gewehnet fein.</l>
+                  </lg>
             <lb/>
-            <l>Wann auch vom ba&#x364;tten hie zu&#x366; reden ſich gezim&#x342;t/</l>
+               <lg n="6">
+                  <note place="right" type="marginalia" rendition="#aq #i">Ardens pre-<lb
+                        break="no"/>catio.</note>
+                  <l rendition="#et">Wann auch vom ba&#x364;tten hie zu&#x366; reden ſich gezim&#x342;t/</l>
             <lb/>
             <l>So lehret ſie jhn recht die letſte Bitt verſtehen:</l>
             <lb/>
             <l><hi rendition="#b">Vom Vbel vns erlo&#x364;ß!</hi> vil Sa&#x364;ufftzer jhm entgehen</l>
             <lb/>
-            <l>Wann zur Fru&#x364;h-Metten ſie ein Predig z'handen nim&#x342;t.</l>
+                  <l rendition="#et">Wann zur Fru&#x364;h-Metten ſie ein Predig z'handen nim&#x342;t.</l>
+                  </lg>
             <lb/>
-            <l>Sie kan auch ſchwartz in weiß/ das iſt/ den jungen <anchor xml:id="a1"/>Mann<note type="annotation" targetEnd="a1"><p>Bei den Zeichen nach dem Wort "Mann" handelt es sich nicht um ein Doppelpunkt.</p></note></l>
+               <lg n="7">
+                  <note place="right" type="marginalia" rendition="#aq #i">Caniciei acce-<lb
+                        break="no"/>leratio.</note>
+                  <l rendition="#et">Sie kan auch ſchwartz in weiß/ das iſt/ den jungen <anchor xml:id="a1"/>Mann<note type="annotation" targetEnd="a1"><p>Bei den Zeichen nach dem Wort "Mann" handelt es sich nicht um ein Doppelpunkt.</p></note></l>
             <lb/>
             <l>Jn einen Alten bald/ verwunderlich/ verkehren/</l>
             <lb/>
             <l>So/ daß jhn ma&#x364;nniglich mit reverentz thu&#x366;t ehren/</l>
             <lb/>
-            <l>Vnd eine Rahts-ſtell jhm deſt eher tra&#x364;get an.</l>
+                  <l rendition="#et">Vnd eine Rahts-ſtell jhm deſt eher tra&#x364;get an.</l>
+                  </lg>
             <lb/>
-            <l>Es iſt auch troſtlich das/ vnd ohne nutzen nicht/</l>
+               <lg n="8">
+                  <note place="right" type="marginalia" rendition="#aq #i">Ordinis cele-<lb
+                           break="no"/>bratio, &amp;
+                        <lb/>continuatio.</note>
+                  <l rendition="#et">Es iſt auch troſtlich das/ vnd ohne nutzen nicht/</l>
             <lb/>
             <l>Daß Ma&#x364;nner allerley im <hi rendition="#b">harten</hi> Weiber-Orden</l>
             <lb/>
             <l>Von anbeginn der Welt biß jetz erfunden worden/</l>
             <lb/>
-            <l>Vnd iſt hiemit nicht new/ wann es noch weiter b'ſchicht.</l>
+                  <l rendition="#et">Vnd iſt hiemit nicht new/ wann es noch weiter b'ſchicht.</l>
+                  </lg>
             <lb/>
-            <l>Wer auch/ nach Landes brauch/ zur Beicht gezwungen iſt/</l>
+               <lg n="9">
+                  <note place="right" type="marginalia" rendition="#aq #i">Delictorum
+                     <lb/>commiſſorum
+                     <lb/>recordatio.
+                  </note>
+                  <l rendition="#et">Wer auch/ nach Landes brauch/ zur Beicht gezwungen iſt/</l>
             <lb/>
             <l>Vnd/ auß vergeßlichkeit/ nicht alles thu&#x366;t entdecken/</l>
             <lb/>
             <l>Hiemit vnabſolviert in Sünden bleibet ſtecken/</l>
             <lb/>
-            <l>Den wird ſein <hi rendition="#b">hartes</hi> Weib erinnern jeder friſt.</l>
+                  <l rendition="#et">Den wird ſein <hi rendition="#b">hartes</hi> Weib erinnern jeder friſt.</l>
+                  </lg>
             <lb/>
-            <l>Vnd wie der/ welchem Gott ein freündtlich Weib beſchehrt/</l>
+               <lg n="10">
+                  <note place="right" type="marginalia" rendition="#aq #i">Promptißima
+                     <lb/>ad mortem
+                     <lb/>preparatio.
+                     <lb/></note>
+                  <l rendition="#et">Vnd wie der/ welchem Gott ein freündtlich Weib beſchehrt/</l>
             <lb/>
             <l>Ein langes Leben wünſcht/ vnd ſchmertzlich von jhr ſcheidet/</l>
             <lb/>
             <l>Alſo hingegen dem das Leben leicht erleidet/</l>
             <lb/>
-            <l>Der Sieman bleiben mu&#x366;ß biß daß der Tod eynkehrt.</l>
-            <lb/>
+                  <l rendition="#et">Der Sieman bleiben mu&#x366;ß biß daß der Tod eynkehrt.</l>
+                  </lg>
+               <lb/>
             
             <fw place="bottom" type="catch">Noch</fw>
             <lb/>
             <pb facs="3855450"/>
             
-            <l>Noch eine nutzbarkeit zeigt man in jener Welt:</l>
+               <l rendition="#et">Noch eine nutzbarkeit zeigt man in jener Welt:</l>
+               <note place="right" type="marginalia" rendition="#aq #i">Purgatorij
+                  <lb/>post mortem
+                  <lb/>excluſio.</note>
             <lb/>
             <l>Daß namlich die ſo glebt im <hi rendition="#b">harten</hi> Weiber-Orden/</l>
             <lb/>
             <l>Vnd alſo mehr dann gnu&#x366;g allhie gefa&#x364;get worden/</l>
             <lb/>
-            <l>Vom Fa&#x364;gfewr ſeyen frey/ ohn Meß vnd ohne Gelt.</l>
+               <l rendition="#et">Vom Fa&#x364;gfewr ſeyen frey/ ohn Meß vnd ohne Gelt.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Mann.</note>
             <lb/>
-            <l>Ha! Ha! was ho&#x364;r ich da?</l>
+               <l rendition="#et">Ha! Ha! was ho&#x364;r ich da?</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Weib.</note>
             <lb/>
-            <l>Die waarheit in dem ſchimpff:</l>
+               <l rendition="#et2">Die waarheit in dem ſchimpff:</l>
             <lb/>
             <l>Doch ſol man auch darbey fein eigentlich verſtehen</l>
             <lb/>
             <l>Daß die Verlobten es gar nichtes thu&#x366; angehen/</l>
             <lb/>
-            <l>Vnd ſeye nicht geredt zu&#x366; jhrem vngelimpff.</l>
+               <l rendition="#et">Vnd ſeye nicht geredt zu&#x366; jhrem vngelimpff.</l>
             <lb/>
-            <l>Dann nur dem Namen nach die Jungfraw Braut iſt <hi rendition="#b">hart:</hi></l>
+               <l rendition="#et">Dann nur dem Namen nach die Jungfraw Braut iſt <hi rendition="#b">hart:</hi></l>
             <lb/>
             <l>Da ſonſten jhr Gemu&#x364;ht der Bra&#x364;utigam befindet/</l>
             <lb/>
             <l>Geſchlacht/ gelind vnd ſanfft/ wordurch er vberwindet</l>
             <lb/>
-            <l>Was <hi rendition="#b">hartes</hi> jmmer jhm im Ehſtand widerfahrt.</l>
+               <l rendition="#et">Was <hi rendition="#b">hartes</hi> jmmer jhm im Ehſtand widerfahrt.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Mann.</note>
             <lb/>
-            <l>Nun/ nun! Jſt dem alſo? Jſt <hi rendition="#b">Hart</hi> allein ihr <hi rendition="#b">Nam?</hi></l>
+               <l rendition="#et">Nun/ nun! Jſt dem alſo? Jſt <hi rendition="#b">Hart</hi> allein ihr <hi rendition="#b">Nam?</hi></l>
+               <note place="right" type="marginalia" rendition="#aq #i"><unclear>αιαχ</unclear></note>
             <lb/>
             <l>Sie aber iſt vnd bleibt/ durch Gottes gnad vnd gu&#x364;te/</l>
             <lb/>
             <l>Geſchlacht/ gelind vnd ſanfft/ von Hertzen vnd Gemu&#x364;hte/</l>
             <lb/>
-            <l>So hat/ was liebens wa&#x364;rth/ erwehlt Herꝛ Bra&#x364;utigam.</l>
+               <l rendition="#et">So hat/ was liebens wa&#x364;rth/ erwehlt Herꝛ Bra&#x364;utigam.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Weib.</note>
             <lb/>
-            <l>Ja freylich: dann/ wie vns vor diſem auch gelehrt</l>
+               <l rendition="#et">Ja freylich: dann/ wie vns vor diſem auch gelehrt</l>
+               <note place="right" type="marginalia" rendition="#aq #i">Vide Enco-<lb
+                     break="no"/>mium mulie-<lb
+                        break="no"/>ris probæ C.G.</note>
             <lb/>
             <l>Der ſcho&#x364;ne Lobes-ſpruch vom tugendſamen Weibe:</l>
             <lb/>
             <l>Wird ſie des Mannes Hertz erfrewen in dem Leibe/</l>
             <lb/>
-            <l>Worzu&#x366; ſie jhme dann vom Herꝛen iſt beſchehrt.</l>
+               <l rendition="#et">Worzu&#x366; ſie jhme dann vom Herꝛen iſt beſchehrt.</l>
             <lb/>
             
             <note rendition="#c" type="speaker">Mann.</note>
             <lb/>
-            <l>Wolan/ ſo wünſchen ich von dem getrewen Gott/</l>
+               <l rendition="#et">Wolan/ ſo wünſchen ich von dem getrewen Gott/</l>
             <lb/>
             <l>Er wolle diſem Par vil Heyl vnd Glück verleyen!</l>
             <lb/>
@@ -339,26 +352,13 @@
             <lb/>
             <l>Jch wünſch/ Er wolle ſie in allweg benedeyen/</l>
             <lb/>
-            <l>Vnd bhu&#x364;ten gna&#x364;diglich vor vnfahl/ leid vnd noht!</l>
+               <l rendition="#et">Vnd bhu&#x364;ten gna&#x364;diglich vor vnfahl/ leid vnd noht!</l>
             </lg>
             <lb/>
             
             <fw place="bottom" type="sig">A iij</fw>
             <lb/>
             <fw place="bottom" type="catch">Hoch-</fw>
-            <lb/>
-            
-            <note place="right" type="marginalia" rendition="#aq"><hi rendition="#i">Purgatorij</hi>
-            <lb/>
-            <hi rendition="#i">post mortem</hi>
-            <lb/>
-            <hi rendition="#i">excluſio.</hi>
-            <lb/>
-            <hi rendition="#i"><unclear>αιαχ</unclear></hi>
-            <lb/>
-            <hi rendition="#i">Vide Enco-<lb
-            break="no"/>mium mulie-<lb
-            break="no"/>ris probæ C.G.</hi></note>
             <lb/>
          </div>
       </body>

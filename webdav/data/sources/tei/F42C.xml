@@ -58,32 +58,35 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- zwischen "I." und "DIfficile" befindet sich noch das altgr. Προσφώνημα (=Widmungsgedicht?), das nicht transkribiert wurde-->
    <text>
       <body>
          <div xml:id="n73">
             <pb facs="27130913"/>
-            <head rendition="#aq"><num>I.</num></head>
+            <lg type="poem">
+            <head rendition="#aq #c"><num>I.</num></head>
             <lb/>
+            <l rendition="#aq"><hi rendition="#in">D</hi>Ifficile eſt Tempus, carè Bacch<anchor xml:id="a1"/><unclear>ù</unclear><note type="annotation" targetEnd="a1"><p>Unklar ob Zirkumflex oder Gravis</p></note>sque Cerésque</l>
             <lb/>
-            
-            <hi rendition="#aq"><hi rendition="#in">D</hi>Ifficile eſt Tempus, carè Bacch<anchor xml:id="a1"/><unclear>ù</unclear><note type="annotation" targetEnd="a1"><p>Unklar ob Zirkumflex oder Gravis</p></note>sque Cerésque</hi>
+            <l rendition="#aq #et">Venditur, &amp; paſſim Mars fremit atque furit.</l>
             <lb/>
-            <hi rendition="#aq">Venditur, &amp; paſſim Mars fremit atque furit.</hi>
+            <l rendition="#aq">Exeat è thalamo <hi rendition="#k">SPONSUS</hi>, feſtinet ad aras,</l>
             <lb/>
-            <hi rendition="#aq">Exeat è thalamo <hi rendition="#k">SPONSUS</hi>, feſtinet ad aras,</hi>
+               <l rendition="#aq #et">Et gratas ſanctè tollat ad aſtra manus!</l>
             <lb/>
-            <hi rendition="#aq">Et gratas ſanctè tollat ad aſtra manus!</hi>
+            <l rendition="#aq">Quòd Deus omnipotens felici ſidere gratum</l>
             <lb/>
-            <hi rendition="#aq">Quòd Deus omnipotens felici ſidere gratum</hi>
+               <l rendition="#aq #et">Dat comitem adverſi, dat comit<anchor xml:id="a2"/><unclear>é</unclear><note type="annotation" targetEnd="a2"><p>Unklar ob Zirkumflex oder Gravis</p></note>mq; boni.</l>
+            </lg>
             <lb/>
-            <hi rendition="#aq">Dat comitem adverſi, dat comit<anchor xml:id="a2"/><unclear>é</unclear><note type="annotation" targetEnd="a2"><p>Unklar ob Zirkumflex oder Gravis</p></note>mq; boni.</hi>
-            <lb/>
-            
-            Hochzeit-Geſang.
-            <lb/>
-            Jn der Melodey des 134. Pſalmens.
-            <lb/>
-            
+           
+           <cb type="start"/>
+           <lg type="poem">
+              <head rendition="#c">Hochzeit-Geſang.
+                 <lb/>
+                 Jn der Melodey des <hi rendition="#aq">134.</hi> Pſalmens.
+                 </head><lb/>
+            <lg n="1">
             <l><hi rendition="#in">G</hi>Leich wie es ſtehet trefflich wol/</l>
             <lb/>
             <l>Wann ein Haußvatter/ wie er ſol/</l>
@@ -91,6 +94,10 @@
             <l>Den ſeinen gehet vor mit fleiß/</l>
             <lb/>
             <l>Vnd ſelb erſtattet ſein geheiß.</l>
+            </lg>
+              <lb/>
+              
+              <lg n="2">
             <lb/>
             <l>Wann er das bo&#x364;ß in allweg ſcheucht/</l>
             <lb/>
@@ -99,6 +106,9 @@
             <l>So/ daß an jhm das Haußgeſind/</l>
             <lb/>
             <l>Des gu&#x366;ten ein Exempel find.</l>
+            </lg>
+              <lb/>
+              <lg n="3">
             <lb/>
             <l>Alſo wird auch/ vnd weit vorauß/</l>
             <lb/>
@@ -107,6 +117,9 @@
             <l>Verſehen iſt mit einem Mann/</l>
             <lb/>
             <l>Der ſein Lehr practicieren kan.</l>
+                 </lg>
+              <lb/>
+              <lg n="4">
             <lb/>
             <l>Dann/ wie S. Paulus lehret fein/</l>
             <lb/>
@@ -115,6 +128,9 @@
             <l>Nur eines Weibes Man&#x303;/ gaſtfrey/</l>
             <lb/>
             <l>Der wachtbar/ ma&#x364;ſſig/ ehrbar ſey.</l>
+                 </lg>
+              <lb/>
+              <lg n="5">
             <lb/>
             <l>Geſchickt zum lehren/ Weinig nicht/</l>
             <lb/>
@@ -123,6 +139,9 @@
             <l>Dem Geitz ergeben nicht zu vil:</l>
             <lb/>
             <l>Beſcheiden er jhn haben wil.</l>
+                 </lg>
+              <lb/>
+              <lg n="6">
             <lb/>
             <l>Auch daß er ſeinem eignen Hauß</l>
             <lb/>
@@ -131,6 +150,9 @@
             <l>Die Kinder zur gehorſamkeit</l>
             <lb/>
             <l>Erzeuch/ mit aller ehrbarkeit.</l>
+                 </lg>
+              <lb/>
+              <lg n="7">
             <lb/>
             <l>Dann es gewüßlich nicht kan ſeyn/</l>
             <lb/>
@@ -139,6 +161,10 @@
             <l>Des Herꝛen/ wie es ſich gebürt/</l>
             <lb/>
             <l>An dem kein Haußzucht wirt geſpürt.</l>
+                 </lg>
+              <lb/>
+              <cb/>
+                 <lg n="8">   
             <lb/>
             <l>Herꝛ Bra&#x364;utigam/ Hans Heinrich Ott/</l>
             <lb/>
@@ -147,6 +173,9 @@
             <l>Sein Lehr er ſelber practiciert/</l>
             <lb/>
             <l>Das Leben darnach reguliert.</l>
+                  </lg>
+              <lb/>
+                   <lg n="9">
             <lb/>
             <l>Vnd weil der Eheſtand Gott gefellt/</l>
             <lb/>
@@ -155,6 +184,9 @@
             <l>Seins gleichen eine Jungfraw Braut</l>
             <lb/>
             <l>Auff heut er Ehelich jhm vertrawt.</l>
+                   </lg>
+              <lb/>
+              <lg n="10">  
             <lb/>
             <l>Sy iſt/ wie ſchreibet Salomon/</l>
             <lb/>
@@ -163,6 +195,9 @@
             <l>Jhr Tugend/ Zucht vnd Künſchheit rein</l>
             <lb/>
             <l>Weit vbertrifft das Edelgſtein.</l>
+                 </lg>
+                    <lb/>
+              <lg n="11"> 
             <lb/>
             <l>Dann ſy/ wie Petrus auch nicht wil/</l>
             <lb/>
@@ -171,6 +206,9 @@
             <l>Beſonder zieret jhr Gemu&#x364;ht:</l>
             <lb/>
             <l>Jſt ehrbar: ſich vor bo&#x364;ſem hu&#x364;t.</l>
+                    </lg>
+              <lb/>
+              <lg n="12">  
             <lb/>
             <l>Zweymal glückſelig iſt Herꝛ Ott/</l>
             <lb/>
@@ -179,6 +217,9 @@
             <l>Hinfür wird er noch mehr alß wol</l>
             <lb/>
             <l>Der Gmein vorſtehen/ wie er ſol.</l>
+                    </lg>
+              <lb/>
+              <lg n="13"> 
             <lb/>
             <l>Er vnd ſy werden beyderſeyt</l>
             <lb/>
@@ -187,6 +228,9 @@
             <l>So/ daß an jhnen eigentlich/</l>
             <lb/>
             <l>Das Haußgeſind erſpiegle ſich.</l>
+                    </lg>
+<lb/>             
+              <lg n="14">
             <lb/>
             <l>Deß wo&#x364;ll' ſie ſa&#x364;gnen hie vnd dort/</l>
             <lb/>
@@ -195,9 +239,13 @@
             <l>Vnd vnſer liebe Bra&#x364;utigam.</l>
             <lb/>
             <l>O Herꝛ/ gelobet ſey dein Nam.</l>
-            <lb/>
-            
-            J. W. Simler/ Zuchtm. zum Frawenmünſter.
+           </lg>
+              <lb/>
+            </lg>
+            <cb type="end"/>
+            <closer rendition="#right">
+               <salute>J. W. Simler/ Zuchtm. zum Frawenmünſter.</salute>
+            </closer>
             <lb/>
          </div>
       </body>

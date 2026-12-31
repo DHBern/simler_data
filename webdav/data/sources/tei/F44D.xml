@@ -7,7 +7,7 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title type="main">F44D+ Lavater Kriegsbüchlein</title>
+            <title type="main">New-gewundener Lorbeer-Krantz/ Dem Author des Kriegs-Bu&#x364;chleins/ Auff den 22. Tag Brachmonats des M DC XL IV. Jahrs vberſendet</title>
             <author>
                <persName ref="http://d-nb.info/gnd/129810452">
                   <surname>Lavater</surname>
@@ -75,7 +75,7 @@
       <body>
          <div xml:id="D.68" type="poem">
             <pb facs="2891107"/>
-            <milestone unit="section" rendition="#hr"/>
+            <milestone unit="section" rendition="#hr"/><lb/>
             <head rendition="#c">New-gewundener Lorbeer-Krantz/
             <lb/>
             Dem Author des Kriegs-Bu&#x364;chleins/
@@ -88,7 +88,7 @@
             <lb/>
             
             <lg type="poem">
-            <lg>
+            <lg n="1">
             <l><hi rendition="#in">N</hi>Vn mu&#x364;ſſen wir nicht mehr in fro&#x364;mbde La&#x364;nder reiſen/</l>
             <lb/>
             <l>Daß wir in Krieges-kunſt vns laſſen vnderweiſen:</l>
@@ -99,7 +99,7 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="2">
             <l>Dann: <hi rendition="#b">Was ein Veſtung ſey/ mit allen jhren Wercken:</hi></l>
             <lb/>
             <l rendition="#b">Was ein Beſatzung ſey/ die Veſtung zu&#x366; verſta&#x364;rcken:</l>
@@ -110,7 +110,7 @@
             </lg>
             <lb/>
             
-            <lg>
+            <lg n="3">
             <l>Der Author vns erzellt/ vnd ſo für Augen ſtellet/</l>
             <lb/>
             <l>Alß hetten Wort vnd Werck zu&#x366;ſammen ſich geſellet:</l>

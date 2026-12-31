@@ -43,31 +43,36 @@
       <body>
          <div xml:id="n57" type="poem">
             <pb facs="1"/>
-            <hi rendition="#aq">II.</hi>
-            <lb/>
-            Entwurff
-            <lb/>
-            Jetzigen ellenden Zu&#x366;ſtands/ neben Hochzeit-
-            <lb break="no"/>
-            lichem Sa&#x364;gen- vnd gemeinem Friden-
-            <lb break="no"/>
-            Wunſch.
-            <lb/>
-            Jn der melodey des 137. Pſalmens.
-            <lb/>
+            
+            <milestone unit="section" rendition="#hr"/><lb/>
+            <lg type="poem">
+               <head rendition="#c"><hi rendition="#aq"><num>II.</num></hi><lb/>
+                  Entwurff
+                  <lb/>
+                  Jetzigen ellenden Zu&#x366;ſtands/ neben Hochzeit-
+                  <lb break="no"/>
+                  lichem Sa&#x364;gen- vnd gemeinem Friden-
+                  <lb break="no"/>
+                  Wunſch.
+                  <lb/>
+                  Jn der melodey des <hi rendition="#aq">137.</hi> Pſalmens.
+                  <lb/>
+               </head>
+            <lg n="1">
             <head><hi rendition="#aq"><num>I.</num></hi></head>
             <lb/>
-            <hi rendition="#in">E</hi>Jn Hochzeit-Lied ſolt diſer zeit erklingen/
+            <l><hi rendition="#in">E</hi>Jn Hochzeit-Lied ſolt diſer zeit erklingen/</l>
             <lb/>
-            So mu&#x364;ſſen wir von leid vnd trauren ſingen/
+            <l>So mu&#x364;ſſen wir von leid vnd trauren ſingen/</l>
             <lb/>
-            Wir mu&#x364;ſſen vns verhüllen das geſicht/
+            <l>Wir mu&#x364;ſſen vns verhüllen das geſicht/</l>
             <lb/>
-            Vnd eynher gehn im ſack vnauffgericht:
+               <l>Vnd eynher gehn im ſack vnauffgericht:</l>
             <lb/>
-            Es mu&#x366;ß zu&#x366;gleich der Himmel vnd die Erden
+               <l>Es mu&#x366;ß zu&#x366;gleich der Himmel vnd die Erden</l>
             <lb/>
-            Mit klag-geſchrey von vns erfüllet werden.
+               <l>Mit klag-geſchrey von vns erfüllet werden.</l>
+            </lg>
             <lb/>
             <fw place="bottom" type="pageNum">A 2</fw>
             <lb/>
@@ -179,6 +184,7 @@
             <lb/>
             beym Frawenmünſter Z.
             <lb/>
+               </lg>
          </div>
       </body>
    </text>

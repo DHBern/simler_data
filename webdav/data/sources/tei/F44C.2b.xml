@@ -60,6 +60,7 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- NW: Kodierung der aufgezählten Melodien als <list> statthaft?-->
    <text>
       <body>
          <div xml:id="n62" type="poem">
@@ -67,18 +68,16 @@
             
             <head rendition="#c">Hochzeitliches Fru&#x364;hlings-Geſang.</head>
             <lb/>
-            <p rendition="#c">Jn folgenden Melodeyen.
-            <lb/>
-            Selig iſt der gepreiſet. Pſalm.128.
-            <lb/>
-            Zu&#x366; dir von hertzen grunde. Pſalm.130.
-            <lb/>
-            Hertzlich thu&#x366;t mich erfrewen/ ꝛc.
-            <lb/>
-            Wilhelm bin ich der Telle/ ꝛc.</p>
-            <lb/>
+            <list rendition="#c">
+               <head>Jn folgenden Melodeyen.</head>
+               <item>Selig iſt der gepreiſet. Pſalm.128.</item>
+               <item>Zu&#x366; dir von hertzen grunde. Pſalm.130.</item>
+               <item>Hertzlich thu&#x366;t mich erfrewen/ ꝛc.</item>
+               <item>Wilhelm bin ich der Telle/ ꝛc.</item>
+            </list>
             
             <lg type="poem">
+            <cb type="start"/>
             <lg n="1">
             <l><hi rendition="#in">D</hi>Er kalte Winter endet/</l>
             <lb/>
@@ -155,6 +154,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="5">
             <l><num>5</num> Die Ba&#x364;ume ſich außbreiten</l>
             <lb/>
@@ -230,11 +230,13 @@
             <l>Macht Nachtigalliſch Rott.</l>
             </lg>
             <lb/>
+               <cb type="end"/>
             
             <fw place="bottom" type="catch"><num>9</num> Wir</fw>
             <lb/>
             <pb facs="3855452"/>
             
+               <cb type="start"/>
             <lg n="9">
             <l><num>9</num> Wir ſehen bey der Herde</l>
             <lb/>
@@ -330,6 +332,7 @@
             </lg>
             <lb/>
             
+            <cb/>
             <lg n="14">
             <l><num>14</num> Dan&#x303;: Selig iſt gepreiſet Pſ.128.</l>
             <lb/>
@@ -396,7 +399,7 @@
             <lb/>
             <l>Jn gu&#x366;tem frid vnd ru&#x366;h.</l>
             <lb/>
-            <l>Diß wünſchen nun wir alle</l>
+            <l rendition="#et">Diß wünſchen nun wir alle</l>
             <lb/>
             <l>Dem new-verlobten Par:</l>
             <lb/>
@@ -406,6 +409,7 @@
             </lg>
             <lb/>
             </lg>
+            <cb type="end"/>
             
             <fw place="bottom" type="catch">Pin-</fw>
             <lb/>

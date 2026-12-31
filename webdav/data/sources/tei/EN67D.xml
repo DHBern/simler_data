@@ -82,12 +82,12 @@
          </textClass>
       </profileDesc>
    </teiHeader>
+   <!-- Kodierung Stichschrift? -->
    <text>
       <body>
          <div xml:id="D.44">
             <pb facs="17729284"/>
             <head rendition="#c">Betrachtung Menſchlichen Alters/ nach anleitung der vier Tags- und Jahrs-Zeiten.</head>
-            <!-- TODO HiWi: vier Medaillons, hier je ein div; die Bibeltexte stehen als Umschrift im Medaillon (figure). Einzuege der Vierzeiler unregelmaessig (Stichschrift), nicht kodiert. -->
             <lb/>
             
             <div>
@@ -103,7 +103,6 @@
             Die forcht Gottes iſt ein Kron der Weÿßheit. <hi rendition="#aq">Sirach.I.16.</hi></p>
             </figure>
             <lb/>
-            
             <lg type="poem">
             <l>Die fru&#x364;he Morgenzeit/ und Fru&#x364;hling reiz zu&#x366;r Tugend:</l>
             <lb/>
@@ -147,7 +146,6 @@
             </lg>
             <lb/>
             </div>
-            
             <div>
             <head rendition="#c">Abend: Herpſt: oder/ Grauwes Alter.</head>
             <figure>
@@ -181,7 +179,6 @@
             <unclear>Giderben</unclear> Leütten. <hi rendition="#aq">Pſalm CXVI.15.</hi></p>
             </figure>
             <lb/>
-            
             <lg type="poem">
             <l>Dem Winter und der Nacht iſt a&#x364;hnlich kaltes Alter/</l>
             <lb/>
@@ -192,19 +189,22 @@
             <l>und freüt ſich daß es ſol der Welt genaden ab!</l>
             </lg>
             <lb/>
-            
-            <p rendition="#aq">SIt CVræ pVerIs, IV VenIqVe, VIroqVe, senIqVe
-            <lb/>
-            Vlta pla: Vt poſsIt Mors pla et InDe seqVI.</p>
-            <lb/>
-            <p>Einer Kunst und Tugend liebenden Jugend in Zürich
-            <lb/>
-            ab der Burgerbüchereÿ daſelbſten/ für das
-            <lb/>
-            1667. jahr/ verehrt.</p>
-            <lb/>
             </div>
             
+            <closer>
+               <cb type="start"/>
+               <dateline> SIt CVræ pVerIs, IV VenIqVe, VIroqVe, senIqVe
+                  <lb/>
+                  Vlta pla: Vt poſsIt Mors pla et InDe seqVI.</dateline>
+               <cb/>
+               Einer Kunst und Tugend liebenden Jugend in Zürich
+               <lb/>
+               ab der Burgerbüchereÿ daſelbſten/ für das
+               <lb/>
+               1667. jahr/ verehrt.
+               <cb type="end"/>
+            </closer>
+    
          </div>
       </body>
    </text>
