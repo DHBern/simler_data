@@ -27,7 +27,7 @@ def direction(has: dict) -> str:
 
 
 def category(relation: dict | None, readings: dict) -> str:
-    """A place's category: its type's, else its direction if a present print reads nothing, else `open`."""
-    if relation:
+    """A place's category: its type's, an omission's direction, typed or not, else `open`."""
+    if relation and relation['type'] != 'omission':
         return SETTINGS['types'].get(relation['type'], 'unclear')
     return direction({s: bool(r) for s, r in readings.items()}) if not all(readings.values()) else 'open'

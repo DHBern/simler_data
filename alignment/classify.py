@@ -23,7 +23,6 @@ import copy
 import json
 import os
 import sys
-from itertools import combinations
 from pathlib import Path
 
 from categories import SETTINGS
@@ -95,9 +94,8 @@ def compare_pairs(doc) -> tuple:
     """
     from textalign.io.alignment_document import derive_apparatus
     from textalign.io.variant_model import doubt_types
-    from textalign.io.variant_rules import RULES, rule_relation
+    from textalign.io.variant_rules import settled_pairs
     doc, doubted = doubt_types(doc, rationale='{type} vorgeschlagen, aber die Lesarten sind zu ungleich')
-    steps = {name for name, *_ in RULES}
     for seg in doc['segments']:
         for entry in derive_apparatus(doc, seg):
             column = seg['columns'][entry['column']]
@@ -105,9 +103,7 @@ def compare_pairs(doc) -> tuple:
             forms, relation = set(readings.values()), column.get('relation', {})
             ext = {k: v for k, v in column.pop('ext', {}).items() if k != 'simler'}
             if len(forms) > 2:
-                rules = [(a, b, rule_relation([readings[a], readings[b]], SETTINGS['keepApart']))
-                         for a, b in combinations(readings, 2)]
-                settled = [[a, b, r['rule']] for a, b, r in rules if r and r['rule'] in steps]
+                settled = [list(pair) for pair in settled_pairs(readings, SETTINGS['keepApart'])]
                 if any(step != relation.get('rule') for *_, step in settled):
                     ext['simler'] = {'settled': settled}
             if ext:

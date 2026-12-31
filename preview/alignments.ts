@@ -22,8 +22,8 @@ export interface Reading {
 /**
  * What a place is, as the reader filters and colours it: its relation type,
  * folded as `alignment/categories.json` says, the one place to change that and
- * what is shown first. A place nobody classified is an addition or a deletion
- * where a witness reads nothing, else open.
+ * what is shown first. An omission, typed or not, is an addition or a
+ * deletion; another place nobody classified is open.
  */
 export const SETTINGS = settings
 export type Category = keyof typeof settings.categories
@@ -294,7 +294,7 @@ function entry(group: string, readings: Record<string, string>, relation: Relati
   // against the first reading that differs, so it too shows what is distinctive.
   const reference = Object.entries(readings).find(([siglum]) => !apart.includes(siglum))?.[1].trim() ?? values[0] ?? ''
   const omission = values.includes('')
-  const category: Category = relation ? CATEGORY[relation.type] ?? 'unclear'
+  const category: Category = relation && relation.type !== 'omission' ? CATEGORY[relation.type] ?? 'unclear'
     : omission ? direction(Object.fromEntries(Object.entries(readings).map(([s, r]) => [s, Boolean(r.trim())]))) : 'open'
   const form = (siglum: string) => compare(readings[siglum])
   const step = relation?.by === 'rule' ? STEPS.find((s) => s === relation.rule) : relation?.by ? undefined : STEP_OF_TYPE[relation?.type ?? '']

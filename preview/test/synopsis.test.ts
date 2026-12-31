@@ -191,6 +191,18 @@ test('each place carries the step of the rule cascade that settled it, for the r
   assert.match(synopsisPage(synopsis), /data-group="1-3"[^>]* data-alike="1 2"><b>figur<\/b>/)
 })
 
+test('an omission is an addition or a deletion, typed or not, unless the others read different words', async () => {
+  const doc = alignment({ A: 'tei/A_1648.xml#n7', B: 'tei/B_1653.xml#n7', C: 'tei/C_1663_dok.xml#n7' }, [
+    { cells: { A: ['', 'und', 'elend'], B: ['ſich', '', 'himmel'], C: ['ſich', '', ''] },
+      relations: { 0: rule('omission', 'gap'), 2: { type: 'lexical', by: 'model' } } },
+  ])
+  const dir = await mkdtemp(join(tmpdir(), 'omission-'))
+  await writeFile(join(dir, 'n7.json'), JSON.stringify(doc), 'utf8')
+  const [synopsis] = await loadSynopses(dir)
+  assert.deepEqual(synopsis.segments[0].apparatus.map((e) => [e.category, e.state, e.step]),
+    [['added', 'proposed', undefined], ['deleted', 'open', undefined], ['word', 'proposed', undefined]])
+})
+
 test("a person's classification stands, and says the place is settled", async () => {
   const doc = alignment({ A: 'tei/A_1648.xml#n7', B: 'tei/B_1653.xml#n7' }, [{ cells: { A: ['auff', 'figur'], B: ['auf', 'gestalt'] } }])
   ;(doc.segments[0].columns[0] as object as { relation: object }).relation = { type: 'lexical' }

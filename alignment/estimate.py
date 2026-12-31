@@ -11,7 +11,7 @@ What is left for a person to do, measured on the documents as the pipeline left 
   per row, which is what the synopsis pages mark;
 - **unrelated line pairs**: two lines in one row that do not correspond;
 - **variant places**, by type and by who typed them: the rules, the model, a
-  person, or nobody yet (an omission needs no type);
+  person, or nobody yet;
 - the model's **proposals** of how lines pair, and its confidence;
 - the **categories** of `categories.json`, by who typed them, whole lines more
   or less apart, and what is **to check** first, all prints and the default ones;
@@ -80,7 +80,7 @@ def measure(doc) -> dict:
     """One document: the library's `quality`, the doubtful rows by id, the places by type and source."""
     from textalign.io.alignment_document import derive_apparatus
     from textalign.io.alignment_quality import doubts, quality
-    from textalign.io.variant_rules import rule_relation
+    from textalign.io.variant_rules import SAME_WORD, rule_relation
 
     out = {**quality(doc), 'proposals': sum(p.get('by') == 'model' for p in doc.get('proposals', [])),
            'doubts': {}, 'typos': [], 'work': Counter(), 'types': Counter(), 'confidence': Counter(),
@@ -106,7 +106,7 @@ def measure(doc) -> dict:
                 if relation.get('by') == 'model':
                     out['confidence'][str(relation.get('confidence', ''))] += 1
             else:
-                out['types']['omission' if not all(entry['readings'][s] for s in present) else 'open'] += 1
+                out['types']['open'] += 1
             # A person who typed the place has looked at it already.
             readings = {s: entry['readings'][s] for s in present}
             cat = category(relation, readings)
@@ -116,7 +116,7 @@ def measure(doc) -> dict:
                 # Within the default prints only where those part here, and more than a rule settles.
                 among = [r for s, r in readings.items() if s in SETTINGS['witnesses']]
                 out['to_check_default'] += (cat in SETTINGS['checkFirst'] and len(set(among)) > 1
-                                            and not rule_relation(among, SETTINGS['keepApart']))
+                                            and (rule_relation(among, SETTINGS['keepApart']) or {}).get('type') not in SAME_WORD)
             forms = sorted(set(readings.values()))
             if (not relation or 'by' in relation) and len(forms) == 2 and (letters := misreading(*forms)):
                 out['typos'].append({'segment': seg.get('id', str(i + 1)), 'readings': readings, 'letters': letters})
@@ -152,7 +152,7 @@ def write(documents: Path, out: Path) -> dict:
           f"{total['proposals']} line pairings proposed")
     print(f"{total['places']} variant places: {by['rule']} ({share(by['rule'])}) typed by rule, "
           f"{by['model']} ({share(by['model'])}) by the model, {by['person']} by a person, "
-          f"{by['omission']} omissions, {by['open']} open")
+          f"{by['open']} open; {sum(n for t, n in types.items() if t.startswith('omission'))} of them omissions")
     print(f"To check first ({', '.join(SETTINGS['checkFirst'])}): {total['to_check']} places and whole lines, "
           f"{total['to_check_default']} of them among {', '.join(SETTINGS['witnesses'])}; "
           f"whole lines: {lines['added']} added, {lines['deleted']} deleted")

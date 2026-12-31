@@ -34,7 +34,7 @@ const counted = (segments: Segment[]): { category: Category }[] =>
 /** The relation types, as the apparatus names them. */
 const TYPE_LABELS: Record<string, string> = {
   punctuation: 'Interpunktion', orthographic: 'Orthographie', spelling: 'Schreibung', grammatical: 'Grammatik',
-  lexical: 'Wortlaut', transposition: 'Umstellung', repetition: 'Wiederholung', uncertain: 'unsicher', other: 'sonstige',
+  lexical: 'Wortlaut', omission: 'Auslassung', transposition: 'Umstellung', repetition: 'Wiederholung', uncertain: 'unsicher', other: 'sonstige',
 }
 
 /** The cascade's steps as *Gleich trotz* offers them, in reading order: a name, and what it leaves out. */

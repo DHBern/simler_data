@@ -138,6 +138,8 @@ def document(poem: Path, algorithm: str, corrected: Path, lera: Path):
     for w in doc['witnesses']:
         if w['siglum'] in src:
             w.setdefault('source', src[w['siglum']])
+        if w['siglum'] in SETTINGS['years']:  # which print is the earlier: whether an omission is added or deleted
+            w['date'] = SETTINGS['years'][w['siglum']]
     if origin == 'corrected':  # the editor opens this one while that is the version saved last
         doc['meta']['based_on'] = blob_sha(mine)
     # Neither a correction nor an export is replaced when the TEI changes: say what it lacks.
